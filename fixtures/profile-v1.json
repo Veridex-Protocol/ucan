@@ -1,0 +1,107 @@
+{
+  "headers": {
+    "evm": "3401ec01e7011b8180c001",
+    "passkey": "3401ec018024128280c001"
+  },
+  "domain": {
+    "name": "Veridex UCAN Calibration",
+    "version": "1-draft",
+    "chainId": 314159
+  },
+  "Delegation": [
+    {
+      "name": "issuer",
+      "type": "string"
+    },
+    {
+      "name": "audience",
+      "type": "string"
+    },
+    {
+      "name": "subject",
+      "type": "string"
+    },
+    {
+      "name": "command",
+      "type": "string"
+    },
+    {
+      "name": "resource",
+      "type": "string"
+    },
+    {
+      "name": "executor",
+      "type": "string"
+    },
+    {
+      "name": "budgetMicroUSDFC",
+      "type": "uint256"
+    },
+    {
+      "name": "validFrom",
+      "type": "uint256"
+    },
+    {
+      "name": "expiresAt",
+      "type": "uint256"
+    },
+    {
+      "name": "nonce",
+      "type": "bytes16"
+    },
+    {
+      "name": "bodySha256",
+      "type": "bytes32"
+    }
+  ],
+  "Invocation": [
+    {
+      "name": "issuer",
+      "type": "string"
+    },
+    {
+      "name": "audience",
+      "type": "string"
+    },
+    {
+      "name": "subject",
+      "type": "string"
+    },
+    {
+      "name": "command",
+      "type": "string"
+    },
+    {
+      "name": "resource",
+      "type": "string"
+    },
+    {
+      "name": "executor",
+      "type": "string"
+    },
+    {
+      "name": "maxMicroUSDFC",
+      "type": "uint256"
+    },
+    {
+      "name": "proofCid",
+      "type": "string"
+    },
+    {
+      "name": "quoteHash",
+      "type": "bytes32"
+    },
+    {
+      "name": "expiresAt",
+      "type": "uint256"
+    },
+    {
+      "name": "nonce",
+      "type": "bytes16"
+    },
+    {
+      "name": "bodySha256",
+      "type": "bytes32"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# Local working documents
+MILESTONE-1.md
+CALIBRATION.md
+
+# Dependencies, local payer state and build outputs
+node_modules/
+.env
+.env.*
+key
+*.key
+*.pem
+*.db
+*.db-*
+*.sqlite*
+*.zip
+coverage/
+dist/
+.DS_Store

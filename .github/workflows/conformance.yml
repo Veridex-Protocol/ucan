@@ -1,0 +1,32 @@
+name: Conformance
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run demo:native
+      - name: Check upstream UCAN envelope signatures
+        run: |
+          vectors=$(mktemp -d)
+          for kind in delegation invocation; do
+            curl --fail --silent --show-error --retry 3 "https://raw.githubusercontent.com/ucan-wg/spec/8072f3f23f451eaa1271269fe763aebcf294f4db/fixtures/1.0.0/$kind.json" -o "$vectors/$kind.json"
+          done
+          node upstream.ts "$vectors"

@@ -1,0 +1,40 @@
+{
+  "name": "@veridex/ucan-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@filoz/synapse-core": "0.13.5",
+    "@filoz/synapse-sdk": "3.3.2",
+    "@ipld/dag-cbor": "11.0.0",
+    "@noble/curves": "2.5.1",
+    "@types/node": "24.19.5",
+    "ethers": "6.17.0",
+    "multiformats": "14.0.8",
+    "playwright": "1.61.1",
+    "typescript": "5.9.3",
+    "viem": "2.58.14",
+    "zod": "4.6.7"
+  },
+  "version": "0.1.0-alpha",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "overrides": {
+    "ws": "^8.22.3"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "demo": "node demo.ts",
+    "fixtures": "node demo.ts --fixtures",
+    "demo:native": "node native-demo.ts",
+    "test:browser": "node browser.ts",
+    "test:calibration": "node evidence.ts",
+    "fixtures:native": "node vectors.ts"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Veridex-Protocol/ucan.git"
+  }
+}

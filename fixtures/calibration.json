@@ -1,0 +1,41 @@
+{
+  "chain": 314159,
+  "payer": "0xC5B745ce4Dd117d88AEEe82E0b8c94e23FEd48da",
+  "operator": "0x02925630df557F957f70E112bA06e50965417CA0",
+  "token": "0xb3042734b608a1B16e9e86B374A3f3e389B4cDf0",
+  "pay": "0x09a0fDc2723fAd1A7b8e3e00eE5DF73841df55a0",
+  "dataSetId": "63793",
+  "railId": "72189",
+  "downloadSha256": "4ac4dfdbfb7f5f34ab283fad4915b248ffa00150075dc5d1ce8c68c4de17b7c3",
+  "provider": "0xff9FE691b4B01D0d130D2Aa2CDd83df013d9Eb1F",
+  "payee": "0x6BDe9De4171E493C18AE1EA045bc37726767820C",
+  "providerId": "2",
+  "pieceId": "0",
+  "pieceCid": "bafkzcibdyapqraqozmdbvkgnszb62ocqchn7lhmqgd3gaj562tzq523daopog6at",
+  "size": 4096,
+  "quotedRate": "1388888997495",
+  "paymentRate": "1388888997496",
+  "endEpoch": "4342824",
+  "transactions": {
+    "deposit": {
+      "hash": "0x5c1db13b83ad96a2d2b07950892a48671adb0341ca74d84bf15b6ac0848a3bec",
+      "block": "4342818"
+    },
+    "commit": {
+      "hash": "0xe442f15f475835c584c72c10cbc43bf3c84ece9ff7df2853e5c64b63bccc9dd4",
+      "block": "4342821"
+    },
+    "termination": {
+      "hash": "0x769afb9c416c89bfbb25f35dd32d68c6fa08aa31f93634a8dd5781cd95cea317",
+      "block": "4342824"
+    },
+    "settlement": {
+      "hash": "0x6010b867238be90863d75caed67158ad0b2bcc1010f35dcca55f7e2fe5bc9b99",
+      "block": "4342827"
+    },
+    "revocation": {
+      "hash": "0xf344d2d01aa43913a83f93b7f4ca5521d4ebc97ccd1572c65578a8574fad1942",
+      "block": "4342830"
+    }
+  }
+}

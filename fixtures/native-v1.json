@@ -1,0 +1,273 @@
+{
+  "evm": {
+    "owner": {
+      "kind": "evm",
+      "address": "0x4a62316623ad457F02cDC5D997deD67a383EC569"
+    },
+    "agent": {
+      "kind": "evm",
+      "address": "0x99C851eaa3c3976914D63b822C67e201EC0BFBb8"
+    },
+    "delegation": {
+      "display": {
+        "issuer": "did:pkh:eip155:314159:0x4a62316623ad457F02cDC5D997deD67a383EC569",
+        "audience": "did:pkh:eip155:314159:0x99C851eaa3c3976914D63b822C67e201EC0BFBb8",
+        "subject": "did:pkh:eip155:314159:0x4a62316623ad457F02cDC5D997deD67a383EC569",
+        "command": "/filecoin/storage/reserve",
+        "resource": "urn:veridex:calibration:reports",
+        "executor": "did:key:z6MkvRXNYcE7MMduynWTgeKbDaT1iijDSC8pZqXZc8rHPrf2",
+        "budgetMicroUSDFC": 5000000,
+        "validFrom": 1800000000,
+        "expiresAt": 1800604800,
+        "nonce": "0x0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+        "bodySha256": "0x7377df169626b943dce7c28e9fe8e8a637e4065521d43134d24e340f517cb362"
+      },
+      "typedData": {
+        "types": {
+          "Delegation": [
+            {
+              "name": "issuer",
+              "type": "string"
+            },
+            {
+              "name": "audience",
+              "type": "string"
+            },
+            {
+              "name": "subject",
+              "type": "string"
+            },
+            {
+              "name": "command",
+              "type": "string"
+            },
+            {
+              "name": "resource",
+              "type": "string"
+            },
+            {
+              "name": "executor",
+              "type": "string"
+            },
+            {
+              "name": "budgetMicroUSDFC",
+              "type": "uint256"
+            },
+            {
+              "name": "validFrom",
+              "type": "uint256"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "nonce",
+              "type": "bytes16"
+            },
+            {
+              "name": "bodySha256",
+              "type": "bytes32"
+            }
+          ],
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            }
+          ]
+        },
+        "domain": {
+          "name": "Veridex UCAN Calibration",
+          "version": "1-draft",
+          "chainId": "0x4cb2f"
+        },
+        "primaryType": "Delegation",
+        "message": {
+          "issuer": "did:pkh:eip155:314159:0x4a62316623ad457F02cDC5D997deD67a383EC569",
+          "audience": "did:pkh:eip155:314159:0x99C851eaa3c3976914D63b822C67e201EC0BFBb8",
+          "subject": "did:pkh:eip155:314159:0x4a62316623ad457F02cDC5D997deD67a383EC569",
+          "command": "/filecoin/storage/reserve",
+          "resource": "urn:veridex:calibration:reports",
+          "executor": "did:key:z6MkvRXNYcE7MMduynWTgeKbDaT1iijDSC8pZqXZc8rHPrf2",
+          "budgetMicroUSDFC": "5000000",
+          "validFrom": "1800000000",
+          "expiresAt": "1800604800",
+          "nonce": "0x0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "bodySha256": "0x7377df169626b943dce7c28e9fe8e8a637e4065521d43134d24e340f517cb362"
+        }
+      },
+      "digest": "0x5fc076c6ae5772d7773ed30928353ed1f655b08f202c0e1fc2fff2aaf97845e7",
+      "cid": "zdpuAtRdeUMYExJa34CU634iFNsLJ2XkNCy127LFtz1zgk3et",
+      "envelopeHex": "8258412ad31382ef2d5809ccb83336e86f2a22459ca4cd66c51ce5e528173bfb08490c65b7391d878b25dcba9892b358161a3a8589ceda14b01beec9abf978bf0a2b851ba261684b3401ec01e7011b8180c0016e7563616e2f646c6740312e302e30a86361756478406469643a706b683a6569703135353a3331343135393a30783939433835316561613363333937363931344436336238323243363765323031454330424642623863636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378406469643a706b683a6569703135353a3331343135393a307834613632333136363233616434353746303263444335443939376465443637613338334543353639636e62661a6b49d20063706f6c8383623d3d692e7265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f72747383623d3d692e6578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663283623c3d6e2e6d61784d6963726f55736466631a004c4b406373756278406469643a706b683a6569703135353a3331343135393a307834613632333136363233616434353746303263444335443939376465443637613338334543353639656e6f6e6365500b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+    },
+    "invocation": {
+      "display": {
+        "issuer": "did:pkh:eip155:314159:0x99C851eaa3c3976914D63b822C67e201EC0BFBb8",
+        "audience": "did:key:z6MkvRXNYcE7MMduynWTgeKbDaT1iijDSC8pZqXZc8rHPrf2",
+        "subject": "did:pkh:eip155:314159:0x4a62316623ad457F02cDC5D997deD67a383EC569",
+        "command": "/filecoin/storage/reserve",
+        "resource": "urn:veridex:calibration:reports",
+        "executor": "did:key:z6MkvRXNYcE7MMduynWTgeKbDaT1iijDSC8pZqXZc8rHPrf2",
+        "maxMicroUSDFC": 3000000,
+        "proofCid": "zdpuAtRdeUMYExJa34CU634iFNsLJ2XkNCy127LFtz1zgk3et",
+        "quoteHash": "0xf078c2b47f9f520c2c76f4c5a01aee57fe626943c26f26c260af27a176310767",
+        "expiresAt": 1800604800,
+        "nonce": "0x0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+        "bodySha256": "0x6a79699162eed3b9722d4d11ea32b5dfca1c034b302bf8ad9741f138a6698ddd"
+      },
+      "typedData": {
+        "types": {
+          "Invocation": [
+            {
+              "name": "issuer",
+              "type": "string"
+            },
+            {
+              "name": "audience",
+              "type": "string"
+            },
+            {
+              "name": "subject",
+              "type": "string"
+            },
+            {
+              "name": "command",
+              "type": "string"
+            },
+            {
+              "name": "resource",
+              "type": "string"
+            },
+            {
+              "name": "executor",
+              "type": "string"
+            },
+            {
+              "name": "maxMicroUSDFC",
+              "type": "uint256"
+            },
+            {
+              "name": "proofCid",
+              "type": "string"
+            },
+            {
+              "name": "quoteHash",
+              "type": "bytes32"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint256"
+            },
+            {
+              "name": "nonce",
+              "type": "bytes16"
+            },
+            {
+              "name": "bodySha256",
+              "type": "bytes32"
+            }
+          ],
+          "EIP712Domain": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "version",
+              "type": "string"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256"
+            }
+          ]
+        },
+        "domain": {
+          "name": "Veridex UCAN Calibration",
+          "version": "1-draft",
+          "chainId": "0x4cb2f"
+        },
+        "primaryType": "Invocation",
+        "message": {
+          "issuer": "did:pkh:eip155:314159:0x99C851eaa3c3976914D63b822C67e201EC0BFBb8",
+          "audience": "did:key:z6MkvRXNYcE7MMduynWTgeKbDaT1iijDSC8pZqXZc8rHPrf2",
+          "subject": "did:pkh:eip155:314159:0x4a62316623ad457F02cDC5D997deD67a383EC569",
+          "command": "/filecoin/storage/reserve",
+          "resource": "urn:veridex:calibration:reports",
+          "executor": "did:key:z6MkvRXNYcE7MMduynWTgeKbDaT1iijDSC8pZqXZc8rHPrf2",
+          "maxMicroUSDFC": "3000000",
+          "proofCid": "zdpuAtRdeUMYExJa34CU634iFNsLJ2XkNCy127LFtz1zgk3et",
+          "quoteHash": "0xf078c2b47f9f520c2c76f4c5a01aee57fe626943c26f26c260af27a176310767",
+          "expiresAt": "1800604800",
+          "nonce": "0x0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "bodySha256": "0x6a79699162eed3b9722d4d11ea32b5dfca1c034b302bf8ad9741f138a6698ddd"
+        }
+      },
+      "digest": "0xdf1ff48a90aadd8316419797392fa2442dd1c33695af20e4e6f48b4f6d4e9504",
+      "cid": "zdpuB1qYFteujqE6te6HcpedQJbwaj78B6dGe13vXMatLNmNg",
+      "envelopeHex": "82584127911366e169bc9cd7a239286722f0f7ac27a2bb616350bfeb0ec867e56ea43f523efcf73e2f49aff844c1a3e8386bf9ab78ca6bc221826605c239d15ed3b8831ca261684b3401ec01e7011b8180c0016e7563616e2f696e7640312e302e30a86361756478386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663263636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378406469643a706b683a6569703135353a3331343135393a3078393943383531656161336333393736393134443633623832324336376532303145433042464262386370726681d82a5825000171122076ea1e8b49d4cd093993234fe099553db5f3dd8b707f886e36a6f189e9ffd7256373756278406469643a706b683a6569703135353a3331343135393a3078346136323331363632336164343537463032634443354439393764654436376133383345433536396461726773a4686578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a6338724850726632687265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f7274736971756f7465486173687840663037386332623437663966353230633263373666346335613031616565353766653632363934336332366632366332363061663237613137363331303736376d6d61784d6963726f55736466631a002dc6c0656e6f6e6365500c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c"
+    }
+  },
+  "passkey": {
+    "owner": {
+      "kind": "passkey",
+      "credentialId": "S7Bvjk46dxXSAdVz0KpCN2LlXavWGiwCJ4-lbMbSlOA",
+      "origin": "https://lab.example",
+      "rpId": "lab.example",
+      "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHhhTL9R1TALzBB2cdc6zO4P_2BrHzk_ogsyxyYvFiW6kbDEcTi_0DdlqNlPm5FRF0y3-SG7O11x6kMahiIHAow"
+    },
+    "agent": {
+      "kind": "passkey",
+      "credentialId": "JXjM-GRbLR3BDEZe_4Q1hZcPOn4iKWqSytVdSJonIHI",
+      "origin": "https://lab.example",
+      "rpId": "lab.example",
+      "spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEOtqxXWYla_Fc1xYDWz8EFETlEv7R3WTUunVZfSDjZvFUbSyQqD66ugFZUJnl8_-70zhMdJTeZ1n91eZe-unMZw"
+    },
+    "delegation": {
+      "display": {
+        "issuer": "did:key:zDnaejgmAHMLkBPMBWnkBxyGxpXx8LgE4WJAYDhwZzyoRAddF",
+        "audience": "did:key:zDnaemd2UacvgumesVLu8ocSUjkxJvrEhEUk6KTB9hwHES9CU",
+        "subject": "did:key:zDnaejgmAHMLkBPMBWnkBxyGxpXx8LgE4WJAYDhwZzyoRAddF",
+        "command": "/filecoin/storage/reserve",
+        "resource": "urn:veridex:calibration:reports",
+        "executor": "did:key:z6MkvRXNYcE7MMduynWTgeKbDaT1iijDSC8pZqXZc8rHPrf2",
+        "budgetMicroUSDFC": 5000000,
+        "validFrom": 1800000000,
+        "expiresAt": 1800604800,
+        "nonce": "0x0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+        "bodySha256": "0x199d2e3e78e41209a95827f1abc633b1f4fc7905165a9d44ad090d1b986ce574"
+      },
+      "challenge": "FA_uEaU9ZrqecfZgBsq8aLY1LcDIRoZPVMiOetLTeV8",
+      "cid": "zdpuAmmKqsjvsB3588bzcV1t4mjpccJ9eqbwbsa8pxMABov4K",
+      "envelopeHex": "8259014aa4697369676e61747572655840f69e267656bb6a9600a4baa5ab12e54839d3d7b0b9f2049d544f3a106106d7397fb00fe204ce7a2550bdbe9d80a0e36146c84cc59f9b3fd3f542e4e74292e44c6c63726564656e7469616c496458204bb06f8e4e3a7715d201d573d0aa423762e55dabd61a2c02278fa56cc6d294e06e636c69656e74446174614a534f4e58847b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a2246415f75456155395a72716563665a6742737138614c59314c634449526f5a50564d694f65744c54655638222c226f726967696e223a2268747470733a2f2f6c61622e6578616d706c65222c2263726f73734f726967696e223a66616c73657d7161757468656e74696361746f72446174615825c49543f704507f70cf568f1e55ad9a06fd1324ffbadafc330538e91b789ffd050500000001a261684b3401ec018024128280c0016e7563616e2f646c6740312e302e30a86361756478396469643a6b65793a7a446e61656d64325561637667756d6573564c75386f6353556a6b784a7672456845556b364b544239687748455339435563636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f5241646446636e62661a6b49d20063706f6c8383623d3d692e7265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f72747383623d3d692e6578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663283623c3d6e2e6d61784d6963726f55736466631a004c4b406373756278396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f5241646446656e6f6e6365500b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+    },
+    "invocation": {
+      "display": {
+        "issuer": "did:key:zDnaemd2UacvgumesVLu8ocSUjkxJvrEhEUk6KTB9hwHES9CU",
+        "audience": "did:key:z6MkvRXNYcE7MMduynWTgeKbDaT1iijDSC8pZqXZc8rHPrf2",
+        "subject": "did:key:zDnaejgmAHMLkBPMBWnkBxyGxpXx8LgE4WJAYDhwZzyoRAddF",
+        "command": "/filecoin/storage/reserve",
+        "resource": "urn:veridex:calibration:reports",
+        "executor": "did:key:z6MkvRXNYcE7MMduynWTgeKbDaT1iijDSC8pZqXZc8rHPrf2",
+        "maxMicroUSDFC": 3000000,
+        "proofCid": "zdpuAmmKqsjvsB3588bzcV1t4mjpccJ9eqbwbsa8pxMABov4K",
+        "quoteHash": "0xf078c2b47f9f520c2c76f4c5a01aee57fe626943c26f26c260af27a176310767",
+        "expiresAt": 1800604800,
+        "nonce": "0x0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+        "bodySha256": "0x0828cb1a371aa8b92cda4cc505395d7ac95fa14148d5c04c3045fa898cc5477a"
+      },
+      "challenge": "azeUdOvOqEuYix9hgKpJ0vkR9-VCGYFKZPh0LL1yMEs",
+      "cid": "zdpuAwf5yS5X9B8YWSdD7iVAPN1paEz7Aza5BKME54zHSnx4y",
+      "envelopeHex": "8259014aa4697369676e61747572655840c98b238b79d03cc6684b5a0619e76d2b19c4f5162011565544458ebdc4ca6b5131840665eed3f8cb00a8bc393eda69e432628a5b3976b2b18efdd6c256515e026c63726564656e7469616c496458202578ccf8645b2d1dc10c465eff843585970f3a7e22296a92cad55d489a2720726e636c69656e74446174614a534f4e58847b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22617a6555644f764f7145755969783968674b704a30766b52392d56434759464b5a5068304c4c31794d4573222c226f726967696e223a2268747470733a2f2f6c61622e6578616d706c65222c2263726f73734f726967696e223a66616c73657d7161757468656e74696361746f72446174615825c49543f704507f70cf568f1e55ad9a06fd1324ffbadafc330538e91b789ffd050500000001a261684b3401ec018024128280c0016e7563616e2f696e7640312e302e30a86361756478386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663263636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378396469643a6b65793a7a446e61656d64325561637667756d6573564c75386f6353556a6b784a7672456845556b364b54423968774845533943556370726681d82a5825000171122013f3cbf1354985de59aee870565e9a6bf7050a8ba57ac272b2b66078360d29246373756278396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f52416464466461726773a4686578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a6338724850726632687265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f7274736971756f7465486173687840663037386332623437663966353230633263373666346335613031616565353766653632363934336332366632366332363061663237613137363331303736376d6d61784d6963726f55736466631a002dc6c0656e6f6e6365500c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c"
+    }
+  }
+}
