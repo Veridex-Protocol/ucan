@@ -381,13 +381,22 @@ export function validateReport(
     check(r[key as keyof typeof expected] === v, 'settlement totals')
 }
 
+// Both endpoints are inclusive. Stay below the Calibration RPC's 360-block limit.
+export function* eventPages(first: bigint, last: bigint) {
+  const size = 300n
+  for (let start = first; start <= last; start += size) {
+    const end = start + size - 1n
+    yield { fromBlock: start, toBlock: end < last ? end : last }
+  }
+}
+
 // Historical receipts are immutable. Follow the same rail through later settlements
 // using a single block height for events, balances, operator and rail state.
-export async function follow(order: Order, report: Report) {
+export async function follow(order: Order, report: Report, atBlock?: bigint) {
   validateReport(report, order)
   check((await rpc.getChainId()) === 314159, 'Calibration only')
   const fromBlock = BigInt(report.block) + 1n
-  const blockNumber = await rpc.getBlockNumber({ cacheTime: 0 })
+  const blockNumber = atBlock ?? (await rpc.getBlockNumber({ cacheTime: 0 }))
   check(blockNumber >= fromBlock - 1n, 'RPC behind snapshot')
   const payer = getAddress(order.payer),
     railId = BigInt(report.railId)
@@ -413,6 +422,7 @@ export async function follow(order: Order, report: Report) {
     recurring = BigInt(report.recurring),
     finalized = report.settlement === 'final'
   const transactions = new Set<string>()
+  let finalization: { block: string; transaction: Hex } | null = null
   if (!finalized) {
     // If no funds or epochs changed, a fresh rail read corroborates the snapshot.
     const current = await rpc
@@ -435,16 +445,13 @@ export async function follow(order: Order, report: Report) {
         blockNumber - fromBlock <= 100000n,
         'long interval requires an archival review',
       )
-      for (let start = fromBlock; start <= blockNumber; start += 2000n) {
-        const toBlock =
-          start + 1999n < blockNumber ? start + 1999n : blockNumber
+      for (const page of eventPages(fromBlock, blockNumber)) {
         const events = await rpc.getContractEvents({
           address: pay.address,
           abi: pay.abi,
           eventName: 'RailSettled',
           args: { railId },
-          fromBlock: start,
-          toBlock,
+          ...page,
           strict: true,
         })
         for (const e of events) {
@@ -465,8 +472,7 @@ export async function follow(order: Order, report: Report) {
           abi: pay.abi,
           eventName: 'RailFinalized',
           args: { railId },
-          fromBlock: start,
-          toBlock,
+          ...page,
           strict: true,
         })
         for (const e of finals) {
@@ -475,6 +481,10 @@ export async function follow(order: Order, report: Report) {
             'unexpected finalization',
           )
           finalized = true
+          finalization = {
+            block: e.blockNumber.toString(),
+            transaction: e.transactionHash,
+          }
           transactions.add(e.transactionHash)
         }
       }
@@ -534,6 +544,7 @@ export async function follow(order: Order, report: Report) {
     block: blockNumber.toString(),
     railId: report.railId,
     transactions: [...transactions],
+    finalization,
     preview,
   }
 }

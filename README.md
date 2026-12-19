@@ -1,16 +1,42 @@
 # Veridex UCAN
 
-**Delegated Filecoin storage budgets with a TypeScript reference and Rust and Go conformance runners**
+**How can a storage buyer let an agent spend up to 1 tUSDFC for seven days without giving it the payer key?**
 
-[Cross-language checks](interop/README.md) cover the signed wallet and passkey bytes, both Calibration receipts and pinned UCAN Working Group examples. Run `sh interop/check.sh > report.json` after installing dependencies.
+A buyer signs a scoped UCAN delegation with an EVM wallet or passkey. An agent signs the exact request. A service checks authority off-chain, reserves the maximum cost and buys storage through Synapse and Filecoin Pay. Anyone with the trusted enrollment and invocation can verify what the service attested and check the later payment on Calibration.
 
-[Verify the two end-to-end Calibration purchases](FLOW.md) with `node check-flows.ts --online`. The EIP-712 owner authorized dataset 64007. A Chrome virtual WebAuthn authenticator authorized dataset 64008. Both purchases passed byte-for-byte retrieval checks. Each incurred 0.042 tUSDFC in one-time fees. Both terminated rails have outstanding epochs and a residual lockup.
+## Two purchases, two points in time
 
-The local reservation demo uses a separate seven-day 5 USDFC allowance and a 3 USDFC request. A retry returns the same evidence. A second 3 USDFC request exceeds the remaining budget and fails.
+| Owner | Dataset / rail | When storage was retrieved | Later Filecoin Pay result |
+|---|---|---|---|
+| EIP-712 software wallet | 64007 / 72403 | [Signed snapshot](fixtures/flows/evm.json) · 2 epochs outstanding | [Finalized at 4345958](https://filecoin-testnet.blockscout.com/tx/0x1c5d693e3fac13ef45ae10efdd35296e8d299b6ac16b4b91e2052f6917e4c555) |
+| WebAuthn virtual authenticator | 64008 / 72404 | [Signed snapshot](fixtures/flows/passkey.json) · 4 epochs outstanding | [Finalized at 4345959](https://filecoin-testnet.blockscout.com/tx/0x764cdf24bd7b500f6243fa56d0246f1d841970213ee328bcccf2e9ec75bb2324) |
 
-[Signing schemas](fixtures/profile-v1.json) · [Test vectors](fixtures/native-v1.json) · [Earlier standalone Calibration experiment](fixtures/calibration.json) · [Roadmap](#roadmap) · [MIT license](LICENSE)
+Both orders returned the original 4 KiB. The signed receipts recorded partial settlement. At [block 4346137](fixtures/flows/finalization.json), each payer had spent **0.042 tUSDFC** and had **0.958 available**, with zero locked and no unpaid epochs. The later observation leaves the original signatures intact.
 
-> This alpha uses provisional encoding identifiers. Reservation evidence proves only a hold. Execution receipts record storage outcomes and settlement status separately. Never fund the fixture identities.
+```sh
+npm ci --workspaces=false --ignore-scripts
+node check-flows.ts          # verify the original signed bundles offline
+node check-flows.ts --final  # reproduce the later report from Calibration
+```
+
+[Reproduction guide](FLOW.md) · [Cross-language checks](interop/README.md) · [Signing schemas](fixtures/profile-v1.json) · [Test vectors](fixtures/native-v1.json) · [Roadmap](#roadmap)
+
+## Why a signed permission needs a ledger
+
+Imagine two 3 USDFC orders arrive together under a 5 USDFC grant. Each order fits by itself. The [reservation service](src/service.ts) checks authority, expiry, revocation, the quote and remaining capacity in a single reservation workflow. SQLite serializes competing writes. Only one order can reserve 3. An authorized retry gets the same evidence. This separate [local demo](demo.ts) illustrates why services that enforce the same allowance need shared accounting.
+
+| Question | What answers it |
+|---|---|
+| Who can authorize which action? | A trusted owner binding, scoped delegation and agent invocation |
+| What can still be committed? | A ledger that counts each hold, outstanding liability or completed charge once |
+| What did the service deliver? | A signed execution receipt bound to the task and exact invocation |
+| What was actually paid? | Filecoin Pay events and balances at an identified block |
+
+A successful retrieval can precede final payment. Revocation prevents new work while earlier obligations may continue. The Calibration demo uses one disposable payer per order and retains the entire local hold. **Zero on-chain lockup does not release that hold.** Safe reuse across orders still needs a reconciled release step.
+
+The same questions apply when an agent discovers a merchant and checks out. Discovery supplies a candidate, the owner limits spending, the merchant attests to delivery and the payment provider confirms settlement. This repository implements the Filecoin reference only. UCAN checks run off-chain.
+
+The TypeScript, Rust and Go runners each matched 82 expected outcomes locally using experimental profiles and adapters. [Upstream compatibility limits](interop/README.md#upstream-compatibility) and [review discussions](#upstream-baseline) remain open. Never fund test identities.
 
 ## Architecture
 
@@ -81,6 +107,8 @@ The demo uses an injected clock and an in-memory ledger. Tests also exercise fil
 
 ## Upstream baseline
 
+Open discussions cover [receipt semantics](https://github.com/ucan-wg/receipt/pull/2#issuecomment-7873556485), [Rust verification](https://github.com/ucan-wg/rs-ucan/issues/29#issuecomment-7873556872), [Go token versions](https://github.com/ucan-wg/go-ucan/issues/125), [WebAuthn](https://github.com/ChainAgnostic/varsig/issues/20#issuecomment-7873557783) and [EIP-712 vectors](https://github.com/ChainAgnostic/varsig/pull/13#issuecomment-7873558147). These are review requests. No upstream endorsement is implied.
+
 [Core](https://github.com/ucan-wg/spec/tree/8072f3f23f451eaa1271269fe763aebcf294f4db) · [Delegation](https://github.com/ucan-wg/delegation/tree/1cb32dbc9d4d15a23bf9844a02515d760b81e816) · [Invocation](https://github.com/ucan-wg/invocation/tree/0f4c11325af6aca298b565cc19e90009d10e0197) · [Varsig](https://github.com/ChainAgnostic/varsig/tree/bd561db70df2d24b38ba54c87c69b57f1788620f) · [Receipt](https://github.com/ucan-wg/receipt/tree/f28f682bcb484cb515785b2a268d8a5b4cfc2b58)
 
 The upstream fixture check uses Ed25519 did:key identities and a varsig v1 header. The native wallet and passkey profiles bind the canonical DAG-CBOR body and use provisional headers. Envelopes are addressed with CIDv1 DAG-CBOR SHA-256. The core spec uses base58btc display. The pinned delegation fixture uses base32, so the upstream check compares the CID in the fixture's encoding. Proof links use binary CIDs.
@@ -106,7 +134,7 @@ The script checks file hashes before reading public test vectors and checks the 
 ## Roadmap
 
 - Resolve the draft encoding choices and Receipt review path. Review the adapter boundaries with upstream maintainers.
-- Bound the actual rail rate and all fixed charges. Preserve unpaid obligations beyond grant expiry and termination. The Calibration run found both a rate rounding difference and a residual lockup.
+- Bound the actual rail rate and all fixed charges. Preserve unpaid obligations beyond grant expiry and termination. Account for rate rounding and temporary lockups until the finalization event.
 - Add authenticated revocation propagation with freshness checks and a durable submission/reconciliation state machine. Keep uncertain obligations reserved through recovery. Test termination with a wind-down period extending past delegation expiry. The one-order demo retains the full hold and uses a shared local ledger.
 - Have an external team reproduce the cross-language checks and test the full provider workflow.
 

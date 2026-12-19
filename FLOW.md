@@ -1,15 +1,28 @@
 # Verify two delegated storage purchases on Filecoin Calibration
 
-Each run used a different disposable payer and owner. A single agent signed an invocation for one 4,096-byte public piece on provider 2. The service checked the delegation off-chain, reserved the entire 1 tUSDFC budget, submitted the purchase, retrieved identical bytes, terminated service and reconciled the rail. Both operator approvals were revoked. The receipts attest to successful storage and retrieval with **partial payment settlement**.
+Each run used a different disposable payer and owner. A single agent signed an invocation for one 4,096-byte public piece on provider 2. The service checked the delegation off-chain, reserved the entire 1 tUSDFC budget, submitted the purchase, retrieved identical bytes, terminated service and reconciled the rail. Both operator approvals were revoked. The receipts attest to successful storage and retrieval with **partial payment settlement at issuance**. Both rails later finalized.
+
+## Original signed snapshots
 
 | Owner signature | Dataset | Rail | Charged tUSDFC | Locked tUSDFC | Unsettled epochs | Evidence |
 |---|---:|---:|---:|---:|---:|---|
 | EIP-712, software wallet | [64007](https://filecoin-testnet.blockscout.com/tx/0x033f85117c4a7c7642be822e8fec3208689780587ac2b5095124a6a13992c841) | 72403 | 0.042 | 0.000002777777994992 | 2 | [Report](fixtures/flows/evm.json) · [Bundle](fixtures/flows/evm.cbor) |
 | WebAuthn, Chrome virtual CTAP2 authenticator | [64008](https://filecoin-testnet.blockscout.com/tx/0x0b9d27cb5e28be5d1249763df214440c69e543ef7e6cf365eee3396c6db76af0) | 72404 | 0.042 | 0.000005555555989984 | 4 | [Report](fixtures/flows/passkey.json) · [Bundle](fixtures/flows/passkey.cbor) |
 
+## Later chain evidence
+
+At block **4346137** the Filecoin Pay contract reported zero lockup for each isolated payer. Each rail reached its end epoch. The final calls emitted both `RailSettled` and `RailFinalized` with no additional charge.
+
+| Rail | Finalization transaction by block | Settled through | Charged | Available |
+|---|---|---:|---:|---:|
+| 72403 | [4345958](https://filecoin-testnet.blockscout.com/tx/0x1c5d693e3fac13ef45ae10efdd35296e8d299b6ac16b4b91e2052f6917e4c555) | 4345641 | 0.042 tUSDFC | 0.958 tUSDFC |
+| 72404 | [4345959](https://filecoin-testnet.blockscout.com/tx/0x764cdf24bd7b500f6243fa56d0246f1d841970213ee328bcccf2e9ec75bb2324) | 4345643 | 0.042 tUSDFC | 0.958 tUSDFC |
+
+The [checkpoint report](fixtures/flows/finalization.json) links each original invocation and receipt CID to its later transaction and balance. This is an unsigned, reproducible chain observation. The signed bundles remain unchanged. Replay requires a Calibration RPC with historical state and event access.
+
 ## Reproduce the checks
 
-Use Node 24.12+ in this package. The commands below require no wallet or funds. The last two read public Calibration data. The status command also simulates settlement without sending a transaction.
+Use Node 24.12+ in this package. The commands below require no wallet or funds. The last three read public Calibration data. No transaction is sent.
 
 ```sh
 npm ci --workspaces=false --ignore-scripts
@@ -17,12 +30,14 @@ npm run --workspaces=false typecheck
 npm test --workspaces=false
 node check-flows.ts
 node check-flows.ts --online
+node check-flows.ts --final
 node check-flows.ts --latest
 ```
 
 - **Offline** uses [separate test pins](fixtures/flows/pins.json) to verify the owner, agent, service, task, exact invocation, signed hold, receipt, order, report and accounting. In a deployment obtain the enrollment CID and expected invocation from independently trusted records. Anyone who replaces the bundle and its pins can substitute another order.
 - **Online** recomputes each piece CID, reads the five transaction receipts, filters logs by the SDK's pinned contracts, checks initial rail terms and reads historical account, approval and rail state at the revocation block. It rejects any discrepancy. This assumes an honest RPC with historical state. The original download is a signed service observation. The audit reconstructs the public sample and does not download from a terminated dataset.
-- **Latest** checks the immutable historical receipt first, then reads the same rail at a newer height and reconciles later payment events if state changed. It fails closed on inconsistent balances, unavailable history or an excessive scan range. A no-progress response identifies a remaining obligation. A successful simulation alone cannot mark it paid.
+- **Final** first performs the online checks, then reads later events and balances through block 4346137. It requires both finalization events, both end epochs and zero lockup, and compares the result with the full checkpoint report. Run `node check-flows.ts --export-final > observed.json` to regenerate a separate copy. A failed RPC call cannot establish finality.
+- **Latest** checks the immutable historical receipt first, then reads the same rail at a newer height and reconciles later payment events if state changed. It fails closed on inconsistent balances, unavailable history or an excessive scan range. A no-progress response identifies a remaining obligation. A successful simulation alone cannot mark it paid. Event requests use inclusive pages of 300 blocks. For intervals longer than the 100,000-block scan guard, use the fixed checkpoint for these examples.
 
 To run the standalone verifier, take the pin and invocation from a trusted source. This example checks the EIP-712 fixture.
 
@@ -40,7 +55,7 @@ All JSON token amounts are decimal strings in 10⁻¹⁸ tUSDFC. Grant budgets u
 
 Each deposit of 1 equals 0.042 charged plus 0.958 remaining. Of the charge, 0.04179 went to the payee and 0.00021 to the network. Recurring charges were zero. Both rails reached epoch 4345639. The two end epochs are 4345641 and 4345643. Their residual lockups equal the outstanding epochs times 1,388,888,997,496 base units per epoch. The validator reported no proven epochs in that range. The normal settlement simulation returned `NoProgressInSettlement` for both after revocation. No emergency settlement was used.
 
-The snapshot states are `partial` while epochs remain, `terminated-pending` when the end is reached without finalization, and `final` only with the finalization event, the end epoch reached and zero lockup. The last state is covered by local accounting tests. Neither live run reached it.
+The snapshot states are `partial` while epochs remain, `terminated-pending` when the end is reached without finalization, and `final` only with the finalization event, the end epoch reached and zero lockup. The original signed observations remain partial. Both rails reached the final state in later transactions.
 
 ## Run a fresh testnet purchase
 

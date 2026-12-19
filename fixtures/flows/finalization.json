@@ -1,0 +1,61 @@
+{
+  "chainId": 314159,
+  "asset": "tUSDFC",
+  "decimals": 18,
+  "results": [
+    {
+      "method": "evm",
+      "invocation": "zdpuAoP6UKUpMmYKG2f1WKCdeno2yj1QmiQA12yatyvJKSjmX",
+      "receiptId": "zdpuAsG6WVkFKcULdoxK9Fwjc89iD3SuZC2iK553FnqnHXwMU",
+      "dataSetId": "64007",
+      "originalBlock": "4345645",
+      "originalSettlement": "partial",
+      "settlement": "final",
+      "fixed": "42000000000000000",
+      "recurring": "0",
+      "charged": "42000000000000000",
+      "locked": "0",
+      "available": "958000000000000000",
+      "settledUpTo": "4345641",
+      "endEpoch": "4345641",
+      "unsettledEpochs": "0",
+      "block": "4346137",
+      "railId": "72403",
+      "transactions": [
+        "0x1c5d693e3fac13ef45ae10efdd35296e8d299b6ac16b4b91e2052f6917e4c555"
+      ],
+      "finalization": {
+        "block": "4345958",
+        "transaction": "0x1c5d693e3fac13ef45ae10efdd35296e8d299b6ac16b4b91e2052f6917e4c555"
+      },
+      "preview": null
+    },
+    {
+      "method": "passkey",
+      "invocation": "zdpuAqdD5d6Xb3HKgcqoDwtNM57bHhMXXFafs2yKFXtA6SUn3",
+      "receiptId": "zdpuAw4qHVRnBuxBKEGNWVSnswke71SuvEwFKPVePpnYBoz2c",
+      "dataSetId": "64008",
+      "originalBlock": "4345648",
+      "originalSettlement": "partial",
+      "settlement": "final",
+      "fixed": "42000000000000000",
+      "recurring": "0",
+      "charged": "42000000000000000",
+      "locked": "0",
+      "available": "958000000000000000",
+      "settledUpTo": "4345643",
+      "endEpoch": "4345643",
+      "unsettledEpochs": "0",
+      "block": "4346137",
+      "railId": "72404",
+      "transactions": [
+        "0x764cdf24bd7b500f6243fa56d0246f1d841970213ee328bcccf2e9ec75bb2324"
+      ],
+      "finalization": {
+        "block": "4345959",
+        "transaction": "0x764cdf24bd7b500f6243fa56d0246f1d841970213ee328bcccf2e9ec75bb2324"
+      },
+      "preview": null
+    }
+  ]
+}

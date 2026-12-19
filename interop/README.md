@@ -43,7 +43,7 @@ The batch interface reads a JSON array containing IDs, kinds and hex-encoded DAG
 | UCAN Working Group | 8 | 13 | Delegation, self-signed invocation, ordered proof chains, time windows, subjects, powerlines, policies and invalid signatures |
 | **Per language** | **20** | **62** | **82 mandatory verdicts** |
 
-The [EIP-712](../fixtures/flows/evm.json) and [WebAuthn](../fixtures/flows/passkey.json) snapshots both remain partial. The new runners check the signed evidence and its arithmetic offline. Use [the original TypeScript audit](../FLOW.md) to independently query Calibration. The old reservation corpus checks signatures and links here. Its detached wallet approval, replay handling and cumulative budget remain covered by the TypeScript application tests.
+The [EIP-712](../fixtures/flows/evm.json) and [WebAuthn](../fixtures/flows/passkey.json) snapshots both remain partial. All three runners check that historical evidence and its arithmetic offline. Both rails [later finalized](../FLOW.md#later-chain-evidence). The separate TypeScript command `node check-flows.ts --final` replays finalization against Calibration outside the 82 cases. Use [the original TypeScript audit](../FLOW.md) to independently query Calibration. The old reservation corpus checks signatures and links here. Its detached wallet approval, replay handling and cumulative budget remain covered by the TypeScript application tests.
 
 ## Upstream compatibility
 
