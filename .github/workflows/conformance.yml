@@ -19,15 +19,18 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: interop/go/go.mod
+          cache-dependency-path: interop/go/go.sum
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --locked --manifest-path interop/rust/Cargo.toml
+      - run: go test -mod=readonly ./...
+        working-directory: interop/go
       - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm test
       - run: npm run verify:flows
       - run: npm run demo:native
-      - name: Check upstream UCAN envelope signatures
-        run: |
-          vectors=$(mktemp -d)
-          for kind in delegation invocation; do
-            curl --fail --silent --show-error --retry 3 "https://raw.githubusercontent.com/ucan-wg/spec/8072f3f23f451eaa1271269fe763aebcf294f4db/fixtures/1.0.0/$kind.json" -o "$vectors/$kind.json"
-          done
-          node upstream.ts "$vectors"
+      - name: Check pinned UCAN signatures and cross-language conformance
+        run: sh interop/check.sh > "$RUNNER_TEMP/ucan-conformance.json"

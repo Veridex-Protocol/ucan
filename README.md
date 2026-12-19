@@ -1,6 +1,8 @@
 # Veridex UCAN
 
-**Experimental TypeScript reference for delegated Filecoin storage budgets**
+**Delegated Filecoin storage budgets with a TypeScript reference and Rust and Go conformance runners**
+
+[Cross-language checks](interop/README.md) cover the signed wallet and passkey bytes, both Calibration receipts and pinned UCAN Working Group examples. Run `sh interop/check.sh > report.json` after installing dependencies.
 
 [Verify the two end-to-end Calibration purchases](FLOW.md) with `node check-flows.ts --online`. The EIP-712 owner authorized dataset 64007. A Chrome virtual WebAuthn authenticator authorized dataset 64008. Both purchases passed byte-for-byte retrieval checks. Each incurred 0.042 tUSDFC in one-time fees. Both terminated rails have outstanding epochs and a residual lockup.
 
@@ -96,17 +98,17 @@ The script checks file hashes before reading public test vectors and checks the 
 
 | Implementation | Baseline | Outstanding checks |
 |---|---|---|
-| This TypeScript lab | Offline tests, 8 upstream envelope signatures and a Chrome virtual authenticator | Hardware and extension UX, full policy corpus and multi-hop chains |
+| This TypeScript lab | Offline tests, 8 upstream envelope signatures and a Chrome virtual authenticator | Hardware and extension UX, general policy and chain coverage |
 | [WG TypeScript](https://github.com/ucan-wg/ts-ucan/tree/bf35b419fe3c6360e2fde32c00b8de06bca6d6b4) | README describes older JWT format | Identify current v1 target with maintainers before claiming parity |
-| [Rust](https://github.com/ucan-wg/rs-ucan/tree/59ff9b9c8479b41072688d36709eb762ac9d8ecd) | README targets v1.0.0-rc.1, untested here | Decode and verify the same bytes, compare policy verdicts |
-| [Go](https://github.com/ucan-wg/go-ucan/tree/46ec5c698dec427af6823ee9337b203163538299) | README covers delegation and invocation with [go-varsig](https://github.com/ucan-wg/go-varsig/tree/1e3c23805a0b8ed0eb619d6a433312b9a798ccaa), untested here | Decode and verify the same bytes, compare policy verdicts |
+| [Rust](https://github.com/ucan-wg/rs-ucan/tree/59ff9b9c8479b41072688d36709eb762ac9d8ecd) | Pinned command, predicate and CID helpers with a [local adapter](interop/rust/src/main.rs) | Upstream Ed25519 decoder rejects wallet signature bytes |
+| [Go](https://github.com/ucan-wg/go-ucan/tree/46ec5c698dec427af6823ee9337b203163538299) | Pinned command, token and policy helpers with [go-varsig v1.0.0](https://github.com/ucan-wg/go-varsig/tree/v1.0.0) and a [local adapter](interop/go/main.go) | Upstream token reader rejects 1.0.0 tags |
 
 ## Roadmap
 
-- Resolve the draft encoding choices and Receipt review path. Run independent cross-language checks.
+- Resolve the draft encoding choices and Receipt review path. Review the adapter boundaries with upstream maintainers.
 - Bound the actual rail rate and all fixed charges. Preserve unpaid obligations beyond grant expiry and termination. The Calibration run found both a rate rounding difference and a residual lockup.
 - Add authenticated revocation propagation with freshness checks and a durable submission/reconciliation state machine. Keep uncertain obligations reserved through recovery. Test termination with a wind-down period extending past delegation expiry. The one-order demo retains the full hold and uses a shared local ledger.
-- Have independent implementations reproduce positive and negative vectors. Record unsupported cases as blockers. The current CLI and service share code.
+- Have an external team reproduce the cross-language checks and test the full provider workflow.
 
 ## Contributing
 

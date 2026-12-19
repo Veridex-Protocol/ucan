@@ -16,3 +16,4 @@ key
 coverage/
 dist/
 .DS_Store
+/interop/rust/target/

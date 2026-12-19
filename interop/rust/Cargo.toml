@@ -1,0 +1,20 @@
+[package]
+name = "veridex-ucan-conformance"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ucan = { git = "https://github.com/ucan-wg/rs-ucan", rev = "59ff9b9c8479b41072688d36709eb762ac9d8ecd" }
+anyhow = "1"
+base64 = "0.22"
+bs58 = "0.5"
+hex = "0.4"
+ipld-core = { version = "0.4", features = ["serde"] }
+serde_ipld_dagcbor = "0.6"
+serde_json = "1"
+ed25519-dalek = {version="2.2",features=["pkcs8"]}
+k256 = "0.13"
+p256 = "0.13"
+sha2 = "0.10"
+sha3 = "0.10"
