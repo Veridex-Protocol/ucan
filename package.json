@@ -15,7 +15,7 @@
     "viem": "2.58.14",
     "zod": "4.6.7"
   },
-  "version": "0.1.0-alpha",
+  "version": "0.2.0-alpha",
   "engines": {
     "node": ">=24.12"
   },
@@ -29,6 +29,9 @@
     "fixtures": "node demo.ts --fixtures",
     "demo:native": "node native-demo.ts",
     "test:browser": "node browser.ts",
+    "verify:flows": "node check-flows.ts",
+    "audit:flows": "node check-flows.ts --online",
+    "status:flows": "node check-flows.ts --latest",
     "test:calibration": "node evidence.ts",
     "fixtures:native": "node vectors.ts"
   },

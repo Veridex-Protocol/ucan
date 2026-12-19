@@ -1,5 +1,13 @@
 import { getAddress, verifyTypedData } from 'ethers'
-import { DLG, did, delegation, id, open, requireThat } from './tokens.ts'
+import {
+  command,
+  DLG,
+  did,
+  delegation,
+  id,
+  open,
+  requireThat,
+} from './tokens.ts'
 import type { KeyObject } from 'node:crypto'
 
 // Experimental detached approval. The service separately pins the EVM account
@@ -7,7 +15,10 @@ import type { KeyObject } from 'node:crypto'
 export function preview(proof: Uint8Array, owner: KeyObject) {
   const d = open(proof, DLG, owner, delegation)
   requireThat(
-    d.iss === did(owner) && d.sub === d.iss && d.nbf < d.exp,
+    d.cmd === command &&
+      d.iss === did(owner) &&
+      d.sub === d.iss &&
+      d.nbf < d.exp,
     'invalid owner or window',
   )
   return {

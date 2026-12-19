@@ -17,6 +17,7 @@ export const INV = 'ucan/inv@1.0.0'
 // Service-local evidence only. No UCAN Receipt tag has been assigned here.
 export const ACK = 'veridex/reservation@0.1.0'
 export const command = '/filecoin/storage/reserve'
+export const purchase = '/filecoin/storage/purchase'
 const header = Buffer.from('3401ed01ed011371', 'hex')
 const maxLength = 8192
 export function requireThat(ok: unknown, reason: string): asserts ok {
@@ -54,7 +55,7 @@ const base = {
   iss: principal,
   aud: principal,
   sub: principal,
-  cmd: z.literal(command),
+  cmd: z.enum([command, purchase]),
   nonce,
   exp: time,
 }

@@ -5,6 +5,9 @@ import { z } from 'zod'
 import {
   ACK,
   INV,
+  command,
+  purchase,
+  DLG,
   cid,
   did,
   id,
@@ -14,7 +17,7 @@ import {
   seal,
 } from './tokens.ts'
 import { identity, openNative, type Principal } from './native.ts'
-import { DLG } from './tokens.ts'
+
 import { verifyApproval } from './wallet.ts'
 
 // Values are conservative upper bounds in millionths of USDFC.
@@ -40,7 +43,12 @@ export type Binding = {
   currentQuote: () => Quote
 } & (
   | { mode?: 'legacy'; owner: KeyObject; agent: KeyObject; wallet: string }
-  | { mode: 'native'; owner: Principal; agent: Principal }
+  | {
+      mode: 'native'
+      action?: typeof purchase
+      owner: Principal
+      agent: Principal
+    }
 )
 export type Submission = {
   proof: Uint8Array
@@ -91,7 +99,9 @@ export function verifyReceipt(
 export function service(path: string, binding: Binding) {
   const db = new DatabaseSync(path)
   db.exec(`PRAGMA busy_timeout=3000;
-    CREATE TABLE IF NOT EXISTS revoked (grant_id TEXT PRIMARY KEY);
+    CREATE TABLE IF NOT EXISTS submissions (
+ invocation TEXT PRIMARY KEY, tx TEXT UNIQUE, accepted_at INTEGER NOT NULL);
+ CREATE TABLE IF NOT EXISTS revoked (grant_id TEXT PRIMARY KEY);
     CREATE TABLE IF NOT EXISTS holds (
       invocation_id TEXT PRIMARY KEY, grant_id TEXT NOT NULL,
       amount INTEGER NOT NULL CHECK(amount>0), evidence BLOB NOT NULL);
@@ -101,11 +111,12 @@ export function service(path: string, binding: Binding) {
     if (binding.mode !== 'native') {
       requireThat(approval, 'wallet approval')
       const d = verifyApproval(proof, binding.owner, binding.wallet, approval)
-      return { ...d, ledgerId: d.delegationCid }
+      return { ...d, cmd: command, ledgerId: d.delegationCid }
     }
     requireThat(approval === undefined, 'unexpected detached approval')
     const d = openNative(proof, DLG, binding.owner)
     return {
+      cmd: d.cmd,
       owner: d.iss,
       agent: d.aud,
       executor: d.pol[1][2],
@@ -117,7 +128,7 @@ export function service(path: string, binding: Binding) {
       ledgerId: id(encode([DLG, d.iss, d.nonce])),
     }
   }
-  function process(input: Submission, dryRun: boolean) {
+  function process(input: Submission, dryRun: boolean, claim = false) {
     const { resource } = binding
     const { proof, request, approval } = input
     const d = authority(proof, approval)
@@ -127,6 +138,14 @@ export function service(path: string, binding: Binding) {
       binding.mode === 'native'
         ? openNative(request, INV, binding.agent)
         : open(request, INV, binding.agent, invocation)
+    const action =
+      binding.mode === 'native' && binding.action === purchase
+        ? purchase
+        : command
+    requireThat(
+      d.cmd === action && i.cmd === action && (!claim || action === purchase),
+      'command',
+    )
     requireThat(
       d.agent === agent && i.iss === d.agent && i.sub === d.owner,
       'principal',
@@ -161,6 +180,29 @@ export function service(path: string, binding: Binding) {
       const prior = db
         .prepare('SELECT evidence FROM holds WHERE invocation_id=?')
         .get(operation)
+      if (claim) {
+        requireThat(prior, 'missing hold')
+        verifyReceipt(
+          prior.evidence as Uint8Array,
+          createPublicKey(binding.service),
+          input,
+        )
+        const current = quoteSchema.parse(binding.currentQuote())
+        requireThat(
+          current.resource === resource &&
+            current.expires > now &&
+            quoteHash(current) === i.args.quoteHash,
+          'quote',
+        )
+        const entry = db
+          .prepare(
+            'INSERT OR IGNORE INTO submissions(invocation,accepted_at) VALUES (?,?)',
+          )
+          .run(ref, now)
+        requireThat(entry.changes === 1, 'submission already claimed')
+        db.exec('COMMIT')
+        return { status: 'claimed' as const, at: now }
+      }
       if (prior) {
         // A fresh assertion over the same nonce must never return evidence for different bytes.
         if (binding.mode === 'native')
@@ -227,6 +269,43 @@ export function service(path: string, binding: Binding) {
     }
   }
   return {
+    // Only the worker that claims a live hold may submit. Uncertain broadcasts never retry.
+    claim: (input: Submission) => process(input, false, true),
+    submitted: (request: Uint8Array, tx: string, revokeProof?: Uint8Array) => {
+      requireThat(/^0x[a-f0-9]{64}$/i.test(tx), 'tx hash')
+      db.exec('BEGIN IMMEDIATE')
+      try {
+        if (revokeProof) {
+          const grant = authority(revokeProof)
+          requireThat(
+            binding.mode === 'native' &&
+              openNative(request, INV, binding.agent).prf[0].equals(
+                cid(revokeProof),
+              ),
+            'submission proof',
+          )
+          db.prepare('INSERT OR IGNORE INTO revoked VALUES (?)').run(
+            grant.ledgerId,
+          )
+        }
+        requireThat(
+          db
+            .prepare(
+              'UPDATE submissions SET tx=? WHERE invocation=? AND tx IS NULL',
+            )
+            .run(tx, id(request)).changes === 1,
+          'submission state',
+        )
+        db.exec('COMMIT')
+      } catch (error) {
+        db.exec('ROLLBACK')
+        throw error
+      }
+    },
+    submission: (request: Uint8Array) =>
+      db
+        .prepare('SELECT tx,accepted_at FROM submissions WHERE invocation=?')
+        .get(id(request)),
     reserve: (input: Submission) => process(input, false),
     dryRun: (input: Submission) => process(input, true),
     // Local operator API only. No external revocation messages accepted.

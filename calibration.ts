@@ -3,19 +3,31 @@ import { readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs'
 import { realpathSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { Synapse, calibration } from '@filoz/synapse-sdk'
-import { getAddress, http, type Hex } from 'viem'
+import { getTransactionReceipt } from 'viem/actions'
+import {
+  authorize,
+  loadAuth,
+  terms,
+  cap,
+  rate,
+  period,
+  sample,
+} from './src/order.ts'
+import { existsSync } from 'node:fs'
+import {
+  getAddress,
+  http,
+  parseEventLogs,
+  isAddressEqual,
+  type Hex,
+} from 'viem'
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts'
 import { getChainId, waitForTransactionReceipt } from 'viem/actions'
-import { requireThat } from './src/tokens.ts'
+import { DatabaseSync } from 'node:sqlite'
+import { validateOrder } from './src/execution.ts'
+import { id, requireThat } from './src/tokens.ts'
 
 const [action = 'status', directory] = process.argv.slice(2)
-const payload = Buffer.alloc(
-  4096,
-  'Veridex public Calibration storage probe v1\n',
-)
-const cap = 10n ** 18n,
-  rate = 2_000_000_000_000n,
-  period = 86400n
 const format = (x: unknown) =>
   JSON.stringify(x, (_, v) => (typeof v === 'bigint' ? String(v) : v), 2)
 async function main() {
@@ -53,6 +65,7 @@ async function main() {
     readFileSync(marker, 'utf8') === payer,
     'Use only a disposable demo payer',
   )
+  const payload = sample(payer)
   const s = Synapse.create({
     chain: calibration,
     source: 'veridex-ucan',
@@ -99,7 +112,7 @@ async function main() {
   const b = await balances()
   if (action === 'status')
     return console.log(format({ payer, operator, token, pay, ...b }))
-  if (action === 'fund' || action === 'upload') {
+  if (action === 'fund' || action === 'buy-evm' || action === 'buy-passkey') {
     requireThat(!b.rails.length, 'Use a fresh payer')
     const ctx = await s.storage.createContext({
       providerId: 2n,
@@ -142,29 +155,134 @@ async function main() {
         !costs.depositNeeded,
       'Check operator caps and deposit',
     )
+    requireThat(
+      b.filecoinPay.funds === cap &&
+        b.filecoinPay.availableFunds === cap &&
+        ctx.provider.id === 2n,
+      'isolated payer',
+    )
     write('upload-start', {
       costs,
       provider: ctx.serviceProvider,
       providerId: ctx.provider.id,
       payee: ctx.provider.payee,
     })
-    const result = await ctx.upload(payload, {
-      onPiecesAdded: (hash) => write('commit', { hash }),
-    })
-    requireThat(
-      result.complete &&
-        result.requestedCopies === 1 &&
-        result.copies.length === 1 &&
-        result.copies[0].isNewDataSet,
-      'Incomplete or reused data set',
+    const order = await terms(payer, ctx.serviceProvider, ctx.provider.payee)
+    const op = await authorize(
+      directory,
+      action === 'buy-evm' ? 'evm' : 'passkey',
+      order,
     )
-    const { providerId, dataSetId, pieceId } = result.copies[0]
+    try {
+      const stored = await ctx.store(payload)
+      requireThat(
+        stored.pieceCid.toString() === order.pieceCid &&
+          stored.size === payload.length,
+        'wrong piece',
+      )
+      op.claim()
+      const committed = await ctx.commit({
+        pieces: [{ pieceCid: stored.pieceCid }],
+        onSubmitted(hash) {
+          op.submitted(hash)
+          write('commit', { hash })
+          if (process.argv.includes('--stop-after-submit'))
+            throw Error('simulated disconnect')
+        },
+      })
+      requireThat(
+        committed.isNewDataSet && committed.pieceIds.length === 1,
+        'incomplete',
+      )
+      if (
+        committed.confirmedTxHash &&
+        committed.confirmedTxHash !== committed.txHash
+      )
+        write('replacement', { hash: committed.confirmedTxHash })
+    } catch (e) {
+      if (
+        !process.argv.includes('--stop-after-submit') ||
+        !existsSync(directory + '/commit.json')
+      )
+        throw e
+      console.log(
+        'Interrupted after broadcast. Run recover to verify chain state.',
+      )
+      return
+    } finally {
+      op.close()
+    }
+  }
+  const commitHash = () =>
+    read(existsSync(directory + '/replacement.json') ? 'replacement' : 'commit')
+      .hash as Hex
+  if (
+    action === 'recover' ||
+    action === 'buy-evm' ||
+    action === 'buy-passkey'
+  ) {
+    const a = loadAuth(directory)
+    const order = a.root.order
+    requireThat(
+      order.payer === payer && order.operator === operator,
+      'payee binding',
+    )
+    const db = new DatabaseSync(directory + '/ledger.sqlite', {
+      readOnly: true,
+    })
+    const row = db
+      .prepare('SELECT tx,accepted_at FROM submissions WHERE invocation=?')
+      .get(id(a.request))
+    db.close()
+    requireThat(
+      row && typeof row.accepted_at === 'number' && typeof row.tx === 'string',
+      'Unknown broadcast. Reconcile manually before taking any action.',
+    )
+    await validateOrder(
+      a,
+      readFileSync(directory + '/trust.txt', 'utf8'),
+      row.accepted_at,
+    )
+    if (!existsSync(directory + '/commit.json'))
+      write('commit', { hash: row.tx })
+    requireThat(read('commit').hash === row.tx, 'unexpected submission')
+    const hash = commitHash()
+    await wait(hash)
+    const tx = await getTransactionReceipt(s.readClient, { hash })
+    const fwss = calibration.contracts.fwss
+    const events = parseEventLogs({
+      abi: fwss.abi,
+      logs: tx.logs.filter((l) => isAddressEqual(l.address, fwss.address)),
+    })
+    const created = events.filter((l) => l.eventName === 'DataSetCreated')
+    const pieces = events.filter((l) => l.eventName === 'PieceAdded')
+    requireThat(
+      created.length === 1 && pieces.length === 1,
+      'expected one data set and piece',
+    )
+    const d = created[0].args,
+      p = pieces[0].args
+    const { calculate } = await import('@filoz/synapse-core/piece')
+    const piece = await calculate(payload)
+    requireThat(
+      isAddressEqual(d.payer, payer) &&
+        d.providerId === 2n &&
+        isAddressEqual(d.serviceProvider, getAddress(order.provider)) &&
+        isAddressEqual(d.payee, getAddress(order.payee)) &&
+        d.dataSetId === p.dataSetId &&
+        p.pieceCid.data === '0x' + Buffer.from(piece.bytes).toString('hex') &&
+        order.pieceCid === piece.toString(),
+      'commit evidence',
+    )
+    if (existsSync(directory + '/uploaded.json'))
+      return console.log('Already recovered', d.dataSetId)
     return write('uploaded', {
-      providerId,
-      dataSetId,
-      pieceId,
-      pieceCid: result.pieceCid.toString(),
-      size: result.size,
+      dataSetId: d.dataSetId,
+      providerId: d.providerId,
+      pieceId: p.pieceId,
+      pieceCid: piece.toString(),
+      size: payload.length,
+      railId: d.pdpRailId,
     })
   }
   const u = read('uploaded')
@@ -174,7 +292,7 @@ async function main() {
   )
   const dataSetId = BigInt(u.dataSetId)
   if (action === 'verify') {
-    const block = await wait(read('commit').hash)
+    const block = await wait(commitHash())
     const ctx = await s.storage.createContext({ dataSetId })
     const provider = read('upload-start')
     requireThat(
@@ -186,6 +304,7 @@ async function main() {
     requireThat(payload.equals(bytes), 'Download mismatch')
     requireThat(b.rails.length === 1, 'Expected one storage rail')
     const railId = b.rails[0].railId
+    requireThat(railId === BigInt(u.railId), 'rail link')
     const rail = await s.payments.getRail({ railId })
     requireThat(
       getAddress(rail.from) === payer &&

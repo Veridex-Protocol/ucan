@@ -1,0 +1,10 @@
+{
+  "evm": {
+    "pin": "zdpuApGLkyKDRjZu93GcRjjFA2rqbvN6fGVCccsAqADGvCKrA",
+    "invocation": "zdpuAoP6UKUpMmYKG2f1WKCdeno2yj1QmiQA12yatyvJKSjmX"
+  },
+  "passkey": {
+    "pin": "zdpuAodrnnqQWPzfCwKhe6ooxAXFTJkFHt7JtAH6YtqtNDT2w",
+    "invocation": "zdpuAqdD5d6Xb3HKgcqoDwtNM57bHhMXXFafs2yKFXtA6SUn3"
+  }
+}

@@ -2,13 +2,13 @@
 
 **Experimental TypeScript reference for delegated Filecoin storage budgets**
 
-An owner signs a seven-day, 5 USDFC allowance. An agent requests a reservation of 3 USDFC. The service verifies both signatures, checks the quote, and records a hold. A retry returns the existing evidence. A second 3 USDFC request exceeds the remaining budget and fails.
+[Verify the two end-to-end Calibration purchases](FLOW.md) with `node check-flows.ts --online`. The EIP-712 owner authorized dataset 64007. A Chrome virtual WebAuthn authenticator authorized dataset 64008. Both purchases passed byte-for-byte retrieval checks. Each incurred 0.042 tUSDFC in one-time fees. Both terminated rails have outstanding epochs and a residual lockup.
 
-Both the owner and agent can use an EVM wallet or a WebAuthn passkey. The example runs locally without access to funds. A separate Calibration experiment tested storage, retrieval, termination and settlement with a disposable payer.
+The local reservation demo uses a separate seven-day 5 USDFC allowance and a 3 USDFC request. A retry returns the same evidence. A second 3 USDFC request exceeds the remaining budget and fails.
 
-[Signing schemas](fixtures/profile-v1.json) · [Test vectors](fixtures/native-v1.json) · [Calibration transactions](fixtures/calibration.json) · [Roadmap](#roadmap) · [MIT license](LICENSE)
+[Signing schemas](fixtures/profile-v1.json) · [Test vectors](fixtures/native-v1.json) · [Earlier standalone Calibration experiment](fixtures/calibration.json) · [Roadmap](#roadmap) · [MIT license](LICENSE)
 
-> This alpha uses provisional encoding identifiers. The local evidence records a reservation. It does not prove a storage purchase or a settled payment. Never fund the fixture identities.
+> This alpha uses provisional encoding identifiers. Reservation evidence proves only a hold. Execution receipts record storage outcomes and settlement status separately. Never fund the fixture identities.
 
 ## Architecture
 
@@ -20,9 +20,11 @@ flowchart LR
   Q[Trusted quote] --> S
   S --> L[(Shared SQLite ledger)]
   S --> R[Signed reservation evidence]
-  subgraph Independent testnet experiment
+  L -->|Claim live purchase| P
+  subgraph Calibration purchase
     P[Disposable payer] --> A[Synapse SDK]
     A --> C[Calibration storage and Filecoin Pay]
+    C --> T[Reconciliation and signed receipt]
   end
 ```
 
@@ -54,6 +56,8 @@ Use Node 24.12+ with built-in TypeScript and SQLite. Tested on Node 26.3. Run in
 npm ci --workspaces=false --ignore-scripts
 npm run --workspaces=false typecheck
 npm test --workspaces=false
+node check-flows.ts   # both signed purchase bundles, offline
+node check-flows.ts --latest  # live read-only reconciliation
 node native-demo.ts
 node browser.ts       # local Chrome, virtual authenticator
 node evidence.ts      # public Calibration RPC, read only
@@ -92,7 +96,7 @@ The script checks file hashes before reading public test vectors and checks the 
 
 | Implementation | Baseline | Outstanding checks |
 |---|---|---|
-| This TypeScript lab | 31 offline tests, 8 upstream envelope signatures and a Chrome virtual authenticator | Hardware and extension UX, full policy corpus and multi-hop chains |
+| This TypeScript lab | Offline tests, 8 upstream envelope signatures and a Chrome virtual authenticator | Hardware and extension UX, full policy corpus and multi-hop chains |
 | [WG TypeScript](https://github.com/ucan-wg/ts-ucan/tree/bf35b419fe3c6360e2fde32c00b8de06bca6d6b4) | README describes older JWT format | Identify current v1 target with maintainers before claiming parity |
 | [Rust](https://github.com/ucan-wg/rs-ucan/tree/59ff9b9c8479b41072688d36709eb762ac9d8ecd) | README targets v1.0.0-rc.1, untested here | Decode and verify the same bytes, compare policy verdicts |
 | [Go](https://github.com/ucan-wg/go-ucan/tree/46ec5c698dec427af6823ee9337b203163538299) | README covers delegation and invocation with [go-varsig](https://github.com/ucan-wg/go-varsig/tree/1e3c23805a0b8ed0eb619d6a433312b9a798ccaa), untested here | Decode and verify the same bytes, compare policy verdicts |
@@ -101,7 +105,7 @@ The script checks file hashes before reading public test vectors and checks the 
 
 - Resolve the draft encoding choices and Receipt review path. Run independent cross-language checks.
 - Bound the actual rail rate and all fixed charges. Preserve unpaid obligations beyond grant expiry and termination. The Calibration run found both a rate rounding difference and a residual lockup.
-- Add authenticated revocation propagation with freshness checks and a durable submission/reconciliation state machine. Keep uncertain obligations reserved through recovery. Test termination with a wind-down period extending past delegation expiry. No hold release or live execution is implemented here.
+- Add authenticated revocation propagation with freshness checks and a durable submission/reconciliation state machine. Keep uncertain obligations reserved through recovery. Test termination with a wind-down period extending past delegation expiry. The one-order demo retains the full hold and uses a shared local ledger.
 - Have independent implementations reproduce positive and negative vectors. Record unsupported cases as blockers. The current CLI and service share code.
 
 ## Contributing

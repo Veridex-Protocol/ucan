@@ -1,0 +1,36 @@
+{
+  "method": "passkey",
+  "task": "bafyreidy7gors677cainu3beyidvhhk4k2jk37azzblyd6myspmp4fi3gm",
+  "receiptId": "zdpuAw4qHVRnBuxBKEGNWVSnswke71SuvEwFKPVePpnYBoz2c",
+  "observation": {
+    "net": "41790000000000000",
+    "refs": {
+      "commit": "0x0b9d27cb5e28be5d1249763df214440c69e543ef7e6cf365eee3396c6db76af0",
+      "deposit": "0x82a0dd65756ba2c7395bb6c6291fb7e9ae665c491f9398da6bd2035661dd27b2",
+      "revocation": "0xc527a0a4e2c8cd473d472283187ef28587d2224ea49208265259ec7a1604f1d2",
+      "settlement": "0x9969e33af12f7465d062a380da6812eae9e142b88c527d8c4e6d201b8f2983c1",
+      "termination": "0x465d966126ea6d4d7dee0668847f438f438ff4c6239d76ee3baf13db05f619db"
+    },
+    "block": "4345648",
+    "chain": 314159,
+    "fixed": "42000000000000000",
+    "locked": "5555555989984",
+    "railId": "72404",
+    "charged": "42000000000000000",
+    "endEpoch": "4345643",
+    "pieceCid": "bafkzcibdyapqr6eh6b66g726oe55baqceabuiy45wucsuu7e56bk24jutxfcx7a6",
+    "available": "957994444444010016",
+    "dataSetId": "64008",
+    "recurring": "0",
+    "acceptedAt": 1797695471,
+    "networkFee": "210000000000000",
+    "settlement": "partial",
+    "commitBlock": "4345637",
+    "paymentRate": "1388888997496",
+    "settledUpTo": "4345639",
+    "downloadSha256": "6974b2c0d8a8d610d9e8a0339920f275967d39263054efb22ac193d777e8ae70",
+    "operatorRevoked": true,
+    "unsettledEpochs": "4",
+    "operatorCommission": "0"
+  }
+}

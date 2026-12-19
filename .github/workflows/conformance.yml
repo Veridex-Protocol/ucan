@@ -22,6 +22,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm test
+      - run: npm run verify:flows
       - run: npm run demo:native
       - name: Check upstream UCAN envelope signatures
         run: |
