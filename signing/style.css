@@ -1,0 +1,150 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  padding: 0 22px 60px;
+  max-width: 724px;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  color: #172952;
+  background: white;
+}
+header,
+header strong,
+.terms,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+.terms {
+  justify-content: space-between;
+}
+header {
+  border-bottom: 1px solid #c8d7e7;
+  padding: 22px 0;
+  color: #456180;
+  font-size: 14px;
+}
+header strong {
+  font-size: 21px;
+  color: #172952;
+  gap: 7px;
+  letter-spacing: -0.6px;
+}
+h1,
+h2 {
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 42px);
+  margin: 38px 0 14px;
+}
+h2 {
+  font-size: 23px;
+  margin: 29px 0 12px;
+}
+p {
+  margin: 8px 0 18px;
+  color: #456180;
+}
+section {
+  padding: 22px;
+  background: #edf4fa;
+  border-radius: 12px;
+  margin: 24px 0;
+}
+section p,
+.terms,
+dt {
+  font-size: 14px;
+}
+section p {
+  margin: 0;
+}
+b {
+  display: block;
+  font-size: clamp(18px, 3.7vw, 27px);
+  font-variant-numeric: tabular-nums;
+}
+.terms > div + div {
+  text-align: right;
+  color: #184cc4;
+}
+.meter {
+  border-radius: 6px;
+  height: 9px;
+  background: linear-gradient(90deg, #184cc4 60%, #c7d7ea 60%);
+  margin: 16px 0;
+}
+.actions {
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 48px;
+  border-radius: 8px;
+  background: #184cc4;
+  color: white;
+  padding: 11px 18px;
+  border: 1px solid #184cc4;
+}
+.light {
+  background: white;
+  color: #184cc4;
+}
+button:hover {
+  background: #172952;
+  color: white;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+:focus-visible {
+  outline: 3px solid #a14b06;
+  outline-offset: 4px;
+}
+summary {
+  padding: 12px 0;
+  color: #184cc4;
+  cursor: pointer;
+}
+pre,
+dd {
+  font:
+    14px/1.5 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+dt {
+  margin-top: 12px;
+  color: #456180;
+}
+#status {
+  font-weight: 600;
+  color: #172952;
+}
+@media (max-width: 480px) {
+  section {
+    padding: 15px;
+  }
+  .actions button {
+    width: 100%;
+  }
+  header {
+    font-size: 13px;
+  }
+  .terms {
+    font-size: 13px;
+  }
+}

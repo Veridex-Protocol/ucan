@@ -17,3 +17,8 @@ coverage/
 dist/
 .DS_Store
 /interop/rust/target/
+
+# Local manual signing exports
+*.cbor
+!fixtures/flows/evm.cbor
+!fixtures/flows/passkey.cbor

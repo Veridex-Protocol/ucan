@@ -15,7 +15,7 @@
     "viem": "2.58.14",
     "zod": "4.6.7"
   },
-  "version": "0.3.1-alpha",
+  "version": "0.4.0-alpha",
   "engines": {
     "node": ">=24.12"
   },
@@ -31,6 +31,8 @@
     "test:interop": "node interop.ts all",
     "test:interop:go": "node interop.ts go",
     "test:interop:rust": "node interop.ts rust",
+    "demo:signing": "node signing.ts",
+    "test:signing": "node signing-test.ts",
     "test:browser": "node browser.ts",
     "verify:flows": "node check-flows.ts",
     "audit:flows": "node check-flows.ts --online",

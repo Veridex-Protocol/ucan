@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Review a Filecoin storage delegation | Veridex</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/app.js" defer></script>
+  <header>
+    <strong
+      ><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true">
+        <path fill="#184cc4" d="M0 1h7l7 13 7-13h7L16 23h-4z" /></svg
+      >Veridex</strong
+    >Local signing demo
+  </header>
+  <main>
+    <h1>Delegate a storage reservation</h1>
+    <p>
+      Filecoin Calibration · Simulated storage only. No funds move, no
+      transaction is submitted and the agent key stays in memory.
+    </p>
+    <section aria-label="Proposed spending limits">
+      <div class="terms">
+        <div>Agent ceiling<b>5 tUSDFC</b></div>
+        <div>Local reservation<b>3 tUSDFC</b></div>
+      </div>
+      <div class="meter"></div>
+      <p>
+        One request for the local preview service. Permission expires 10 minutes
+        after preview creation.
+      </p>
+    </section>
+    <div id="start">
+      <h2>Choose your signing method</h2>
+      <p>
+        Use a test account on Calibration (314159) or create a new localhost
+        passkey. You’ll review the delegation before signing.
+      </p>
+      <div class="actions">
+        <button id="passkey">Create a passkey</button
+        ><button class="light" id="wallet">Connect MetaMask</button>
+      </div>
+    </div>
+    <div id="preview" hidden>
+      <h2 tabindex="-1" id="review">Review your delegation</h2>
+      <dl id="terms"></dl>
+      <details>
+        <summary>Inspect signed fields</summary>
+        <pre id="payload"></pre>
+      </details>
+      <div class="actions">
+        <button id="sign">Sign delegation</button
+        ><button class="light" id="cancel">Cancel</button>
+      </div>
+    </div>
+    <div id="done" hidden>
+      <h2 id="success" tabindex="-1">Local reservation verified</h2>
+      <p>
+        The owner signed the delegation, the agent invoked it and the service
+        signed a reservation. No payment was submitted.
+      </p>
+      <dl id="results"></dl>
+      <p>
+        Keep the owner and executor IDs separately for offline checks. The
+        evidence includes identifiers, signatures and, for passkeys, a
+        credential ID and public key. Keep this file private.
+      </p>
+      <div class="actions">
+        <button id="save">Download evidence</button
+        ><button class="light" id="reset">Start again</button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+</html>
