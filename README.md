@@ -4,6 +4,10 @@
 
 A buyer signs a scoped UCAN delegation with an EVM wallet or passkey. An agent signs the exact request. A service checks authority off-chain, reserves the maximum cost and buys storage through Synapse and Filecoin Pay. Anyone with the trusted enrollment and invocation can verify what the service attested and check the later payment on Calibration.
 
+## Verify a decision from the command line
+
+[Run the receipt examples](RECEIPTS.md) with an EIP-712 or simulated passkey owner. Compare the signed hold on retry, verify budget and revocation failures, and test why the same task ID can refer to two different signed requests. The examples use public test keys and never submit a transaction.
+
 ## Sign a delegation in Chrome
 
 [Run the local signing demo](SIGNING.md) with MetaMask or a WebAuthn passkey. The preview shows the agent, executor, resource, limit and expiry. Each run creates a new agent and service. The owner signs a ten-minute permission capped at 5 tUSDFC. The service records one simulated 3 tUSDFC reservation in memory.

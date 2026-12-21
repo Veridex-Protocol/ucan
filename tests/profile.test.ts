@@ -92,31 +92,33 @@ test('fresh service reads prior holds and both instances enforce local revocatio
   }
 })
 
-test(
-  'two simultaneous writers cannot reserve 6 against a budget of 5',
-  { timeout: 15000 },
-  async () => {
-    const dir = temp(),
-      path = join(dir, 'race.db')
-    const gate = new SharedArrayBuffer(4)
-    const workers = [6, 7].map(
-      (n) =>
-        new Worker(new URL('./race.ts', import.meta.url), {
-          workerData: { n, path, gate },
-        }),
-    )
-    try {
-      await Promise.all(workers.map((w) => once(w, 'message')))
-      const results = Promise.all(workers.map((w) => once(w, 'message')))
-      Atomics.store(new Int32Array(gate), 0, 1)
-      Atomics.notify(new Int32Array(gate), 0)
-      assert.deepEqual((await results).flat().sort(), ['budget', 'reserved'])
-    } finally {
-      await Promise.all(workers.map((w) => w.terminate()))
-      rmSync(dir, { recursive: true })
-    }
-  },
-)
+for (const method of ['legacy', 'evm', 'passkey'])
+  test(
+    method +
+      ' | two simultaneous writers cannot reserve 6 against a budget of 5',
+    { timeout: 15000 },
+    async () => {
+      const dir = temp(),
+        path = join(dir, 'race.db')
+      const gate = new SharedArrayBuffer(4)
+      const workers = [6, 7].map(
+        (n) =>
+          new Worker(new URL('./race.ts', import.meta.url), {
+            workerData: { n, path, gate, method },
+          }),
+      )
+      try {
+        await Promise.all(workers.map((w) => once(w, 'message')))
+        const results = Promise.all(workers.map((w) => once(w, 'message')))
+        Atomics.store(new Int32Array(gate), 0, 1)
+        Atomics.notify(new Int32Array(gate), 0)
+        assert.deepEqual((await results).flat().sort(), ['budget', 'reserved'])
+      } finally {
+        await Promise.all(workers.map((w) => w.terminate()))
+        rmSync(dir, { recursive: true })
+      }
+    },
+  )
 
 type F = Awaited<ReturnType<typeof fixture>>
 const negatives: [string, (f: F) => void | Promise<void>, RegExp][] = [

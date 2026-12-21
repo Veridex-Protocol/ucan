@@ -96,6 +96,14 @@ export function verifyReceipt(
   return r
 }
 
+export class ReservationDenied extends Error {
+  readonly reason: 'budget' | 'revoked'
+  constructor(reason: 'budget' | 'revoked') {
+    super(reason)
+    this.reason = reason
+  }
+}
+
 export function service(path: string, binding: Binding) {
   const db = new DatabaseSync(path)
   db.exec(`PRAGMA busy_timeout=3000;
@@ -173,10 +181,8 @@ export function service(path: string, binding: Binding) {
     try {
       const now = z.number().int().nonnegative().parse(binding.clock())
       requireThat(now >= d.validFrom && now < i.exp, 'time')
-      requireThat(
-        !db.prepare('SELECT 1 FROM revoked WHERE grant_id=?').get(d.ledgerId),
-        'revoked',
-      )
+      if (db.prepare('SELECT 1 FROM revoked WHERE grant_id=?').get(d.ledgerId))
+        throw new ReservationDenied('revoked')
       const prior = db
         .prepare('SELECT evidence FROM holds WHERE invocation_id=?')
         .get(operation)
@@ -236,7 +242,8 @@ export function service(path: string, binding: Binding) {
           'SELECT COALESCE(SUM(amount),0) AS n FROM holds WHERE grant_id=?',
         )
         .get(d.ledgerId)!.n as number
-      requireThat(total <= d.budgetMicroUSDFC - used, 'budget')
+      if (total > d.budgetMicroUSDFC - used)
+        throw new ReservationDenied('budget')
       if (dryRun) {
         db.exec('COMMIT')
         return { status: 'eligible' as const, exposure: total }
