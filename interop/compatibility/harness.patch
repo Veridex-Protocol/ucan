@@ -1,0 +1,244 @@
+--- a/interop.ts
++++ b/interop.ts
+@@ -162,7 +162,12 @@
+     probes.push({
+       id: method + '/' + tag,
+       kind: 'probe',
+-      data: hex(encode({ tag, raw })),
++      data: hex(encode({ tag, raw, key: tag === DLG ? b.owner : b.agent })),
++    })
++    probes.push({
++      id: method + '/' + tag + '/changed-signature',
++      kind: 'probe',
++      data: hex(encode({ tag, raw: corrupt(raw), key: tag === DLG ? b.owner : b.agent })),
+     })
+     const [, body] = decode(raw) as [unknown, unknown]
+     cases.push({
+--- a/interop/go/codec.go
++++ b/interop/go/codec.go
+@@ -94,6 +94,12 @@
+ }
+ func service(raw []byte, tag string, key ed25519.PublicKey) M {
+ 	const hdr = "3401ed01ed011371"
++	if tag == dlg || tag == inv {
++		return verifiedProfile(raw, tag, hdr, func(sig, body []byte, p M) {
++			eq(p["iss"], did([]byte{0xed, 1}, key))
++			check(ed25519.Verify(key, body, sig), "ed25519")
++		})
++	}
+ 	sig, body, p := envelope(raw, tag, hdr)
+ 	eq(must(varsig.Decode(unhex(hdr))).Encode(), unhex(hdr))
+ 	eq(p["iss"], did([]byte{0xed, 1}, key))
+@@ -148,7 +154,25 @@
+ 	if kind == "passkey" {
+ 		header = "3401ec018024128280c001"
+ 	}
+-	sig, body, p := envelope(raw, tag, header)
++	var p M
++	var result string
++	p = verifiedProfile(raw, tag, header, func(sig, body []byte, claims M) {
++		result = walletSignature(sig, body, claims, tag, key, kind)
++	})
++	return p, result
++}
++func verifiedProfile(raw []byte, tag, header string, verify func([]byte, []byte, M)) M {
++	check(len(raw) <= 8192, "token size")
++	var p M
++	verified := must(token.VerifyWithProfile(raw, tag, unhex(header), func(sig, body []byte, payload ipld.Node) error {
++		p = unpack(must(ipld.Encode(payload, dagcbor.Encode))).(M)
++		verify(sig, body, p)
++		return nil
++	}))
++	eq(verified.Bytes(), cid(raw))
++	return p
++}
++func walletSignature(sig, body []byte, p M, tag string, key M, kind string) string {
+ 	eq(len(p["nonce"].([]byte)), 16)
+ 	if kind == "evm" {
+ 		hash := digest(tag, p, body)
+@@ -162,7 +186,7 @@
+ 		addr := address(pub)
+ 		eq(key["address"], addr)
+ 		eq(p["iss"], "did:pkh:eip155:314159:"+addr)
+-		return p, "0x" + hx(hash)
++		return "0x" + hx(hash)
+ 	}
+ 	eq(kind, "passkey")
+ 	pub := must(x509.ParsePKIXPublicKey(key["spki"].([]byte))).(*ecdsa.PublicKey)
+@@ -198,5 +222,5 @@
+ 	eq(len(rs), 64)
+ 	r, s := new(big.Int).SetBytes(rs[:32]), new(big.Int).SetBytes(rs[32:])
+ 	check(s.Cmp(new(big.Int).Rsh(new(big.Int).Set(pub.Params().N), 1)) <= 0 && ecdsa.Verify(pub, sha(append(bytes.Clone(auth), sha(client)...)), r, s), "passkey signature")
+-	return p, challenge
+-}
++	return challenge
++}
+--- a/interop/go/main.go
++++ b/interop/go/main.go
+@@ -13,7 +13,6 @@
+
+ 	"github.com/ucan-wg/go-ucan/pkg/command"
+ 	"github.com/ucan-wg/go-ucan/pkg/policy"
+-	"github.com/ucan-wg/go-ucan/token"
+ )
+
+ type Vector struct{ ID, Kind, Data, Pin, Invocation string }
+@@ -120,11 +119,9 @@
+ 	var result M
+ 	switch v.Kind {
+ 	case "probe":
+-		_, _, err := token.FromSealed(b["raw"].([]byte))
+-		if err != nil {
+-			return M{"id": v.ID, "error": err.Error()}
+-		}
+-		result = M{"decoded": "yes"}
++		raw := b["raw"].([]byte)
++		_, input := native(raw, b["tag"].(string), b["key"].(M))
++		result = M{"cid": id(raw), "input": input}
+ 	case "sign":
+ 		result = signFixture(b)
+ 	case "chain":
+--- a/interop/go/go.mod
++++ b/interop/go/go.mod
+@@ -29,3 +29,5 @@
+ 	golang.org/x/sys v0.43.0 // indirect
+ 	lukechampine.com/blake3 v1.3.0 // indirect
+ )
++
++replace github.com/ucan-wg/go-ucan => ../../../go-ucan
+--- a/interop/rust/Cargo.lock
++++ b/interop/rust/Cargo.lock
+@@ -924,7 +924,6 @@
+ [[package]]
+ name = "ucan"
+ version = "0.5.0"
+-source = "git+https://github.com/ucan-wg/rs-ucan?rev=59ff9b9c8479b41072688d36709eb762ac9d8ecd#59ff9b9c8479b41072688d36709eb762ac9d8ecd"
+ dependencies = [
+  "bs58",
+  "ed25519-dalek",
+@@ -963,7 +962,6 @@
+ [[package]]
+ name = "varsig"
+ version = "0.1.0"
+-source = "git+https://github.com/ucan-wg/rs-ucan?rev=59ff9b9c8479b41072688d36709eb762ac9d8ecd#59ff9b9c8479b41072688d36709eb762ac9d8ecd"
+ dependencies = [
+  "async-signature",
+  "ed25519-dalek",
+--- a/interop/rust/Cargo.toml
++++ b/interop/rust/Cargo.toml
+@@ -5,7 +5,7 @@
+ publish = false
+
+ [dependencies]
+-ucan = { git = "https://github.com/ucan-wg/rs-ucan", rev = "59ff9b9c8479b41072688d36709eb762ac9d8ecd" }
++ucan = { path = "../../../rs-ucan/ucan" }
+ anyhow = "1"
+ base64 = "0.22"
+ bs58 = "0.5"
+--- a/interop/rust/src/codec.rs
++++ b/interop/rust/src/codec.rs
+@@ -99,6 +99,25 @@
+     Ok((sig.clone(), pack(&a[1])?, a[1].field(tag)?.clone()))
+ }
+ pub fn service(raw: &V, tag: &str, key: &ed25519_dalek::VerifyingKey) -> Result<V> {
++    if matches!(tag, "ucan/inv@1.0.0" | "ucan/dlg@1.0.0") {
++        let bytes = pack(raw)?;
++        ensure!(bytes.len() <= 8192, "token size");
++        return ucan::envelope::profile::verify_with(
++            &bytes,
++            tag,
++            &hex::decode("3401ed01ed011371")?,
++            |sig, body, p| -> Result<V> {
++                let did = format!(
++                    "did:key:{}",
++                    base58(&[&[0xed, 1][..], key.as_bytes()].concat())
++                );
++                ensure!(p.str("iss")? == did, "issuer");
++                key.verify_strict(body, &ed25519_dalek::Signature::from_slice(sig)?)?;
++                Ok(p.clone())
++            },
++        )
++        .map_err(|e| anyhow::anyhow!("{e:?}"));
++    }
+     let (sig, body, p) = envelope(raw, tag, "3401ed01ed011371")?;
+     let did = format!(
+         "did:key:{}",
+@@ -198,18 +217,29 @@
+ }
+ pub fn native(v: &V, tag: &str, key: &V) -> Result<(V, String)> {
+     let kind = key.str("kind")?;
+-    let (sig, body, p) = envelope(
+-        v,
+-        tag,
+-        match kind {
+-            "evm" => "3401ec01e7011b8180c001",
+-            "passkey" => "3401ec018024128280c001",
+-            _ => bail!("key kind"),
+-        },
+-    )?;
++    let header = hex::decode(match kind {
++        "evm" => "3401ec01e7011b8180c001",
++        "passkey" => "3401ec018024128280c001",
++        _ => bail!("key kind"),
++    })?;
++    let raw = pack(v)?;
++    ensure!(raw.len() <= 8192, "token size");
++    ucan::envelope::profile::verify_with(&raw, tag, &header, |sig, body, p| {
++        wallet_signature(sig, body, p.clone(), tag, key, kind)
++    })
++    .map_err(|e| anyhow::anyhow!("{e:?}"))
++}
++fn wallet_signature(
++    sig: &[u8],
++    body: &[u8],
++    p: V,
++    tag: &str,
++    key: &V,
++    kind: &str,
++) -> Result<(V, String)> {
+     ensure!(p.bytes("nonce")?.len() == 16, "nonce");
+     if kind == "evm" {
+-        let hash = digest(tag, &p, &body)?;
++        let hash = digest(tag, &p, body)?;
+         ensure!(sig.len() == 65 && matches!(sig[64], 27 | 28), "recovery");
+         let signature = Signature::from_slice(&sig[..64])?;
+         ensure!(signature.normalize_s().is_none(), "signature form");
+@@ -237,7 +267,7 @@
+         ),
+         "fixture origin"
+     );
+-    let a = unpack(&sig)?;
++    let a = unpack(sig)?;
+     a.size(4)?;
+     let cred = key.bytes("credentialId")?;
+     ensure!(
+@@ -265,7 +295,7 @@
+         V::Bytes(cred.into()),
+         V::String(rp.into()),
+         V::String(origin.into()),
+-        V::Bytes(body),
++        V::Bytes(body.to_vec()),
+     ]))?));
+     ensure!(c["challenge"] == challenge, "challenge");
+     let signature = p256::ecdsa::Signature::from_slice(a.bytes("signature")?)?;
+--- a/interop/rust/src/main.rs
++++ b/interop/rust/src/main.rs
+@@ -238,15 +238,9 @@
+         .authorize()?
+         .2),
+         Some("probe") => {
+-            let bytes = b.bytes("raw")?;
+-            if b.str("tag")? == DLG {
+-                serde_ipld_dagcbor::from_slice::<ucan::Delegation<ucan::did::Ed25519Did>>(bytes)?;
+-            } else {
+-                serde_ipld_dagcbor::from_slice::<
+-                    ucan::invocation::Invocation<ucan::did::Ed25519Did>,
+-                >(bytes)?;
+-            }
+-            Ok(json!({"decoded":"yes"}))
++            let raw = unpack(b.bytes("raw")?)?;
++            let (_, input) = native(&raw, b.str("tag")?, b.field("key")?)?;
++            Ok(json!({"cid":id(&raw),"input":input}))
+         }
+         Some("sign") => sign_fixture::sign_fixture(&b),
+         Some("chain") => chain::chain(&b),

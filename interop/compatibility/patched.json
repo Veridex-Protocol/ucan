@@ -1,0 +1,1729 @@
+{
+  "profile": "veridex-ucan-v1",
+  "inputSha256": "ccb86de40a314a2448dc624683e93e7fd2dac48660fc504edfe1dc1811077130",
+  "summary": {
+    "total": 82,
+    "accept": 20,
+    "reject": 62
+  },
+  "upstreamProbes": {
+    "rust": [
+      {
+        "id": "evm/ucan/dlg@1.0.0",
+        "result": {
+          "cid": "zdpuAtRdeUMYExJa34CU634iFNsLJ2XkNCy127LFtz1zgk3et",
+          "input": "0x5fc076c6ae5772d7773ed30928353ed1f655b08f202c0e1fc2fff2aaf97845e7"
+        }
+      },
+      {
+        "error": "Verification(wallet)",
+        "id": "evm/ucan/dlg@1.0.0/changed-signature"
+      },
+      {
+        "id": "evm/ucan/inv@1.0.0",
+        "result": {
+          "cid": "zdpuB1qYFteujqE6te6HcpedQJbwaj78B6dGe13vXMatLNmNg",
+          "input": "0xdf1ff48a90aadd8316419797392fa2442dd1c33695af20e4e6f48b4f6d4e9504"
+        }
+      },
+      {
+        "error": "Verification(wallet)",
+        "id": "evm/ucan/inv@1.0.0/changed-signature"
+      },
+      {
+        "id": "passkey/ucan/dlg@1.0.0",
+        "result": {
+          "cid": "zdpuAmmKqsjvsB3588bzcV1t4mjpccJ9eqbwbsa8pxMABov4K",
+          "input": "FA_uEaU9ZrqecfZgBsq8aLY1LcDIRoZPVMiOetLTeV8"
+        }
+      },
+      {
+        "error": "Verification(signature error)",
+        "id": "passkey/ucan/dlg@1.0.0/changed-signature"
+      },
+      {
+        "id": "passkey/ucan/inv@1.0.0",
+        "result": {
+          "cid": "zdpuAwf5yS5X9B8YWSdD7iVAPN1paEz7Aza5BKME54zHSnx4y",
+          "input": "azeUdOvOqEuYix9hgKpJ0vkR9-VCGYFKZPh0LL1yMEs"
+        }
+      },
+      {
+        "error": "Verification(signature error)",
+        "id": "passkey/ucan/inv@1.0.0/changed-signature"
+      }
+    ],
+    "go": [
+      {
+        "id": "evm/ucan/dlg@1.0.0",
+        "result": {
+          "cid": "zdpuAtRdeUMYExJa34CU634iFNsLJ2XkNCy127LFtz1zgk3et",
+          "input": "0x5fc076c6ae5772d7773ed30928353ed1f655b08f202c0e1fc2fff2aaf97845e7"
+        }
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/ucan/dlg@1.0.0/changed-signature"
+      },
+      {
+        "id": "evm/ucan/inv@1.0.0",
+        "result": {
+          "cid": "zdpuB1qYFteujqE6te6HcpedQJbwaj78B6dGe13vXMatLNmNg",
+          "input": "0xdf1ff48a90aadd8316419797392fa2442dd1c33695af20e4e6f48b4f6d4e9504"
+        }
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/ucan/inv@1.0.0/changed-signature"
+      },
+      {
+        "id": "passkey/ucan/dlg@1.0.0",
+        "result": {
+          "cid": "zdpuAmmKqsjvsB3588bzcV1t4mjpccJ9eqbwbsa8pxMABov4K",
+          "input": "FA_uEaU9ZrqecfZgBsq8aLY1LcDIRoZPVMiOetLTeV8"
+        }
+      },
+      {
+        "error": "passkey signature",
+        "id": "passkey/ucan/dlg@1.0.0/changed-signature"
+      },
+      {
+        "id": "passkey/ucan/inv@1.0.0",
+        "result": {
+          "cid": "zdpuAwf5yS5X9B8YWSdD7iVAPN1paEz7Aza5BKME54zHSnx4y",
+          "input": "azeUdOvOqEuYix9hgKpJ0vkR9-VCGYFKZPh0LL1yMEs"
+        }
+      },
+      {
+        "error": "passkey signature",
+        "id": "passkey/ucan/inv@1.0.0/changed-signature"
+      }
+    ]
+  },
+  "revisions": {
+    "go": "46ec5c698dec427af6823ee9337b203163538299",
+    "rust": "59ff9b9c8479b41072688d36709eb762ac9d8ecd",
+    "spec": "8072f3f23f451eaa1271269fe763aebcf294f4db"
+  },
+  "cases": [
+    {
+      "id": "evm/valid",
+      "expected": {
+        "delegation": "zdpuAtRdeUMYExJa34CU634iFNsLJ2XkNCy127LFtz1zgk3et",
+        "invocation": "zdpuB1qYFteujqE6te6HcpedQJbwaj78B6dGe13vXMatLNmNg",
+        "ownerInput": "0x5fc076c6ae5772d7773ed30928353ed1f655b08f202c0e1fc2fff2aaf97845e7",
+        "agentInput": "0xdf1ff48a90aadd8316419797392fa2442dd1c33695af20e4e6f48b4f6d4e9504"
+      },
+      "inputSha256": "70cd36c4bbd304994503a01fdf6c27d59c37344e78d91c7122a9b684ebbb3b76"
+    },
+    {
+      "id": "evm/sign/ucan/dlg@1.0.0",
+      "expected": {
+        "envelopeHex": "8258412ad31382ef2d5809ccb83336e86f2a22459ca4cd66c51ce5e528173bfb08490c65b7391d878b25dcba9892b358161a3a8589ceda14b01beec9abf978bf0a2b851ba261684b3401ec01e7011b8180c0016e7563616e2f646c6740312e302e30a86361756478406469643a706b683a6569703135353a3331343135393a30783939433835316561613363333937363931344436336238323243363765323031454330424642623863636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378406469643a706b683a6569703135353a3331343135393a307834613632333136363233616434353746303263444335443939376465443637613338334543353639636e62661a6b49d20063706f6c8383623d3d692e7265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f72747383623d3d692e6578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663283623c3d6e2e6d61784d6963726f55736466631a004c4b406373756278406469643a706b683a6569703135353a3331343135393a307834613632333136363233616434353746303263444335443939376465443637613338334543353639656e6f6e6365500b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+      },
+      "inputSha256": "98fa3cbafc18a983ad2a6e8bbf7becfb13a98bd574c637339edd05b3323a19b5"
+    },
+    {
+      "id": "evm/sign/ucan/inv@1.0.0",
+      "expected": {
+        "envelopeHex": "82584127911366e169bc9cd7a239286722f0f7ac27a2bb616350bfeb0ec867e56ea43f523efcf73e2f49aff844c1a3e8386bf9ab78ca6bc221826605c239d15ed3b8831ca261684b3401ec01e7011b8180c0016e7563616e2f696e7640312e302e30a86361756478386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663263636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378406469643a706b683a6569703135353a3331343135393a3078393943383531656161336333393736393134443633623832324336376532303145433042464262386370726681d82a5825000171122076ea1e8b49d4cd093993234fe099553db5f3dd8b707f886e36a6f189e9ffd7256373756278406469643a706b683a6569703135353a3331343135393a3078346136323331363632336164343537463032634443354439393764654436376133383345433536396461726773a4686578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a6338724850726632687265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f7274736971756f7465486173687840663037386332623437663966353230633263373666346335613031616565353766653632363934336332366632366332363061663237613137363331303736376d6d61784d6963726f55736466631a002dc6c0656e6f6e6365500c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c"
+      },
+      "inputSha256": "a0557ff6bb935be3f6f2dbabb1bb99d7d6152a6900f67c477e969f5751d14a0b"
+    },
+    {
+      "id": "evm/expired",
+      "expected": "reject",
+      "inputSha256": "c3c4c485b87c315fb3fdf68200809c0debded6ffae6b50e427bbcc415bb82818"
+    },
+    {
+      "id": "evm/too-early",
+      "expected": "reject",
+      "inputSha256": "aa0ac32d08b659bf9ce8cddbe8161e3f3b69f00ab725498312f64224addd179a"
+    },
+    {
+      "id": "evm/wrong-owner",
+      "expected": "reject",
+      "inputSha256": "d23d0cdb66652c4aa70f94ab38ade19dcf0540d4f031df6606338f4fe21010be"
+    },
+    {
+      "id": "evm/wrong-audience",
+      "expected": "reject",
+      "inputSha256": "3739d903221198ec4c1c736eb752e5e77a46931bde81784af569896f5122a80c"
+    },
+    {
+      "id": "evm/bad-delegation",
+      "expected": "reject",
+      "inputSha256": "d9ee38494736e281b2d5816d0550872a72a9b9b7a5054c3739a37787761a67c8"
+    },
+    {
+      "id": "evm/bad-invocation",
+      "expected": "reject",
+      "inputSha256": "f7069d494f37c365a6b551bace71f9ed631aa10c9792dc4484f18922cce1f7f7"
+    },
+    {
+      "id": "evm/trailing-bytes",
+      "expected": "reject",
+      "inputSha256": "d95c1d78e5d66e8c0b516f205d972c340885a10443aef93285f8cb501eda2bb6"
+    },
+    {
+      "id": "evm/wrong-quote",
+      "expected": "reject",
+      "inputSha256": "40c460bff1abb7e112cdce08d2ed2a56568d9e659fee925ed97add121a576b1a"
+    },
+    {
+      "id": "evm/signed-overbudget",
+      "expected": "reject",
+      "inputSha256": "d90bda9b7eab21b950829a11e22320ef8f376eb999242ba9e11b603fee3e41f3"
+    },
+    {
+      "id": "evm/signed-resource",
+      "expected": "reject",
+      "inputSha256": "ea8adf97900a2dcd00d163c09ea7327f2cdd919486849c4f0bac5df663bd574a"
+    },
+    {
+      "id": "evm/wrong-proof",
+      "expected": "reject",
+      "inputSha256": "ec19c19a4af643ad222bde885fc334a7dc057f8250382959850b8ff4261a62c8"
+    },
+    {
+      "id": "evm/longer-than-grant",
+      "expected": "reject",
+      "inputSha256": "b8925c072cccd8650f553b3000eb40fc7d225c305df7b47bb164ca47dfd56dc1"
+    },
+    {
+      "id": "evm/wrong-domain",
+      "expected": "reject",
+      "inputSha256": "fcb984bf0c7b4d0fa4c4f424b14b6b117afb9f1fa44d7963b11b2696517c700b"
+    },
+    {
+      "id": "evm/noncanonical-recovery",
+      "expected": "reject",
+      "inputSha256": "634e4126652d0926e092b2101fc04102f4607b90e15fb4b4191ec86c0c83b5af"
+    },
+    {
+      "id": "evm/flow/valid",
+      "expected": {
+        "task": "bafyreidobxsxl2hndlqerg2h57tbk5k44a3eqmg6dfhy2y7ukybv6u6zjq",
+        "receiptId": "zdpuAsG6WVkFKcULdoxK9Fwjc89iD3SuZC2iK553FnqnHXwMU",
+        "settlement": "partial",
+        "charged": "42000000000000000",
+        "locked": "2777777994992"
+      },
+      "inputSha256": "820c65dbf7a4bac0de740e712c6ae271cb76f6dd7390fe3358673882af2ccfe0"
+    },
+    {
+      "id": "evm/flow/wrong-enrollment",
+      "expected": "reject",
+      "inputSha256": "f766a22251b7de42fcbcdc326d29be41306ba243b119c2c55fa1b031a71e1470"
+    },
+    {
+      "id": "evm/flow/wrong-invocation",
+      "expected": "reject",
+      "inputSha256": "371d9fdb8ae7fd03526754a6bf38cfce5fa31442ecbffea36bbcce880565f78e"
+    },
+    {
+      "id": "evm/flow/bad-receipt",
+      "expected": "reject",
+      "inputSha256": "af0c9d8cffdd22fe1baf6c83638ab233e333d3e3b823644af48a7a89f13af513"
+    },
+    {
+      "id": "evm/flow/bad-hold",
+      "expected": "reject",
+      "inputSha256": "3425d79db023fa68bf34ecd597ffd34aad47bb8ac9da4b1b2d5783e11a618a86"
+    },
+    {
+      "id": "evm/flow/altered-settlement",
+      "expected": "reject",
+      "inputSha256": "303dd4c947187ef31a3f7f96f0c3c76c881d5127900e1cc8df159620c05b40c4"
+    },
+    {
+      "id": "evm/flow/altered-locked",
+      "expected": "reject",
+      "inputSha256": "2f005a73be32875b42fdd50ba6b4fbcadf3765a0bb321704328763737398ad4f"
+    },
+    {
+      "id": "evm/flow/altered-refs",
+      "expected": "reject",
+      "inputSha256": "abb5f1e8ac5a967ba105bc3e9f0460619e57694a8064e99c073019119e545f62"
+    },
+    {
+      "id": "passkey/valid",
+      "expected": {
+        "delegation": "zdpuAmmKqsjvsB3588bzcV1t4mjpccJ9eqbwbsa8pxMABov4K",
+        "invocation": "zdpuAwf5yS5X9B8YWSdD7iVAPN1paEz7Aza5BKME54zHSnx4y",
+        "ownerInput": "FA_uEaU9ZrqecfZgBsq8aLY1LcDIRoZPVMiOetLTeV8",
+        "agentInput": "azeUdOvOqEuYix9hgKpJ0vkR9-VCGYFKZPh0LL1yMEs"
+      },
+      "inputSha256": "ee25473aceda447e0cd453b34aa380212bf2afc9735d8b628f4e28a693a1fdf3"
+    },
+    {
+      "id": "passkey/sign/ucan/dlg@1.0.0",
+      "expected": {
+        "envelopeHex": "8259014aa4697369676e61747572655840f69e267656bb6a9600a4baa5ab12e54839d3d7b0b9f2049d544f3a106106d7397fb00fe204ce7a2550bdbe9d80a0e36146c84cc59f9b3fd3f542e4e74292e44c6c63726564656e7469616c496458204bb06f8e4e3a7715d201d573d0aa423762e55dabd61a2c02278fa56cc6d294e06e636c69656e74446174614a534f4e58847b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a2246415f75456155395a72716563665a6742737138614c59314c634449526f5a50564d694f65744c54655638222c226f726967696e223a2268747470733a2f2f6c61622e6578616d706c65222c2263726f73734f726967696e223a66616c73657d7161757468656e74696361746f72446174615825c49543f704507f70cf568f1e55ad9a06fd1324ffbadafc330538e91b789ffd050500000001a261684b3401ec018024128280c0016e7563616e2f646c6740312e302e30a86361756478396469643a6b65793a7a446e61656d64325561637667756d6573564c75386f6353556a6b784a7672456845556b364b544239687748455339435563636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f5241646446636e62661a6b49d20063706f6c8383623d3d692e7265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f72747383623d3d692e6578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663283623c3d6e2e6d61784d6963726f55736466631a004c4b406373756278396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f5241646446656e6f6e6365500b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+      },
+      "inputSha256": "d7f75ec9862a1a7de3655b07aca07e26d612fd49dc3a01517af76f9c831a20a5"
+    },
+    {
+      "id": "passkey/sign/ucan/inv@1.0.0",
+      "expected": {
+        "envelopeHex": "8259014aa4697369676e61747572655840c98b238b79d03cc6684b5a0619e76d2b19c4f5162011565544458ebdc4ca6b5131840665eed3f8cb00a8bc393eda69e432628a5b3976b2b18efdd6c256515e026c63726564656e7469616c496458202578ccf8645b2d1dc10c465eff843585970f3a7e22296a92cad55d489a2720726e636c69656e74446174614a534f4e58847b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22617a6555644f764f7145755969783968674b704a30766b52392d56434759464b5a5068304c4c31794d4573222c226f726967696e223a2268747470733a2f2f6c61622e6578616d706c65222c2263726f73734f726967696e223a66616c73657d7161757468656e74696361746f72446174615825c49543f704507f70cf568f1e55ad9a06fd1324ffbadafc330538e91b789ffd050500000001a261684b3401ec018024128280c0016e7563616e2f696e7640312e302e30a86361756478386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663263636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378396469643a6b65793a7a446e61656d64325561637667756d6573564c75386f6353556a6b784a7672456845556b364b54423968774845533943556370726681d82a5825000171122013f3cbf1354985de59aee870565e9a6bf7050a8ba57ac272b2b66078360d29246373756278396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f52416464466461726773a4686578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a6338724850726632687265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f7274736971756f7465486173687840663037386332623437663966353230633263373666346335613031616565353766653632363934336332366632366332363061663237613137363331303736376d6d61784d6963726f55736466631a002dc6c0656e6f6e6365500c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c"
+      },
+      "inputSha256": "d6ec500b0183866cfbe11fca9f97d96350b517ca32db57b82e4f0170fc7445da"
+    },
+    {
+      "id": "passkey/expired",
+      "expected": "reject",
+      "inputSha256": "6b31227b484e40a1928e3fb7011a58dde5e51a9205083bbe7b5e0501cee6fdc2"
+    },
+    {
+      "id": "passkey/too-early",
+      "expected": "reject",
+      "inputSha256": "81fb67de22a6dcf4d125875fd872f8ee94c3dc5c1a06209f67b7a5c42d149ef3"
+    },
+    {
+      "id": "passkey/wrong-owner",
+      "expected": "reject",
+      "inputSha256": "f47e855654101bee03d812e125c445c6140be3ee5118c08e0c8351d9622f21a9"
+    },
+    {
+      "id": "passkey/wrong-audience",
+      "expected": "reject",
+      "inputSha256": "f476bf9666f2a9080f95de8e251a7a754ccb913f400a0f24097818513f1fd5a6"
+    },
+    {
+      "id": "passkey/bad-delegation",
+      "expected": "reject",
+      "inputSha256": "792df69bc88aa9045dc82e0b9cc4d4a28497fcdcc4555d53f896b24af5b9b553"
+    },
+    {
+      "id": "passkey/bad-invocation",
+      "expected": "reject",
+      "inputSha256": "31cbbdbfe611502cd1bd14b8cc55a4b245965d8a968db87757fa66613312fcaf"
+    },
+    {
+      "id": "passkey/trailing-bytes",
+      "expected": "reject",
+      "inputSha256": "4dfd02782953141f5a8e28152335dc41e041b19d4f9c0518a1985364d6f41a71"
+    },
+    {
+      "id": "passkey/wrong-quote",
+      "expected": "reject",
+      "inputSha256": "cc5c180f594c997c0ddc1d9f65911d21b4efca15f1ffd3427548c50d2d069f99"
+    },
+    {
+      "id": "passkey/signed-overbudget",
+      "expected": "reject",
+      "inputSha256": "e994fb3cba8633f35082b9a566f839095bc4373a38aff11f2ad13c083de3fd96"
+    },
+    {
+      "id": "passkey/signed-resource",
+      "expected": "reject",
+      "inputSha256": "a0d8d489ff6cb26d3c06d644d7e5988d5c1b72cd6a37e89aab27b757ee7c1e02"
+    },
+    {
+      "id": "passkey/wrong-proof",
+      "expected": "reject",
+      "inputSha256": "08c696d5ef52dc4f7e2ec04976f3d90318cc6bdd17af31d43efc47c6f093bf84"
+    },
+    {
+      "id": "passkey/longer-than-grant",
+      "expected": "reject",
+      "inputSha256": "dca90b3062beb15713d6107a54ebb4e219b8c0dd0c3af8b914f4fcde2c00acc1"
+    },
+    {
+      "id": "passkey/signed-wrong-challenge",
+      "expected": "reject",
+      "inputSha256": "3b60c9a8f6ea163aeff0f37f34370537e2056d79b15b9b60efaf157b4ba875c5"
+    },
+    {
+      "id": "passkey/signed-wrong-origin",
+      "expected": "reject",
+      "inputSha256": "b1115e6877dfbac9562d9879eebb03d6441363e44304a53a2df097322ecdf6f5"
+    },
+    {
+      "id": "passkey/signed-cross-origin",
+      "expected": "reject",
+      "inputSha256": "331799563aed129a4e4be5f18feb76ad916ff414edd74bfcbc693f1bd4bb33c6"
+    },
+    {
+      "id": "passkey/signed-wrong-rp-hash",
+      "expected": "reject",
+      "inputSha256": "aa952b789a43a88cea66246263ff974b1ab89847e7317920cb91e1a6fb9736df"
+    },
+    {
+      "id": "passkey/signed-no-user-verification",
+      "expected": "reject",
+      "inputSha256": "bd230a701ea87af1c2763365398eec67ca6c0612624154ca6b08d3bc42b3030b"
+    },
+    {
+      "id": "passkey/signed-no-user-presence",
+      "expected": "reject",
+      "inputSha256": "d380ffd98610a44fa84faf26a8920332325271cdb9efcf082ae304fed596eaa7"
+    },
+    {
+      "id": "passkey/origin",
+      "expected": "reject",
+      "inputSha256": "468ca32faa8991d62f8f680bd296231b498849d44ea68ee481043408bfa4821d"
+    },
+    {
+      "id": "passkey/rp",
+      "expected": "reject",
+      "inputSha256": "f3d0a76487f226f76dab0a350fb0b42ca6728e6cec6b7bc26ac9b93b87d93aa7"
+    },
+    {
+      "id": "passkey/credential",
+      "expected": "reject",
+      "inputSha256": "30d95a46332f025147e7f9fa96671aa64c958bc05e478f049e9ffa89edd15f48"
+    },
+    {
+      "id": "passkey/flow/valid",
+      "expected": {
+        "task": "bafyreidy7gors677cainu3beyidvhhk4k2jk37azzblyd6myspmp4fi3gm",
+        "receiptId": "zdpuAw4qHVRnBuxBKEGNWVSnswke71SuvEwFKPVePpnYBoz2c",
+        "settlement": "partial",
+        "charged": "42000000000000000",
+        "locked": "5555555989984"
+      },
+      "inputSha256": "2fe1c4f70e1655705ccc5bb4362e0e7a9582c7ef38a952d263cc7f8e5a8e2c0f"
+    },
+    {
+      "id": "passkey/flow/wrong-enrollment",
+      "expected": "reject",
+      "inputSha256": "814ed90106912105e9114c68c505e667afdac79bc5058b8722b83aefdbe838d6"
+    },
+    {
+      "id": "passkey/flow/wrong-invocation",
+      "expected": "reject",
+      "inputSha256": "76863c311281870a6cdb1da4257ed691937b7226aae657d703cb1c61611be0a9"
+    },
+    {
+      "id": "passkey/flow/bad-receipt",
+      "expected": "reject",
+      "inputSha256": "f89b24fd2e45c9f6851c79de888baeaad4984759967df17aff4940a25bc17295"
+    },
+    {
+      "id": "passkey/flow/bad-hold",
+      "expected": "reject",
+      "inputSha256": "3833ea782f07c9b7b7f1eb1bfab98da54a683e951bb24873a2fbbd51981c1ad4"
+    },
+    {
+      "id": "passkey/flow/altered-settlement",
+      "expected": "reject",
+      "inputSha256": "a7ac6db2f8a3fc972c84e8c0756f6236c9fd0ffe2167ac14dc2f13d6f5c3d732"
+    },
+    {
+      "id": "passkey/flow/altered-locked",
+      "expected": "reject",
+      "inputSha256": "a54bb2f093dfcea88661e59960f9c10399a7d6aaec38ff80b82b9588a1f165b2"
+    },
+    {
+      "id": "passkey/flow/altered-refs",
+      "expected": "reject",
+      "inputSha256": "bc6d68602604b7bc9faf9806ccf13e6a558ed77e775659a2d20ff53d10ba4d43"
+    },
+    {
+      "id": "legacy/delegation",
+      "expected": {
+        "cid": "zdpuApS2VmFGQVjLWAyEofAnfzidRjqSUrpajaxJ3Y7P1KhyX"
+      },
+      "inputSha256": "6b261c99fe4bdaa9a15f071c06daa4eb8e244c7e23b8c04ed3d33e9db6e3d011"
+    },
+    {
+      "id": "legacy/invocation",
+      "expected": {
+        "cid": "zdpuAwkgNooZFyYyWA2NSztFZEcP5hrZmFfneGFUtsdJ3eKnf"
+      },
+      "inputSha256": "62e843ab8a3f4ac7b3b10640de53f8d92e2352fd7e9497292c727e252f54ab98"
+    },
+    {
+      "id": "legacy/reservation",
+      "expected": {
+        "cid": "zdpuB1fvp9s59WJSzQZSFCP16FDYjigiMkSUwfivgddKvFq8v"
+      },
+      "inputSha256": "eaa55bd90e16dfb76e07be4b5a9d1d2e2745f3991095de420969a9feb7f1a440"
+    },
+    {
+      "id": "legacy/secondInvocation",
+      "expected": {
+        "cid": "zdpuAzQiVJAad5wrXbYXU8SvuGdsPvB8HuW5sMcqYTq2ef9s9"
+      },
+      "inputSha256": "39e6eeb9c344e9871a75be37cc24a1c2f2c781c94b2f23b48bc6cd7e42969ac9"
+    },
+    {
+      "id": "wg/delegation",
+      "expected": {
+        "cid": "zdpuAzyJDZTYu2z4UqgbnFLevBSTzp1cEncNydkRRREK5e6BG"
+      },
+      "inputSha256": "ab6f1ee901073c28b07517754530c78f7223acc358d059aa89d476fbfd493a77"
+    },
+    {
+      "id": "wg/valid/self signed",
+      "expected": {
+        "cid": "zdpuAroQrUZtq5tjXuJ2SmwjJwfyCsXcgLZxAGumx4Dwvg7kX"
+      },
+      "inputSha256": "e756a6c5ab30bf08850c6daf258f2c4845064ac3aa4ca307b50c38b860bb3e52"
+    },
+    {
+      "id": "wg/valid/single non-time bounded proof",
+      "expected": {
+        "cid": "zdpuAwTWzxbvXCvmmRdSjzfyFfkYjifcVhnBrdBDRvqgdjcQa"
+      },
+      "inputSha256": "cfb1429098de34ce57a97e2b0368521642668b0072d58c81d14e7cc673dac78a"
+    },
+    {
+      "id": "wg/valid/single active non-expired proof",
+      "expected": {
+        "cid": "zdpuB2ktrPP9mXz8VoCrm27twfYGSnVqjjrwqKryqqY15kLaa"
+      },
+      "inputSha256": "cbda47ad2de607be51ec37e7195377208dba920623103865dfab04ac73631821"
+    },
+    {
+      "id": "wg/valid/multiple proofs",
+      "expected": {
+        "cid": "zdpuAuhsNMjhEkhcQPZntcEjVbUPNqmcTd3sLiaxyraWaVZxE"
+      },
+      "inputSha256": "5b869a13f4a9c8b4328a32580809123d6593f48933cba10d4585deef29843555"
+    },
+    {
+      "id": "wg/valid/multiple active proofs",
+      "expected": {
+        "cid": "zdpuB3WGDfSTAbiyT8N88pvsecVS5smc15FBfWD9fXMRaEVUq"
+      },
+      "inputSha256": "4b14c28b8051fce6fd8ff355826424f2449fdd91207f1bce4036992af396b608"
+    },
+    {
+      "id": "wg/valid/powerline",
+      "expected": {
+        "cid": "zdpuArV5v3kfaeB5GwMmp2HC4BLnNtPkgdJb36zATZFu6JyKk"
+      },
+      "inputSha256": "a8053b643ccfcb5d34e923538c80d274c6e8d91830b7c3c9f0b005cb8995f77f"
+    },
+    {
+      "id": "wg/valid/policy match",
+      "expected": {
+        "cid": "zdpuAqAqdr9kidmmUBGqhoDzHnFHKs3mzYdc1yjLJbo3ZEmB3"
+      },
+      "inputSha256": "f8336661bca024b0df0eec9296126b3f6aa962ef96b206964fc1ed49170c189c"
+    },
+    {
+      "id": "wg/invalid/no proof",
+      "expected": "reject",
+      "inputSha256": "593a01dd3cdef2502b30c2eb8023932d3af98b430f6a3150615007c21a1e6bfb"
+    },
+    {
+      "id": "wg/invalid/missing proof",
+      "expected": "reject",
+      "inputSha256": "6481e7ee8f558b5fea2b5c226278b9173084dd9af042bee9dc10d333fa731c94"
+    },
+    {
+      "id": "wg/invalid/expired proof",
+      "expected": "reject",
+      "inputSha256": "9d9e8e84338d3ec856eb2787fc04587eadc8b6571fbf6860bfea416447600e26"
+    },
+    {
+      "id": "wg/invalid/inactive proof",
+      "expected": "reject",
+      "inputSha256": "8b871ac73c603445eedcc837c1a8b14e04ff1d6486f02c0866fd79637cae8cdd"
+    },
+    {
+      "id": "wg/invalid/proof principal alignment",
+      "expected": "reject",
+      "inputSha256": "9fd61dfb86ed3b075fd0b0339512b90d2964617455cf165540afbf16ff825cd4"
+    },
+    {
+      "id": "wg/invalid/invocation principal alignment",
+      "expected": "reject",
+      "inputSha256": "c419c67c828a5209112681b428e9cb374c17149b490be38124fa25c5bc71575a"
+    },
+    {
+      "id": "wg/invalid/proof subject alignment",
+      "expected": "reject",
+      "inputSha256": "411609d3883d9c9e82021d7830fd985b15f0d75f6e05bf2bad07318550c13174"
+    },
+    {
+      "id": "wg/invalid/invocation subject alignment",
+      "expected": "reject",
+      "inputSha256": "5b13e0b1b8681192182fb65e86d2c835014de2e99a7bed081674608d98ca97f8"
+    },
+    {
+      "id": "wg/invalid/expired invocation",
+      "expected": "reject",
+      "inputSha256": "78bffad18c4b4a74d5844c1b318f67ff53997b7c3697c51c45a586b0633131f7"
+    },
+    {
+      "id": "wg/invalid/invalid proof signature",
+      "expected": "reject",
+      "inputSha256": "174e1a7f109ab1c5b1df166073c1ee0382b5797ed19736c735a9d6f8752b4a43"
+    },
+    {
+      "id": "wg/invalid/invalid invocation signature",
+      "expected": "reject",
+      "inputSha256": "d5e501e71a62f20d3d202c37a9c7f5970eb2c76c32857c52eefefbf959d4dcf2"
+    },
+    {
+      "id": "wg/invalid/invalid powerline",
+      "expected": "reject",
+      "inputSha256": "5a6e2d1fa39eb8ba6a93926732f0d2c0e713343110699d9dcff8cd6f02a7a496"
+    },
+    {
+      "id": "wg/invalid/policy violation",
+      "expected": "reject",
+      "inputSha256": "3f7ca69fc9f83cc764526c21a935c25bbb3c1fcde80e2be24ed919835ce80ffc"
+    }
+  ],
+  "runners": {
+    "ts": [
+      {
+        "id": "evm/valid",
+        "result": {
+          "delegation": "zdpuAtRdeUMYExJa34CU634iFNsLJ2XkNCy127LFtz1zgk3et",
+          "invocation": "zdpuB1qYFteujqE6te6HcpedQJbwaj78B6dGe13vXMatLNmNg",
+          "ownerInput": "0x5fc076c6ae5772d7773ed30928353ed1f655b08f202c0e1fc2fff2aaf97845e7",
+          "agentInput": "0xdf1ff48a90aadd8316419797392fa2442dd1c33695af20e4e6f48b4f6d4e9504"
+        }
+      },
+      {
+        "id": "evm/sign/ucan/dlg@1.0.0",
+        "result": {
+          "envelopeHex": "8258412ad31382ef2d5809ccb83336e86f2a22459ca4cd66c51ce5e528173bfb08490c65b7391d878b25dcba9892b358161a3a8589ceda14b01beec9abf978bf0a2b851ba261684b3401ec01e7011b8180c0016e7563616e2f646c6740312e302e30a86361756478406469643a706b683a6569703135353a3331343135393a30783939433835316561613363333937363931344436336238323243363765323031454330424642623863636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378406469643a706b683a6569703135353a3331343135393a307834613632333136363233616434353746303263444335443939376465443637613338334543353639636e62661a6b49d20063706f6c8383623d3d692e7265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f72747383623d3d692e6578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663283623c3d6e2e6d61784d6963726f55736466631a004c4b406373756278406469643a706b683a6569703135353a3331343135393a307834613632333136363233616434353746303263444335443939376465443637613338334543353639656e6f6e6365500b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+        }
+      },
+      {
+        "id": "evm/sign/ucan/inv@1.0.0",
+        "result": {
+          "envelopeHex": "82584127911366e169bc9cd7a239286722f0f7ac27a2bb616350bfeb0ec867e56ea43f523efcf73e2f49aff844c1a3e8386bf9ab78ca6bc221826605c239d15ed3b8831ca261684b3401ec01e7011b8180c0016e7563616e2f696e7640312e302e30a86361756478386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663263636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378406469643a706b683a6569703135353a3331343135393a3078393943383531656161336333393736393134443633623832324336376532303145433042464262386370726681d82a5825000171122076ea1e8b49d4cd093993234fe099553db5f3dd8b707f886e36a6f189e9ffd7256373756278406469643a706b683a6569703135353a3331343135393a3078346136323331363632336164343537463032634443354439393764654436376133383345433536396461726773a4686578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a6338724850726632687265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f7274736971756f7465486173687840663037386332623437663966353230633263373666346335613031616565353766653632363934336332366632366332363061663237613137363331303736376d6d61784d6963726f55736466631a002dc6c0656e6f6e6365500c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c"
+        }
+      },
+      {
+        "id": "evm/expired",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "evm/too-early",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "evm/wrong-owner",
+        "error": "Error: signer"
+      },
+      {
+        "id": "evm/wrong-audience",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "evm/bad-delegation",
+        "error": "Error: wallet signature"
+      },
+      {
+        "id": "evm/bad-invocation",
+        "error": "Error: wallet signature"
+      },
+      {
+        "id": "evm/trailing-bytes",
+        "error": "Error: CBOR decode error: too many terminals, data makes no sense"
+      },
+      {
+        "id": "evm/wrong-quote",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "evm/signed-overbudget",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "evm/signed-resource",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "evm/wrong-proof",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "evm/longer-than-grant",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "evm/wrong-domain",
+        "error": "Error: wallet signature"
+      },
+      {
+        "id": "evm/noncanonical-recovery",
+        "error": "Error: noncanonical signature"
+      },
+      {
+        "id": "evm/flow/valid",
+        "result": {
+          "receiptId": "zdpuAsG6WVkFKcULdoxK9Fwjc89iD3SuZC2iK553FnqnHXwMU",
+          "task": "bafyreidobxsxl2hndlqerg2h57tbk5k44a3eqmg6dfhy2y7ukybv6u6zjq",
+          "settlement": "partial",
+          "charged": "42000000000000000",
+          "locked": "2777777994992"
+        }
+      },
+      {
+        "id": "evm/flow/wrong-enrollment",
+        "error": "Error: untrusted enrollment"
+      },
+      {
+        "id": "evm/flow/wrong-invocation",
+        "error": "Error: unexpected invocation"
+      },
+      {
+        "id": "evm/flow/bad-receipt",
+        "error": "Error: signature"
+      },
+      {
+        "id": "evm/flow/bad-hold",
+        "error": "Error: signature"
+      },
+      {
+        "id": "evm/flow/altered-settlement",
+        "error": "Error: receipt binding"
+      },
+      {
+        "id": "evm/flow/altered-locked",
+        "error": "Error: receipt binding"
+      },
+      {
+        "id": "evm/flow/altered-refs",
+        "error": "Error: receipt binding"
+      },
+      {
+        "id": "passkey/valid",
+        "result": {
+          "delegation": "zdpuAmmKqsjvsB3588bzcV1t4mjpccJ9eqbwbsa8pxMABov4K",
+          "invocation": "zdpuAwf5yS5X9B8YWSdD7iVAPN1paEz7Aza5BKME54zHSnx4y",
+          "ownerInput": "FA_uEaU9ZrqecfZgBsq8aLY1LcDIRoZPVMiOetLTeV8",
+          "agentInput": "azeUdOvOqEuYix9hgKpJ0vkR9-VCGYFKZPh0LL1yMEs"
+        }
+      },
+      {
+        "id": "passkey/sign/ucan/dlg@1.0.0",
+        "result": {
+          "envelopeHex": "8259014aa4697369676e61747572655840f69e267656bb6a9600a4baa5ab12e54839d3d7b0b9f2049d544f3a106106d7397fb00fe204ce7a2550bdbe9d80a0e36146c84cc59f9b3fd3f542e4e74292e44c6c63726564656e7469616c496458204bb06f8e4e3a7715d201d573d0aa423762e55dabd61a2c02278fa56cc6d294e06e636c69656e74446174614a534f4e58847b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a2246415f75456155395a72716563665a6742737138614c59314c634449526f5a50564d694f65744c54655638222c226f726967696e223a2268747470733a2f2f6c61622e6578616d706c65222c2263726f73734f726967696e223a66616c73657d7161757468656e74696361746f72446174615825c49543f704507f70cf568f1e55ad9a06fd1324ffbadafc330538e91b789ffd050500000001a261684b3401ec018024128280c0016e7563616e2f646c6740312e302e30a86361756478396469643a6b65793a7a446e61656d64325561637667756d6573564c75386f6353556a6b784a7672456845556b364b544239687748455339435563636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f5241646446636e62661a6b49d20063706f6c8383623d3d692e7265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f72747383623d3d692e6578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663283623c3d6e2e6d61784d6963726f55736466631a004c4b406373756278396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f5241646446656e6f6e6365500b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+        }
+      },
+      {
+        "id": "passkey/sign/ucan/inv@1.0.0",
+        "result": {
+          "envelopeHex": "8259014aa4697369676e61747572655840c98b238b79d03cc6684b5a0619e76d2b19c4f5162011565544458ebdc4ca6b5131840665eed3f8cb00a8bc393eda69e432628a5b3976b2b18efdd6c256515e026c63726564656e7469616c496458202578ccf8645b2d1dc10c465eff843585970f3a7e22296a92cad55d489a2720726e636c69656e74446174614a534f4e58847b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22617a6555644f764f7145755969783968674b704a30766b52392d56434759464b5a5068304c4c31794d4573222c226f726967696e223a2268747470733a2f2f6c61622e6578616d706c65222c2263726f73734f726967696e223a66616c73657d7161757468656e74696361746f72446174615825c49543f704507f70cf568f1e55ad9a06fd1324ffbadafc330538e91b789ffd050500000001a261684b3401ec018024128280c0016e7563616e2f696e7640312e302e30a86361756478386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663263636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378396469643a6b65793a7a446e61656d64325561637667756d6573564c75386f6353556a6b784a7672456845556b364b54423968774845533943556370726681d82a5825000171122013f3cbf1354985de59aee870565e9a6bf7050a8ba57ac272b2b66078360d29246373756278396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f52416464466461726773a4686578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a6338724850726632687265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f7274736971756f7465486173687840663037386332623437663966353230633263373666346335613031616565353766653632363934336332366632366332363061663237613137363331303736376d6d61784d6963726f55736466631a002dc6c0656e6f6e6365500c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c"
+        }
+      },
+      {
+        "id": "passkey/expired",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "passkey/too-early",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "passkey/wrong-owner",
+        "error": "Error: signer"
+      },
+      {
+        "id": "passkey/wrong-audience",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "passkey/bad-delegation",
+        "error": "Error: assertion signature"
+      },
+      {
+        "id": "passkey/bad-invocation",
+        "error": "Error: assertion signature"
+      },
+      {
+        "id": "passkey/trailing-bytes",
+        "error": "Error: CBOR decode error: too many terminals, data makes no sense"
+      },
+      {
+        "id": "passkey/wrong-quote",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "passkey/signed-overbudget",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "passkey/signed-resource",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "passkey/wrong-proof",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "passkey/longer-than-grant",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(\n"
+      },
+      {
+        "id": "passkey/signed-wrong-challenge",
+        "error": "Error: challenge"
+      },
+      {
+        "id": "passkey/signed-wrong-origin",
+        "error": "Error: client binding"
+      },
+      {
+        "id": "passkey/signed-cross-origin",
+        "error": "Error: client binding"
+      },
+      {
+        "id": "passkey/signed-wrong-rp-hash",
+        "error": "Error: RP binding or extensions"
+      },
+      {
+        "id": "passkey/signed-no-user-verification",
+        "error": "Error: authenticator flags"
+      },
+      {
+        "id": "passkey/signed-no-user-presence",
+        "error": "Error: authenticator flags"
+      },
+      {
+        "id": "passkey/origin",
+        "error": "Error: origin or RP"
+      },
+      {
+        "id": "passkey/rp",
+        "error": "Error: origin or RP"
+      },
+      {
+        "id": "passkey/credential",
+        "error": "Error: credential binding"
+      },
+      {
+        "id": "passkey/flow/valid",
+        "result": {
+          "receiptId": "zdpuAw4qHVRnBuxBKEGNWVSnswke71SuvEwFKPVePpnYBoz2c",
+          "task": "bafyreidy7gors677cainu3beyidvhhk4k2jk37azzblyd6myspmp4fi3gm",
+          "settlement": "partial",
+          "charged": "42000000000000000",
+          "locked": "5555555989984"
+        }
+      },
+      {
+        "id": "passkey/flow/wrong-enrollment",
+        "error": "Error: untrusted enrollment"
+      },
+      {
+        "id": "passkey/flow/wrong-invocation",
+        "error": "Error: unexpected invocation"
+      },
+      {
+        "id": "passkey/flow/bad-receipt",
+        "error": "Error: signature"
+      },
+      {
+        "id": "passkey/flow/bad-hold",
+        "error": "Error: signature"
+      },
+      {
+        "id": "passkey/flow/altered-settlement",
+        "error": "Error: receipt binding"
+      },
+      {
+        "id": "passkey/flow/altered-locked",
+        "error": "Error: receipt binding"
+      },
+      {
+        "id": "passkey/flow/altered-refs",
+        "error": "Error: receipt binding"
+      },
+      {
+        "id": "legacy/delegation",
+        "result": {
+          "cid": "zdpuApS2VmFGQVjLWAyEofAnfzidRjqSUrpajaxJ3Y7P1KhyX"
+        }
+      },
+      {
+        "id": "legacy/invocation",
+        "result": {
+          "cid": "zdpuAwkgNooZFyYyWA2NSztFZEcP5hrZmFfneGFUtsdJ3eKnf"
+        }
+      },
+      {
+        "id": "legacy/reservation",
+        "result": {
+          "cid": "zdpuB1fvp9s59WJSzQZSFCP16FDYjigiMkSUwfivgddKvFq8v"
+        }
+      },
+      {
+        "id": "legacy/secondInvocation",
+        "result": {
+          "cid": "zdpuAzQiVJAad5wrXbYXU8SvuGdsPvB8HuW5sMcqYTq2ef9s9"
+        }
+      },
+      {
+        "id": "wg/delegation",
+        "result": {
+          "cid": "zdpuAzyJDZTYu2z4UqgbnFLevBSTzp1cEncNydkRRREK5e6BG"
+        }
+      },
+      {
+        "id": "wg/valid/self signed",
+        "result": {
+          "cid": "zdpuAroQrUZtq5tjXuJ2SmwjJwfyCsXcgLZxAGumx4Dwvg7kX"
+        }
+      },
+      {
+        "id": "wg/valid/single non-time bounded proof",
+        "result": {
+          "cid": "zdpuAwTWzxbvXCvmmRdSjzfyFfkYjifcVhnBrdBDRvqgdjcQa"
+        }
+      },
+      {
+        "id": "wg/valid/single active non-expired proof",
+        "result": {
+          "cid": "zdpuB2ktrPP9mXz8VoCrm27twfYGSnVqjjrwqKryqqY15kLaa"
+        }
+      },
+      {
+        "id": "wg/valid/multiple proofs",
+        "result": {
+          "cid": "zdpuAuhsNMjhEkhcQPZntcEjVbUPNqmcTd3sLiaxyraWaVZxE"
+        }
+      },
+      {
+        "id": "wg/valid/multiple active proofs",
+        "result": {
+          "cid": "zdpuB3WGDfSTAbiyT8N88pvsecVS5smc15FBfWD9fXMRaEVUq"
+        }
+      },
+      {
+        "id": "wg/valid/powerline",
+        "result": {
+          "cid": "zdpuArV5v3kfaeB5GwMmp2HC4BLnNtPkgdJb36zATZFu6JyKk"
+        }
+      },
+      {
+        "id": "wg/valid/policy match",
+        "result": {
+          "cid": "zdpuAqAqdr9kidmmUBGqhoDzHnFHKs3mzYdc1yjLJbo3ZEmB3"
+        }
+      },
+      {
+        "id": "wg/invalid/no proof",
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'did:key:z6MkmJceVoQSHs45cR"
+      },
+      {
+        "id": "wg/invalid/missing proof",
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+      },
+      {
+        "id": "wg/invalid/expired proof",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert((t.nbf ?? 0) <= at && (t.exp === nu"
+      },
+      {
+        "id": "wg/invalid/inactive proof",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert((t.nbf ?? 0) <= at && (t.exp === nu"
+      },
+      {
+        "id": "wg/invalid/proof principal alignment",
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'did:key:z6MkmT9j6fVZqzXV8u"
+      },
+      {
+        "id": "wg/invalid/invocation principal alignment",
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'did:key:z6MkmT9j6fVZqzXV8u"
+      },
+      {
+        "id": "wg/invalid/proof subject alignment",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(d.sub === p.sub || (n > 0 && d.sub "
+      },
+      {
+        "id": "wg/invalid/invocation subject alignment",
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'did:key:z6MkmJceVoQSHs45cR"
+      },
+      {
+        "id": "wg/invalid/expired invocation",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert((t.nbf ?? 0) <= at && (t.exp === nu"
+      },
+      {
+        "id": "wg/invalid/invalid proof signature",
+        "error": "Error: signature"
+      },
+      {
+        "id": "wg/invalid/invalid invocation signature",
+        "error": "Error: signature"
+      },
+      {
+        "id": "wg/invalid/invalid powerline",
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'did:key:z6MkmT9j6fVZqzXV8u"
+      },
+      {
+        "id": "wg/invalid/policy violation",
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n41 !== 42\n"
+      }
+    ],
+    "rust": [
+      {
+        "id": "evm/valid",
+        "result": {
+          "agentInput": "0xdf1ff48a90aadd8316419797392fa2442dd1c33695af20e4e6f48b4f6d4e9504",
+          "delegation": "zdpuAtRdeUMYExJa34CU634iFNsLJ2XkNCy127LFtz1zgk3et",
+          "invocation": "zdpuB1qYFteujqE6te6HcpedQJbwaj78B6dGe13vXMatLNmNg",
+          "ownerInput": "0x5fc076c6ae5772d7773ed30928353ed1f655b08f202c0e1fc2fff2aaf97845e7"
+        }
+      },
+      {
+        "id": "evm/sign/ucan/dlg@1.0.0",
+        "result": {
+          "envelopeHex": "8258412ad31382ef2d5809ccb83336e86f2a22459ca4cd66c51ce5e528173bfb08490c65b7391d878b25dcba9892b358161a3a8589ceda14b01beec9abf978bf0a2b851ba261684b3401ec01e7011b8180c0016e7563616e2f646c6740312e302e30a86361756478406469643a706b683a6569703135353a3331343135393a30783939433835316561613363333937363931344436336238323243363765323031454330424642623863636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378406469643a706b683a6569703135353a3331343135393a307834613632333136363233616434353746303263444335443939376465443637613338334543353639636e62661a6b49d20063706f6c8383623d3d692e7265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f72747383623d3d692e6578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663283623c3d6e2e6d61784d6963726f55736466631a004c4b406373756278406469643a706b683a6569703135353a3331343135393a307834613632333136363233616434353746303263444335443939376465443637613338334543353639656e6f6e6365500b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+        }
+      },
+      {
+        "id": "evm/sign/ucan/inv@1.0.0",
+        "result": {
+          "envelopeHex": "82584127911366e169bc9cd7a239286722f0f7ac27a2bb616350bfeb0ec867e56ea43f523efcf73e2f49aff844c1a3e8386bf9ab78ca6bc221826605c239d15ed3b8831ca261684b3401ec01e7011b8180c0016e7563616e2f696e7640312e302e30a86361756478386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663263636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378406469643a706b683a6569703135353a3331343135393a3078393943383531656161336333393736393134443633623832324336376532303145433042464262386370726681d82a5825000171122076ea1e8b49d4cd093993234fe099553db5f3dd8b707f886e36a6f189e9ffd7256373756278406469643a706b683a6569703135353a3331343135393a3078346136323331363632336164343537463032634443354439393764654436376133383345433536396461726773a4686578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a6338724850726632687265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f7274736971756f7465486173687840663037386332623437663966353230633263373666346335613031616565353766653632363934336332366632366332363061663237613137363331303736376d6d61784d6963726f55736466631a002dc6c0656e6f6e6365500c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c"
+        }
+      },
+      {
+        "error": "time",
+        "id": "evm/expired"
+      },
+      {
+        "error": "time",
+        "id": "evm/too-early"
+      },
+      {
+        "error": "Verification(wallet)",
+        "id": "evm/wrong-owner"
+      },
+      {
+        "error": "executor",
+        "id": "evm/wrong-audience"
+      },
+      {
+        "error": "Verification(wallet)",
+        "id": "evm/bad-delegation"
+      },
+      {
+        "error": "Verification(wallet)",
+        "id": "evm/bad-invocation"
+      },
+      {
+        "error": "TrailingData",
+        "id": "evm/trailing-bytes"
+      },
+      {
+        "error": "scope",
+        "id": "evm/wrong-quote"
+      },
+      {
+        "error": "policy",
+        "id": "evm/signed-overbudget"
+      },
+      {
+        "error": "policy",
+        "id": "evm/signed-resource"
+      },
+      {
+        "error": "proof",
+        "id": "evm/wrong-proof"
+      },
+      {
+        "error": "time",
+        "id": "evm/longer-than-grant"
+      },
+      {
+        "error": "Verification(wallet)",
+        "id": "evm/wrong-domain"
+      },
+      {
+        "error": "Verification(recovery)",
+        "id": "evm/noncanonical-recovery"
+      },
+      {
+        "id": "evm/flow/valid",
+        "result": {
+          "charged": "42000000000000000",
+          "locked": "2777777994992",
+          "receiptId": "zdpuAsG6WVkFKcULdoxK9Fwjc89iD3SuZC2iK553FnqnHXwMU",
+          "settlement": "partial",
+          "task": "bafyreidobxsxl2hndlqerg2h57tbk5k44a3eqmg6dfhy2y7ukybv6u6zjq"
+        }
+      },
+      {
+        "error": "enrollment",
+        "id": "evm/flow/wrong-enrollment"
+      },
+      {
+        "error": "invocation",
+        "id": "evm/flow/wrong-invocation"
+      },
+      {
+        "error": "signature error: Verification equation was not satisfied",
+        "id": "evm/flow/bad-receipt"
+      },
+      {
+        "error": "signature error: Verification equation was not satisfied",
+        "id": "evm/flow/bad-hold"
+      },
+      {
+        "error": "receipt link",
+        "id": "evm/flow/altered-settlement"
+      },
+      {
+        "error": "receipt link",
+        "id": "evm/flow/altered-locked"
+      },
+      {
+        "error": "receipt link",
+        "id": "evm/flow/altered-refs"
+      },
+      {
+        "id": "passkey/valid",
+        "result": {
+          "agentInput": "azeUdOvOqEuYix9hgKpJ0vkR9-VCGYFKZPh0LL1yMEs",
+          "delegation": "zdpuAmmKqsjvsB3588bzcV1t4mjpccJ9eqbwbsa8pxMABov4K",
+          "invocation": "zdpuAwf5yS5X9B8YWSdD7iVAPN1paEz7Aza5BKME54zHSnx4y",
+          "ownerInput": "FA_uEaU9ZrqecfZgBsq8aLY1LcDIRoZPVMiOetLTeV8"
+        }
+      },
+      {
+        "id": "passkey/sign/ucan/dlg@1.0.0",
+        "result": {
+          "envelopeHex": "8259014aa4697369676e61747572655840f69e267656bb6a9600a4baa5ab12e54839d3d7b0b9f2049d544f3a106106d7397fb00fe204ce7a2550bdbe9d80a0e36146c84cc59f9b3fd3f542e4e74292e44c6c63726564656e7469616c496458204bb06f8e4e3a7715d201d573d0aa423762e55dabd61a2c02278fa56cc6d294e06e636c69656e74446174614a534f4e58847b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a2246415f75456155395a72716563665a6742737138614c59314c634449526f5a50564d694f65744c54655638222c226f726967696e223a2268747470733a2f2f6c61622e6578616d706c65222c2263726f73734f726967696e223a66616c73657d7161757468656e74696361746f72446174615825c49543f704507f70cf568f1e55ad9a06fd1324ffbadafc330538e91b789ffd050500000001a261684b3401ec018024128280c0016e7563616e2f646c6740312e302e30a86361756478396469643a6b65793a7a446e61656d64325561637667756d6573564c75386f6353556a6b784a7672456845556b364b544239687748455339435563636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f5241646446636e62661a6b49d20063706f6c8383623d3d692e7265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f72747383623d3d692e6578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663283623c3d6e2e6d61784d6963726f55736466631a004c4b406373756278396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f5241646446656e6f6e6365500b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+        }
+      },
+      {
+        "id": "passkey/sign/ucan/inv@1.0.0",
+        "result": {
+          "envelopeHex": "8259014aa4697369676e61747572655840c98b238b79d03cc6684b5a0619e76d2b19c4f5162011565544458ebdc4ca6b5131840665eed3f8cb00a8bc393eda69e432628a5b3976b2b18efdd6c256515e026c63726564656e7469616c496458202578ccf8645b2d1dc10c465eff843585970f3a7e22296a92cad55d489a2720726e636c69656e74446174614a534f4e58847b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22617a6555644f764f7145755969783968674b704a30766b52392d56434759464b5a5068304c4c31794d4573222c226f726967696e223a2268747470733a2f2f6c61622e6578616d706c65222c2263726f73734f726967696e223a66616c73657d7161757468656e74696361746f72446174615825c49543f704507f70cf568f1e55ad9a06fd1324ffbadafc330538e91b789ffd050500000001a261684b3401ec018024128280c0016e7563616e2f696e7640312e302e30a86361756478386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663263636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378396469643a6b65793a7a446e61656d64325561637667756d6573564c75386f6353556a6b784a7672456845556b364b54423968774845533943556370726681d82a5825000171122013f3cbf1354985de59aee870565e9a6bf7050a8ba57ac272b2b66078360d29246373756278396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f52416464466461726773a4686578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a6338724850726632687265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f7274736971756f7465486173687840663037386332623437663966353230633263373666346335613031616565353766653632363934336332366632366332363061663237613137363331303736376d6d61784d6963726f55736466631a002dc6c0656e6f6e6365500c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c"
+        }
+      },
+      {
+        "error": "time",
+        "id": "passkey/expired"
+      },
+      {
+        "error": "time",
+        "id": "passkey/too-early"
+      },
+      {
+        "error": "Verification(passkey)",
+        "id": "passkey/wrong-owner"
+      },
+      {
+        "error": "executor",
+        "id": "passkey/wrong-audience"
+      },
+      {
+        "error": "Verification(signature error)",
+        "id": "passkey/bad-delegation"
+      },
+      {
+        "error": "Verification(signature error)",
+        "id": "passkey/bad-invocation"
+      },
+      {
+        "error": "TrailingData",
+        "id": "passkey/trailing-bytes"
+      },
+      {
+        "error": "scope",
+        "id": "passkey/wrong-quote"
+      },
+      {
+        "error": "policy",
+        "id": "passkey/signed-overbudget"
+      },
+      {
+        "error": "policy",
+        "id": "passkey/signed-resource"
+      },
+      {
+        "error": "proof",
+        "id": "passkey/wrong-proof"
+      },
+      {
+        "error": "time",
+        "id": "passkey/longer-than-grant"
+      },
+      {
+        "error": "Verification(challenge)",
+        "id": "passkey/signed-wrong-challenge"
+      },
+      {
+        "error": "Verification(client)",
+        "id": "passkey/signed-wrong-origin"
+      },
+      {
+        "error": "Verification(client)",
+        "id": "passkey/signed-cross-origin"
+      },
+      {
+        "error": "Verification(RP)",
+        "id": "passkey/signed-wrong-rp-hash"
+      },
+      {
+        "error": "Verification(flags)",
+        "id": "passkey/signed-no-user-verification"
+      },
+      {
+        "error": "Verification(flags)",
+        "id": "passkey/signed-no-user-presence"
+      },
+      {
+        "error": "Verification(fixture origin)",
+        "id": "passkey/origin"
+      },
+      {
+        "error": "Verification(fixture origin)",
+        "id": "passkey/rp"
+      },
+      {
+        "error": "Verification(credential)",
+        "id": "passkey/credential"
+      },
+      {
+        "id": "passkey/flow/valid",
+        "result": {
+          "charged": "42000000000000000",
+          "locked": "5555555989984",
+          "receiptId": "zdpuAw4qHVRnBuxBKEGNWVSnswke71SuvEwFKPVePpnYBoz2c",
+          "settlement": "partial",
+          "task": "bafyreidy7gors677cainu3beyidvhhk4k2jk37azzblyd6myspmp4fi3gm"
+        }
+      },
+      {
+        "error": "enrollment",
+        "id": "passkey/flow/wrong-enrollment"
+      },
+      {
+        "error": "invocation",
+        "id": "passkey/flow/wrong-invocation"
+      },
+      {
+        "error": "signature error: Verification equation was not satisfied",
+        "id": "passkey/flow/bad-receipt"
+      },
+      {
+        "error": "signature error: Verification equation was not satisfied",
+        "id": "passkey/flow/bad-hold"
+      },
+      {
+        "error": "receipt link",
+        "id": "passkey/flow/altered-settlement"
+      },
+      {
+        "error": "receipt link",
+        "id": "passkey/flow/altered-locked"
+      },
+      {
+        "error": "receipt link",
+        "id": "passkey/flow/altered-refs"
+      },
+      {
+        "id": "legacy/delegation",
+        "result": {
+          "cid": "zdpuApS2VmFGQVjLWAyEofAnfzidRjqSUrpajaxJ3Y7P1KhyX"
+        }
+      },
+      {
+        "id": "legacy/invocation",
+        "result": {
+          "cid": "zdpuAwkgNooZFyYyWA2NSztFZEcP5hrZmFfneGFUtsdJ3eKnf"
+        }
+      },
+      {
+        "id": "legacy/reservation",
+        "result": {
+          "cid": "zdpuB1fvp9s59WJSzQZSFCP16FDYjigiMkSUwfivgddKvFq8v"
+        }
+      },
+      {
+        "id": "legacy/secondInvocation",
+        "result": {
+          "cid": "zdpuAzQiVJAad5wrXbYXU8SvuGdsPvB8HuW5sMcqYTq2ef9s9"
+        }
+      },
+      {
+        "id": "wg/delegation",
+        "result": {
+          "cid": "zdpuAzyJDZTYu2z4UqgbnFLevBSTzp1cEncNydkRRREK5e6BG"
+        }
+      },
+      {
+        "id": "wg/valid/self signed",
+        "result": {
+          "cid": "zdpuAroQrUZtq5tjXuJ2SmwjJwfyCsXcgLZxAGumx4Dwvg7kX"
+        }
+      },
+      {
+        "id": "wg/valid/single non-time bounded proof",
+        "result": {
+          "cid": "zdpuAwTWzxbvXCvmmRdSjzfyFfkYjifcVhnBrdBDRvqgdjcQa"
+        }
+      },
+      {
+        "id": "wg/valid/single active non-expired proof",
+        "result": {
+          "cid": "zdpuB2ktrPP9mXz8VoCrm27twfYGSnVqjjrwqKryqqY15kLaa"
+        }
+      },
+      {
+        "id": "wg/valid/multiple proofs",
+        "result": {
+          "cid": "zdpuAuhsNMjhEkhcQPZntcEjVbUPNqmcTd3sLiaxyraWaVZxE"
+        }
+      },
+      {
+        "id": "wg/valid/multiple active proofs",
+        "result": {
+          "cid": "zdpuB3WGDfSTAbiyT8N88pvsecVS5smc15FBfWD9fXMRaEVUq"
+        }
+      },
+      {
+        "id": "wg/valid/powerline",
+        "result": {
+          "cid": "zdpuArV5v3kfaeB5GwMmp2HC4BLnNtPkgdJb36zATZFu6JyKk"
+        }
+      },
+      {
+        "id": "wg/valid/policy match",
+        "result": {
+          "cid": "zdpuAqAqdr9kidmmUBGqhoDzHnFHKs3mzYdc1yjLJbo3ZEmB3"
+        }
+      },
+      {
+        "error": "invoker",
+        "id": "wg/invalid/no proof"
+      },
+      {
+        "error": "list length",
+        "id": "wg/invalid/missing proof"
+      },
+      {
+        "error": "expired",
+        "id": "wg/invalid/expired proof"
+      },
+      {
+        "error": "inactive",
+        "id": "wg/invalid/inactive proof"
+      },
+      {
+        "error": "principal",
+        "id": "wg/invalid/proof principal alignment"
+      },
+      {
+        "error": "invoker",
+        "id": "wg/invalid/invocation principal alignment"
+      },
+      {
+        "error": "subject",
+        "id": "wg/invalid/proof subject alignment"
+      },
+      {
+        "error": "principal",
+        "id": "wg/invalid/invocation subject alignment"
+      },
+      {
+        "error": "expired",
+        "id": "wg/invalid/expired invocation"
+      },
+      {
+        "error": "Verification(signature error)",
+        "id": "wg/invalid/invalid proof signature"
+      },
+      {
+        "error": "Verification(signature error)",
+        "id": "wg/invalid/invalid invocation signature"
+      },
+      {
+        "error": "principal",
+        "id": "wg/invalid/invalid powerline"
+      },
+      {
+        "error": "policy",
+        "id": "wg/invalid/policy violation"
+      }
+    ],
+    "go": [
+      {
+        "id": "evm/valid",
+        "result": {
+          "agentInput": "0xdf1ff48a90aadd8316419797392fa2442dd1c33695af20e4e6f48b4f6d4e9504",
+          "delegation": "zdpuAtRdeUMYExJa34CU634iFNsLJ2XkNCy127LFtz1zgk3et",
+          "invocation": "zdpuB1qYFteujqE6te6HcpedQJbwaj78B6dGe13vXMatLNmNg",
+          "ownerInput": "0x5fc076c6ae5772d7773ed30928353ed1f655b08f202c0e1fc2fff2aaf97845e7"
+        }
+      },
+      {
+        "id": "evm/sign/ucan/dlg@1.0.0",
+        "result": {
+          "envelopeHex": "8258412ad31382ef2d5809ccb83336e86f2a22459ca4cd66c51ce5e528173bfb08490c65b7391d878b25dcba9892b358161a3a8589ceda14b01beec9abf978bf0a2b851ba261684b3401ec01e7011b8180c0016e7563616e2f646c6740312e302e30a86361756478406469643a706b683a6569703135353a3331343135393a30783939433835316561613363333937363931344436336238323243363765323031454330424642623863636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378406469643a706b683a6569703135353a3331343135393a307834613632333136363233616434353746303263444335443939376465443637613338334543353639636e62661a6b49d20063706f6c8383623d3d692e7265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f72747383623d3d692e6578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663283623c3d6e2e6d61784d6963726f55736466631a004c4b406373756278406469643a706b683a6569703135353a3331343135393a307834613632333136363233616434353746303263444335443939376465443637613338334543353639656e6f6e6365500b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+        }
+      },
+      {
+        "id": "evm/sign/ucan/inv@1.0.0",
+        "result": {
+          "envelopeHex": "82584127911366e169bc9cd7a239286722f0f7ac27a2bb616350bfeb0ec867e56ea43f523efcf73e2f49aff844c1a3e8386bf9ab78ca6bc221826605c239d15ed3b8831ca261684b3401ec01e7011b8180c0016e7563616e2f696e7640312e302e30a86361756478386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663263636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378406469643a706b683a6569703135353a3331343135393a3078393943383531656161336333393736393134443633623832324336376532303145433042464262386370726681d82a5825000171122076ea1e8b49d4cd093993234fe099553db5f3dd8b707f886e36a6f189e9ffd7256373756278406469643a706b683a6569703135353a3331343135393a3078346136323331363632336164343537463032634443354439393764654436376133383345433536396461726773a4686578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a6338724850726632687265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f7274736971756f7465486173687840663037386332623437663966353230633263373666346335613031616565353766653632363934336332366632366332363061663237613137363331303736376d6d61784d6963726f55736466631a002dc6c0656e6f6e6365500c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c"
+        }
+      },
+      {
+        "error": "time",
+        "id": "evm/expired"
+      },
+      {
+        "error": "time",
+        "id": "evm/too-early"
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/wrong-owner"
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/wrong-audience"
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/bad-delegation"
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/bad-invocation"
+      },
+      {
+        "error": "decode UCAN: unexpected content after end of cbor object",
+        "id": "evm/trailing-bytes"
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/wrong-quote"
+      },
+      {
+        "error": "policy",
+        "id": "evm/signed-overbudget"
+      },
+      {
+        "error": "policy",
+        "id": "evm/signed-resource"
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/wrong-proof"
+      },
+      {
+        "error": "time",
+        "id": "evm/longer-than-grant"
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/wrong-domain"
+      },
+      {
+        "error": "recovery",
+        "id": "evm/noncanonical-recovery"
+      },
+      {
+        "id": "evm/flow/valid",
+        "result": {
+          "charged": "42000000000000000",
+          "locked": "2777777994992",
+          "receiptId": "zdpuAsG6WVkFKcULdoxK9Fwjc89iD3SuZC2iK553FnqnHXwMU",
+          "settlement": "partial",
+          "task": "bafyreidobxsxl2hndlqerg2h57tbk5k44a3eqmg6dfhy2y7ukybv6u6zjq"
+        }
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/flow/wrong-enrollment"
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/flow/wrong-invocation"
+      },
+      {
+        "error": "ed25519",
+        "id": "evm/flow/bad-receipt"
+      },
+      {
+        "error": "ed25519",
+        "id": "evm/flow/bad-hold"
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/flow/altered-settlement"
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/flow/altered-locked"
+      },
+      {
+        "error": "field mismatch",
+        "id": "evm/flow/altered-refs"
+      },
+      {
+        "id": "passkey/valid",
+        "result": {
+          "agentInput": "azeUdOvOqEuYix9hgKpJ0vkR9-VCGYFKZPh0LL1yMEs",
+          "delegation": "zdpuAmmKqsjvsB3588bzcV1t4mjpccJ9eqbwbsa8pxMABov4K",
+          "invocation": "zdpuAwf5yS5X9B8YWSdD7iVAPN1paEz7Aza5BKME54zHSnx4y",
+          "ownerInput": "FA_uEaU9ZrqecfZgBsq8aLY1LcDIRoZPVMiOetLTeV8"
+        }
+      },
+      {
+        "id": "passkey/sign/ucan/dlg@1.0.0",
+        "result": {
+          "envelopeHex": "8259014aa4697369676e61747572655840f69e267656bb6a9600a4baa5ab12e54839d3d7b0b9f2049d544f3a106106d7397fb00fe204ce7a2550bdbe9d80a0e36146c84cc59f9b3fd3f542e4e74292e44c6c63726564656e7469616c496458204bb06f8e4e3a7715d201d573d0aa423762e55dabd61a2c02278fa56cc6d294e06e636c69656e74446174614a534f4e58847b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a2246415f75456155395a72716563665a6742737138614c59314c634449526f5a50564d694f65744c54655638222c226f726967696e223a2268747470733a2f2f6c61622e6578616d706c65222c2263726f73734f726967696e223a66616c73657d7161757468656e74696361746f72446174615825c49543f704507f70cf568f1e55ad9a06fd1324ffbadafc330538e91b789ffd050500000001a261684b3401ec018024128280c0016e7563616e2f646c6740312e302e30a86361756478396469643a6b65793a7a446e61656d64325561637667756d6573564c75386f6353556a6b784a7672456845556b364b544239687748455339435563636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f5241646446636e62661a6b49d20063706f6c8383623d3d692e7265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f72747383623d3d692e6578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663283623c3d6e2e6d61784d6963726f55736466631a004c4b406373756278396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f5241646446656e6f6e6365500b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b"
+        }
+      },
+      {
+        "id": "passkey/sign/ucan/inv@1.0.0",
+        "result": {
+          "envelopeHex": "8259014aa4697369676e61747572655840c98b238b79d03cc6684b5a0619e76d2b19c4f5162011565544458ebdc4ca6b5131840665eed3f8cb00a8bc393eda69e432628a5b3976b2b18efdd6c256515e026c63726564656e7469616c496458202578ccf8645b2d1dc10c465eff843585970f3a7e22296a92cad55d489a2720726e636c69656e74446174614a534f4e58847b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a22617a6555644f764f7145755969783968674b704a30766b52392d56434759464b5a5068304c4c31794d4573222c226f726967696e223a2268747470733a2f2f6c61622e6578616d706c65222c2263726f73734f726967696e223a66616c73657d7161757468656e74696361746f72446174615825c49543f704507f70cf568f1e55ad9a06fd1324ffbadafc330538e91b789ffd050500000001a261684b3401ec018024128280c0016e7563616e2f696e7640312e302e30a86361756478386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a633872485072663263636d6478192f66696c65636f696e2f73746f726167652f72657365727665636578701a6b530c806369737378396469643a6b65793a7a446e61656d64325561637667756d6573564c75386f6353556a6b784a7672456845556b364b54423968774845533943556370726681d82a5825000171122013f3cbf1354985de59aee870565e9a6bf7050a8ba57ac272b2b66078360d29246373756278396469643a6b65793a7a446e61656a676d41484d4c6b42504d42576e6b4278794778705878384c674534574a41594468775a7a796f52416464466461726773a4686578656375746f7278386469643a6b65793a7a364d6b7652584e596345374d4d6475796e575467654b624461543169696a44534338705a71585a6338724850726632687265736f75726365781f75726e3a766572696465783a63616c6962726174696f6e3a7265706f7274736971756f7465486173687840663037386332623437663966353230633263373666346335613031616565353766653632363934336332366632366332363061663237613137363331303736376d6d61784d6963726f55736466631a002dc6c0656e6f6e6365500c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c"
+        }
+      },
+      {
+        "error": "time",
+        "id": "passkey/expired"
+      },
+      {
+        "error": "time",
+        "id": "passkey/too-early"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/wrong-owner"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/wrong-audience"
+      },
+      {
+        "error": "passkey signature",
+        "id": "passkey/bad-delegation"
+      },
+      {
+        "error": "passkey signature",
+        "id": "passkey/bad-invocation"
+      },
+      {
+        "error": "decode UCAN: unexpected content after end of cbor object",
+        "id": "passkey/trailing-bytes"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/wrong-quote"
+      },
+      {
+        "error": "policy",
+        "id": "passkey/signed-overbudget"
+      },
+      {
+        "error": "policy",
+        "id": "passkey/signed-resource"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/wrong-proof"
+      },
+      {
+        "error": "time",
+        "id": "passkey/longer-than-grant"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/signed-wrong-challenge"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/signed-wrong-origin"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/signed-cross-origin"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/signed-wrong-rp-hash"
+      },
+      {
+        "error": "flags",
+        "id": "passkey/signed-no-user-verification"
+      },
+      {
+        "error": "flags",
+        "id": "passkey/signed-no-user-presence"
+      },
+      {
+        "error": "fixture origin",
+        "id": "passkey/origin"
+      },
+      {
+        "error": "fixture origin",
+        "id": "passkey/rp"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/credential"
+      },
+      {
+        "id": "passkey/flow/valid",
+        "result": {
+          "charged": "42000000000000000",
+          "locked": "5555555989984",
+          "receiptId": "zdpuAw4qHVRnBuxBKEGNWVSnswke71SuvEwFKPVePpnYBoz2c",
+          "settlement": "partial",
+          "task": "bafyreidy7gors677cainu3beyidvhhk4k2jk37azzblyd6myspmp4fi3gm"
+        }
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/flow/wrong-enrollment"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/flow/wrong-invocation"
+      },
+      {
+        "error": "ed25519",
+        "id": "passkey/flow/bad-receipt"
+      },
+      {
+        "error": "ed25519",
+        "id": "passkey/flow/bad-hold"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/flow/altered-settlement"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/flow/altered-locked"
+      },
+      {
+        "error": "field mismatch",
+        "id": "passkey/flow/altered-refs"
+      },
+      {
+        "id": "legacy/delegation",
+        "result": {
+          "cid": "zdpuApS2VmFGQVjLWAyEofAnfzidRjqSUrpajaxJ3Y7P1KhyX"
+        }
+      },
+      {
+        "id": "legacy/invocation",
+        "result": {
+          "cid": "zdpuAwkgNooZFyYyWA2NSztFZEcP5hrZmFfneGFUtsdJ3eKnf"
+        }
+      },
+      {
+        "id": "legacy/reservation",
+        "result": {
+          "cid": "zdpuB1fvp9s59WJSzQZSFCP16FDYjigiMkSUwfivgddKvFq8v"
+        }
+      },
+      {
+        "id": "legacy/secondInvocation",
+        "result": {
+          "cid": "zdpuAzQiVJAad5wrXbYXU8SvuGdsPvB8HuW5sMcqYTq2ef9s9"
+        }
+      },
+      {
+        "id": "wg/delegation",
+        "result": {
+          "cid": "zdpuAzyJDZTYu2z4UqgbnFLevBSTzp1cEncNydkRRREK5e6BG"
+        }
+      },
+      {
+        "id": "wg/valid/self signed",
+        "result": {
+          "cid": "zdpuAroQrUZtq5tjXuJ2SmwjJwfyCsXcgLZxAGumx4Dwvg7kX"
+        }
+      },
+      {
+        "id": "wg/valid/single non-time bounded proof",
+        "result": {
+          "cid": "zdpuAwTWzxbvXCvmmRdSjzfyFfkYjifcVhnBrdBDRvqgdjcQa"
+        }
+      },
+      {
+        "id": "wg/valid/single active non-expired proof",
+        "result": {
+          "cid": "zdpuB2ktrPP9mXz8VoCrm27twfYGSnVqjjrwqKryqqY15kLaa"
+        }
+      },
+      {
+        "id": "wg/valid/multiple proofs",
+        "result": {
+          "cid": "zdpuAuhsNMjhEkhcQPZntcEjVbUPNqmcTd3sLiaxyraWaVZxE"
+        }
+      },
+      {
+        "id": "wg/valid/multiple active proofs",
+        "result": {
+          "cid": "zdpuB3WGDfSTAbiyT8N88pvsecVS5smc15FBfWD9fXMRaEVUq"
+        }
+      },
+      {
+        "id": "wg/valid/powerline",
+        "result": {
+          "cid": "zdpuArV5v3kfaeB5GwMmp2HC4BLnNtPkgdJb36zATZFu6JyKk"
+        }
+      },
+      {
+        "id": "wg/valid/policy match",
+        "result": {
+          "cid": "zdpuAqAqdr9kidmmUBGqhoDzHnFHKs3mzYdc1yjLJbo3ZEmB3"
+        }
+      },
+      {
+        "error": "field mismatch",
+        "id": "wg/invalid/no proof"
+      },
+      {
+        "error": "field mismatch",
+        "id": "wg/invalid/missing proof"
+      },
+      {
+        "error": "expired",
+        "id": "wg/invalid/expired proof"
+      },
+      {
+        "error": "inactive",
+        "id": "wg/invalid/inactive proof"
+      },
+      {
+        "error": "field mismatch",
+        "id": "wg/invalid/proof principal alignment"
+      },
+      {
+        "error": "field mismatch",
+        "id": "wg/invalid/invocation principal alignment"
+      },
+      {
+        "error": "subject",
+        "id": "wg/invalid/proof subject alignment"
+      },
+      {
+        "error": "field mismatch",
+        "id": "wg/invalid/invocation subject alignment"
+      },
+      {
+        "error": "expired",
+        "id": "wg/invalid/expired invocation"
+      },
+      {
+        "error": "ed25519",
+        "id": "wg/invalid/invalid proof signature"
+      },
+      {
+        "error": "ed25519",
+        "id": "wg/invalid/invalid invocation signature"
+      },
+      {
+        "error": "field mismatch",
+        "id": "wg/invalid/invalid powerline"
+      },
+      {
+        "error": "policy",
+        "id": "wg/invalid/policy violation"
+      }
+    ]
+  },
+  "passed": true
+}

@@ -54,7 +54,7 @@ The [EIP-712](../fixtures/flows/evm.json) and [WebAuthn](../fixtures/flows/passk
 
 The direct probes run separately under `upstreamProbes`. They are diagnostics outside the 82 adapter checks. Both pinned libraries use rc.1 tags. The reference signs 1.0.0 bodies with provisional varsig headers. Rewriting a tag changes the signed message. The adapters retain the original bytes and implement the experimental profiles locally. The local receipt assertion also uses a draft profile.
 
-The next upstream discussion should cover tag dispatch, typed-data projection, WebAuthn credential binding and an agreed receipt profile. No patch to an upstream repository is implied by the local results.
+The next upstream discussion should cover tag dispatch, typed-data projection, WebAuthn credential binding and an agreed receipt profile. The [separate compatibility report](compatibility/README.md) compares this baseline with two proposed verification hooks and links both draft PRs.
 
 ## Boundaries
 

@@ -1,0 +1,35 @@
+{
+  "source": "6f30b84b08ad360bd16ec6f5c5666dbdf53196f7",
+  "bases": {
+    "go": "46ec5c698dec427af6823ee9337b203163538299",
+    "rust": "59ff9b9c8479b41072688d36709eb762ac9d8ecd",
+    "spec": "8072f3f23f451eaa1271269fe763aebcf294f4db"
+  },
+  "patches": {
+    "go": "326d60913f472e2133ac66d0ad17fd831ee62966",
+    "rust": "9d124f6a0ae25f57127eb25a56adf03ba237a00c"
+  },
+  "inputSha256": "ccb86de40a314a2448dc624683e93e7fd2dac48660fc504edfe1dc1811077130",
+  "perRunner": {
+    "total": 82,
+    "accept": 20,
+    "reject": 62
+  },
+  "runners": [
+    "ts",
+    "rust",
+    "go"
+  ],
+  "probes": {
+    "go": {
+      "baselineDecoded": 0,
+      "matchedCidAndSigningInput": 4,
+      "changedSignaturesRejected": 4
+    },
+    "rust": {
+      "baselineDecoded": 0,
+      "matchedCidAndSigningInput": 4,
+      "changedSignaturesRejected": 4
+    }
+  }
+}
