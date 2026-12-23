@@ -7,14 +7,14 @@ import { cap } from '../src/order.ts'
 
 test('event pages include each block once, including exact page boundaries', () => {
   const first = 4345646n
-  for (const count of [0, 1, 299, 300, 301, 492, 600, 601]) {
+  for (const count of [0, 1, 99, 100, 101, 299, 300, 301, 492, 600, 601]) {
     const last = first + BigInt(count) - 1n
     const pages = [...eventPages(first, last)]
-    assert.equal(pages.length, Math.ceil(count / 300))
+    assert.equal(pages.length, Math.ceil(count / 100))
     let next = first
     for (const { fromBlock, toBlock } of pages) {
       assert.equal(fromBlock, next)
-      assert.ok(toBlock >= fromBlock && toBlock - fromBlock < 300n)
+      assert.ok(toBlock >= fromBlock && toBlock - fromBlock < 100n)
       next = toBlock + 1n
     }
     assert.equal(next, last + 1n)

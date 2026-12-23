@@ -31,6 +31,8 @@ node check-flows.ts          # verify the original signed bundles offline
 node check-flows.ts --final  # reproduce the later report from Calibration
 ```
 
+The live check reads the closing transactions and historical balances directly. If a public provider lacks history, [configure a Calibration archive RPC](FLOW.md#historical-rpc-access).
+
 [Reproduction guide](FLOW.md) · [Rust and Go compatibility report](interop/compatibility/README.md) · [Cross-language checks](interop/README.md) · [Signing schemas](fixtures/profile-v1.json) · [Test vectors](fixtures/native-v1.json) · [Roadmap](#roadmap)
 
 ## Why a signed permission needs a ledger

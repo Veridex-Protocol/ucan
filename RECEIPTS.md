@@ -41,7 +41,7 @@ The last offline command verifies both original Calibration snapshots. Expect pa
 node check-flows.ts --final
 ```
 
-Expect rails 72403 and 72404 to finalize at 4345958 and 4345959 respectively. The original signed assertions remain unchanged. The reference still retains the local hold after chain finalization. Releasing it across retries and concurrent requests requires further work.
+If historical reads fail, see [RPC requirements and the archive endpoint override](FLOW.md#historical-rpc-access). Expect rails 72403 and 72404 to finalize at 4345958 and 4345959 respectively. The original signed assertions remain unchanged. The reference still retains the local hold after chain finalization. Releasing it across retries and concurrent requests requires further work.
 
 [Chain records](FLOW.md) · [Adapter checks and upstream limits](interop/README.md) · [Report a reproduction](https://github.com/Veridex-Protocol/ucan/issues/1)
 

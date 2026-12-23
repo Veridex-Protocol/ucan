@@ -18,7 +18,7 @@ At block **4346137** the Filecoin Pay contract reported zero lockup for each iso
 | 72403 | [4345958](https://filecoin-testnet.blockscout.com/tx/0x1c5d693e3fac13ef45ae10efdd35296e8d299b6ac16b4b91e2052f6917e4c555) | 4345641 | 0.042 tUSDFC | 0.958 tUSDFC |
 | 72404 | [4345959](https://filecoin-testnet.blockscout.com/tx/0x764cdf24bd7b500f6243fa56d0246f1d841970213ee328bcccf2e9ec75bb2324) | 4345643 | 0.042 tUSDFC | 0.958 tUSDFC |
 
-The [checkpoint report](fixtures/flows/finalization.json) links each original invocation and receipt CID to its later transaction and balance. This is an unsigned, reproducible chain observation. The signed bundles remain unchanged. Replay requires a Calibration RPC with historical state and event access.
+The [checkpoint report](fixtures/flows/finalization.json) links each original invocation and receipt CID to its later transaction and balance. This is an unsigned, reproducible chain observation. The signed bundles remain unchanged. Replay requires a Calibration RPC with historical state, blocks and transaction receipts.
 
 ## Reproduce the checks
 
@@ -36,8 +36,16 @@ node check-flows.ts --latest
 
 - **Offline** uses [separate test pins](fixtures/flows/pins.json) to verify the owner, agent, service, task, exact invocation, signed hold, receipt, order, report and accounting. In a deployment obtain the enrollment CID and expected invocation from independently trusted records. Anyone who replaces the bundle and its pins can substitute another order.
 - **Online** recomputes each piece CID, reads the five transaction receipts, filters logs by the SDK's pinned contracts, checks initial rail terms and reads historical account, approval and rail state at the revocation block. It rejects any discrepancy. This assumes an honest RPC with historical state. The original download is a signed service observation. The audit reconstructs the public sample and does not download from a terminated dataset.
-- **Final** first performs the online checks, then reads later events and balances through block 4346137. It requires both finalization events, both end epochs and zero lockup, and compares the result with the full checkpoint report. Run `node check-flows.ts --export-final > observed.json` to regenerate a separate copy. A failed RPC call cannot establish finality.
-- **Latest** checks the immutable historical receipt first, then reads the same rail at a newer height and reconciles later payment events if state changed. It fails closed on inconsistent balances, unavailable history or an excessive scan range. A no-progress response identifies a remaining obligation. A successful simulation alone cannot mark it paid. Event requests use inclusive pages of 300 blocks. For intervals longer than the 100,000-block scan guard, use the fixed checkpoint for these examples.
+- **Final** repeats the online checks and verifies the two closing transactions against historical state at block 4346137. Both rails must have reached their end epochs, have zero outstanding lockup and match the entire published report. Run `node check-flows.ts --export-final > observed.json` to regenerate a separate copy and `diff -u fixtures/flows/finalization.json observed.json` to compare it.
+- **Latest** uses the same original evidence and closing transactions, then reconciles each payer at the latest height returned by the RPC. Any subsequent change to the isolated payer can cause a discrepancy.
+
+### Historical RPC access
+
+For the two published purchases, the verifier looks up the closing transaction by its public hash using the [commit-to-close mapping](src/reconcile.ts). It reads the live receipt, verifies its block hash and position, and requires both `RailSettled` and `RailFinalized` from Filecoin Pay for the same rail. It compares the rail immediately before that block with the signed snapshot, checks fee arithmetic and independently reads the later account balance, lockup and operator approval. The closing hash locates evidence. The verifier derives the amounts, epochs and final status from RPC data. It never substitutes the saved report for missing history.
+
+This direct path handles these two single-close examples without an `eth_getLogs` range query. Other rails use discovery in inclusive pages of at most 100 blocks with a bounded scan. Historical event indexes can have gaps even when individual receipts are available. A simulation alone cannot establish finality.
+
+The read-only verifier tries the SDK's Calibration dRPC endpoint first and GLIF on missing history or transport errors. Every attempt checks chain ID 314159. Set `CALIBRATION_RPC_URL` to use just your own trusted archive endpoint. Keep credentials out of logs and issue reports. If historical data is unavailable, the command exits nonzero. An offline pass verifies the signed partial snapshots only.
 
 To run the standalone verifier, take the pin and invocation from a trusted source. This example checks the EIP-712 fixture.
 

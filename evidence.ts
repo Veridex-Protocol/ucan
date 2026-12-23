@@ -1,21 +1,14 @@
 // Read-only audit. Uses only the checked-in public references.
+import { withHistory } from './src/history.ts'
 import { calculate } from '@filoz/synapse-core/piece'
 import { calibration } from '@filoz/synapse-sdk'
-import {
-  createPublicClient,
-  http,
-  parseEventLogs,
-  isAddressEqual,
-  type Hex,
-} from 'viem'
+import { parseEventLogs, isAddressEqual, type Hex } from 'viem'
 import { readFileSync } from 'node:fs'
 import { strict as assert } from 'node:assert'
 import { createHash } from 'node:crypto'
 
 const record = JSON.parse(readFileSync('fixtures/calibration.json', 'utf8'))
 const { filecoinPay, fwss, usdfc } = calibration.contracts
-const rpc = createPublicClient({ chain: calibration, transport: http() })
-assert.equal(await rpc.getChainId(), 314159)
 const same = (a: Hex, b: Hex) => assert(isAddressEqual(a, b))
 same(record.operator, fwss.address)
 same(record.token, usdfc.address)
@@ -45,7 +38,10 @@ for (const [stage, tx] of Object.entries(record.transactions) as [
   string,
   { hash: Hex; block: string },
 ][]) {
-  const receipt = await rpc.getTransactionReceipt({ hash: tx.hash })
+  const receipt = await withHistory((rpc) =>
+    rpc.getTransactionReceipt({ hash: tx.hash }),
+  )
+  assert.equal(receipt.transactionHash, tx.hash)
   assert.equal(receipt.status, 'success')
   assert.equal(receipt.blockNumber.toString(), tx.block)
   const logs = (address: Hex) =>

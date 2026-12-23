@@ -1,11 +1,10 @@
 import { z } from 'zod'
+import { withHistory, type HistoryClient } from './history.ts'
 import { calibration } from '@filoz/synapse-sdk'
 import {
   BaseError,
   ContractFunctionRevertedError,
-  createPublicClient,
   getAddress,
-  http,
   parseEventLogs,
   type Hex,
   isAddressEqual,
@@ -22,22 +21,30 @@ export type References = {
   revocation: Hex
 }
 const { filecoinPay: pay, fwss, usdfc } = calibration.contracts
-const rpc = createPublicClient({
-  chain: calibration,
-  transport: http(calibration.rpcUrls.default.http[0]),
-})
-async function readTx(tx: Hex) {
+async function readTx(rpc: HistoryClient, tx: Hex) {
   check(/^0x[0-9a-fA-F]{64}$/.test(tx), 'invalid hash')
   const receipt = await rpc.getTransactionReceipt({ hash: tx })
   check(
     receipt.status === 'success' && receipt.transactionHash === tx,
     'transaction failed',
   )
+  check(
+    receipt.logs.every(
+      (l) =>
+        !l.removed &&
+        l.transactionHash === tx &&
+        l.blockHash === receipt.blockHash &&
+        l.blockNumber === receipt.blockNumber,
+    ),
+    'receipt log provenance',
+  )
   const logs = (address: Hex) =>
     receipt.logs.filter((l) => isAddressEqual(l.address, address))
   return {
     hash: tx,
     block: receipt.blockNumber,
+    blockHash: receipt.blockHash,
+    index: receipt.transactionIndex,
     pay: parseEventLogs({ abi: pay.abi, logs: logs(pay.address) }),
     storage: parseEventLogs({ abi: fwss.abi, logs: logs(fwss.address) }),
   }
@@ -90,15 +97,22 @@ export async function observe(
   refs: References,
   acceptedAt: number,
 ) {
-  check((await rpc.getChainId()) === 314159, 'Calibration only')
+  return withHistory((rpc) => observeAt(rpc, order, refs, acceptedAt))
+}
+async function observeAt(
+  rpc: HistoryClient,
+  order: Order,
+  refs: References,
+  acceptedAt: number,
+) {
   const payer = getAddress(order.payer)
   const [deposit, commit, termination, settlement, revocation, piece] =
     await Promise.all([
-      readTx(refs.deposit),
-      readTx(refs.commit),
-      readTx(refs.termination),
-      refs.settlement ? readTx(refs.settlement) : null,
-      readTx(refs.revocation),
+      readTx(rpc, refs.deposit),
+      readTx(rpc, refs.commit),
+      readTx(rpc, refs.termination),
+      refs.settlement ? readTx(rpc, refs.settlement) : null,
+      readTx(rpc, refs.revocation),
       calculate(sample(order.payer)),
     ])
   check(
@@ -381,12 +395,84 @@ export function validateReport(
     check(r[key as keyof typeof expected] === v, 'settlement totals')
 }
 
-// Both endpoints are inclusive. Stay below the Calibration RPC's 360-block limit.
+// Both endpoints are inclusive. Keep each range within 100 blocks.
 export function* eventPages(first: bigint, last: bigint) {
-  const size = 300n
+  const size = 100n
   for (let start = first; start <= last; start += size) {
     const end = start + size - 1n
     yield { fromBlock: start, toBlock: end < last ? end : last }
+  }
+}
+
+// Public transaction locators only. Never take amounts, epochs or status
+// from the unsigned checkpoint report, even when regenerating that report.
+const closings = new Map<string, Hex>([
+  [
+    '0x033f85117c4a7c7642be822e8fec3208689780587ac2b5095124a6a13992c841',
+    '0x1c5d693e3fac13ef45ae10efdd35296e8d299b6ac16b4b91e2052f6917e4c555',
+  ],
+  [
+    '0x0b9d27cb5e28be5d1249763df214440c69e543ef7e6cf365eee3396c6db76af0',
+    '0x764cdf24bd7b500f6243fa56d0246f1d841970213ee328bcccf2e9ec75bb2324',
+  ],
+])
+
+export async function closingEvidence(
+  rpc: HistoryClient,
+  hash: Hex,
+  report: Report,
+  through: bigint,
+) {
+  const tx = await readTx(rpc, hash)
+  check(
+    tx.block > BigInt(report.block) && tx.block <= through,
+    'finalization outside interval',
+  )
+  const railId = BigInt(report.railId)
+  const closed = one(
+    tx.pay.filter((e) => e.eventName === 'RailFinalized'),
+    'finalization',
+  )
+  const paid = one(
+    tx.pay.filter((e) => e.eventName === 'RailSettled'),
+    'closing settlement',
+  )
+  const a = paid.args
+  check(
+    closed.args.railId === railId && a.railId === railId,
+    'closing rail mismatch',
+  )
+  check(
+    a.settledUpTo === BigInt(report.endEpoch) &&
+      a.totalNetPayeeAmount + a.operatorCommission + a.networkFee ===
+        a.totalSettledAmount,
+    'closing settlement mismatch',
+  )
+  const [block, before] = await Promise.all([
+    rpc.getBlock({ blockNumber: tx.block }),
+    rpc.readContract({
+      address: pay.address,
+      abi: pay.abi,
+      functionName: 'getRail',
+      args: [railId],
+      blockNumber: tx.block - 1n,
+    }),
+  ])
+  check(
+    block.number === tx.block &&
+      block.hash === tx.blockHash &&
+      block.transactions[tx.index] === hash,
+    'finalization block mismatch',
+  )
+  check(
+    before.endEpoch === BigInt(report.endEpoch) &&
+      before.settledUpTo === BigInt(report.settledUpTo),
+    'unaccounted intermediate settlement',
+  )
+  return {
+    amount: a.totalSettledAmount,
+    settled: a.settledUpTo,
+    finalization: { block: tx.block.toString(), transaction: hash },
   }
 }
 
@@ -394,7 +480,14 @@ export function* eventPages(first: bigint, last: bigint) {
 // using a single block height for events, balances, operator and rail state.
 export async function follow(order: Order, report: Report, atBlock?: bigint) {
   validateReport(report, order)
-  check((await rpc.getChainId()) === 314159, 'Calibration only')
+  return withHistory((rpc) => followAt(rpc, order, report, atBlock))
+}
+async function followAt(
+  rpc: HistoryClient,
+  order: Order,
+  report: Report,
+  atBlock?: bigint,
+) {
   const fromBlock = BigInt(report.block) + 1n
   const blockNumber = atBlock ?? (await rpc.getBlockNumber({ cacheTime: 0 }))
   check(blockNumber >= fromBlock - 1n, 'RPC behind snapshot')
@@ -423,7 +516,15 @@ export async function follow(order: Order, report: Report, atBlock?: bigint) {
     finalized = report.settlement === 'final'
   const transactions = new Set<string>()
   let finalization: { block: string; transaction: Hex } | null = null
-  if (!finalized) {
+  const closing = closings.get(report.refs.commit)
+  if (!finalized && closing) {
+    const proof = await closingEvidence(rpc, closing, report, blockNumber)
+    settled = proof.settled
+    recurring += proof.amount
+    finalization = proof.finalization
+    transactions.add(closing)
+    finalized = true
+  } else if (!finalized) {
     // If no funds or epochs changed, a fresh rail read corroborates the snapshot.
     const current = await rpc
       .readContract({
