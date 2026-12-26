@@ -1,0 +1,244 @@
+[
+  {
+    "id": "authorized",
+    "source": "synthetic",
+    "events": [
+      "authorize"
+    ],
+    "expected": {
+      "authority": "active",
+      "submissions": 0,
+      "delivery": "unknown",
+      "settlement": "unsubmitted"
+    }
+  },
+  {
+    "id": "reserved",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve"
+    ],
+    "expected": {
+      "authority": "active",
+      "submissions": 0,
+      "delivery": "unknown",
+      "settlement": "reserved"
+    }
+  },
+  {
+    "id": "submitted",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve",
+      "submit"
+    ],
+    "expected": {
+      "authority": "active",
+      "submissions": 1,
+      "delivery": "unknown",
+      "settlement": "pending"
+    }
+  },
+  {
+    "id": "delivered-pending",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve",
+      "submit",
+      "delivered"
+    ],
+    "expected": {
+      "authority": "active",
+      "submissions": 1,
+      "delivery": "delivered",
+      "settlement": "pending"
+    }
+  },
+  {
+    "id": "expired-after-submit",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve",
+      "submit",
+      "expire"
+    ],
+    "expected": {
+      "authority": "expired",
+      "submissions": 1,
+      "delivery": "unknown",
+      "settlement": "pending"
+    }
+  },
+  {
+    "id": "revoked-after-submit",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve",
+      "submit",
+      "revoke"
+    ],
+    "expected": {
+      "authority": "revoked",
+      "submissions": 1,
+      "delivery": "unknown",
+      "settlement": "pending"
+    }
+  },
+  {
+    "id": "uncertain",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve",
+      "submit",
+      "timeout"
+    ],
+    "expected": {
+      "authority": "active",
+      "submissions": 1,
+      "delivery": "unknown",
+      "settlement": "uncertain"
+    }
+  },
+  {
+    "id": "recovered",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve",
+      "submit",
+      "timeout",
+      "confirm",
+      "delivered"
+    ],
+    "expected": {
+      "authority": "active",
+      "submissions": 1,
+      "delivery": "delivered",
+      "settlement": "pending"
+    }
+  },
+  {
+    "id": "retrieval-failed",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve",
+      "submit",
+      "terminate",
+      "close",
+      "retrieval-failed"
+    ],
+    "expected": {
+      "authority": "active",
+      "submissions": 1,
+      "delivery": "failed",
+      "settlement": "final"
+    }
+  },
+  {
+    "id": "terminated-outstanding",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve",
+      "submit",
+      "terminate"
+    ],
+    "expected": {
+      "authority": "active",
+      "submissions": 1,
+      "delivery": "unknown",
+      "settlement": "partial"
+    }
+  },
+  {
+    "id": "duplicate-observation",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve",
+      "submit",
+      "terminate",
+      "terminate",
+      "close",
+      "close"
+    ],
+    "expected": {
+      "authority": "active",
+      "submissions": 1,
+      "delivery": "unknown",
+      "settlement": "final"
+    }
+  },
+  {
+    "id": "missing-history",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve",
+      "submit",
+      "delivered",
+      "unavailable"
+    ],
+    "expected": {
+      "authority": "active",
+      "submissions": 1,
+      "delivery": "delivered",
+      "settlement": "unverified"
+    }
+  },
+  {
+    "id": "same-task-other-invocation",
+    "source": "synthetic",
+    "events": [
+      "authorize",
+      "reserve",
+      {
+        "type": "receipt",
+        "task": "A",
+        "expectedTask": "A",
+        "expectedInvocation": "request-2",
+        "invocation": "request-1"
+      }
+    ],
+    "expected": {
+      "authority": "active",
+      "submissions": 0,
+      "delivery": "unknown",
+      "settlement": "reserved",
+      "evidence": "rejected"
+    }
+  },
+  {
+    "id": "evm-late-finalization",
+    "source": "calibration",
+    "method": "evm",
+    "expected": {
+      "railId": "72403",
+      "unsettledEpochs": "2",
+      "original": "partial",
+      "later": "final",
+      "remainingEpochs": "0",
+      "locked": "0"
+    }
+  },
+  {
+    "id": "passkey-late-finalization",
+    "source": "calibration",
+    "method": "passkey",
+    "expected": {
+      "railId": "72404",
+      "unsettledEpochs": "4",
+      "original": "partial",
+      "later": "final",
+      "remainingEpochs": "0",
+      "locked": "0"
+    }
+  }
+]

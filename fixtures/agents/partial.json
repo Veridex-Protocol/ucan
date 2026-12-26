@@ -1,0 +1,53 @@
+{
+  "delegation": {
+    "chainId": 314159,
+    "payer": "0xabababababababababababababababababababab",
+    "pieceCid": "bafkzcibdyapqqaztrcnifn6ewmh2xmy2uqua3sdiocci62kzvxhl27hh2lfcd7zz",
+    "providers": [
+      "101",
+      "102"
+    ],
+    "copies": 2,
+    "ceilingAtto": "5000000000000000000",
+    "expires": 1900001000,
+    "revoked": false
+  },
+  "at": 1900000000,
+  "quote": {
+    "operationId": "example",
+    "maxAtto": "3000000000000000000",
+    "providers": [
+      "101",
+      "102"
+    ],
+    "pieceCid": "bafkzcibdyapqqaztrcnifn6ewmh2xmy2uqua3sdiocci62kzvxhl27hh2lfcd7zz"
+  },
+  "uploadResult": {
+    "data": {
+      "operationId": "example",
+      "dryRun": false,
+      "state": "ready",
+      "requestedCopies": 2,
+      "resource": {
+        "chainId": 314159,
+        "payer": "0xabababababababababababababababababababab",
+        "pieceCid": "bafkzcibdyapqqaztrcnifn6ewmh2xmy2uqua3sdiocci62kzvxhl27hh2lfcd7zz",
+        "status": "active",
+        "copies": [
+          {
+            "providerId": "101",
+            "dataSetId": "11",
+            "pieceId": "7",
+            "serviceUrl": "https://example.invalid"
+          }
+        ]
+      },
+      "copyFailures": [
+        {
+          "providerId": "102",
+          "message": "unavailable"
+        }
+      ]
+    }
+  }
+}
