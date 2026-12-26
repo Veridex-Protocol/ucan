@@ -1,5 +1,13 @@
 # Reproduce the UCAN experiments
 
+## Verified results
+
+Veridex ran the [public verification report](reports/verification-0f19823.json) from a clean checkout of [0f19823](https://github.com/Veridex-Protocol/ucan/commit/0f19823bd7f82976c067512b056ae8dec6d68010) on December 26, 2026. All 84 automated tests passed. TypeScript, Rust and Go adapters each matched the same 82 cases, including 62 expected rejections. The public JSON summarizes verdicts and omits signed envelopes. The 15 lifecycle cases include 13 simulations and two historical purchases.
+
+The pinned UCANtone validator accepted both original executor receipts. Veridex verified UCANtone success and error receipts within the shared profile. A 12-byte nonce remains outside that profile. Separate live reads confirmed final settlement on Calibration rails 72403 and 72404 with zero locked funds and zero outstanding epochs at the checkpoint. Independent reproduction remains open.
+
+## Run the checks
+
 Use a full checkout, Node 24.12 or later, Go 1.27 (required by the pinned UCANtone module), Rust stable with Cargo, Git, curl and a POSIX shell. Run from the package root. The first run needs internet access for dependencies and Working Group fixtures. No wallet, credentials, funded account or signing exports are required.
 
 ```sh
