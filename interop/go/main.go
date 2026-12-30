@@ -119,6 +119,8 @@ func run(v Vector) (out M) {
 	b := unpack(unhex(v.Data)).(M)
 	var result M
 	switch v.Kind {
+	case "shared":
+		result = shared(b)
 	case "probe":
 		_, _, err := token.FromSealed(b["raw"].([]byte))
 		if err != nil {
