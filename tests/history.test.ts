@@ -170,6 +170,48 @@ test('a closing transaction must be after the original snapshot and at or before
   )
 })
 
+test('default historical reads stop at the first available receipt or fail after Filfox', async (t) => {
+  const previous = process.env.CALIBRATION_RPC_URL
+  t.after(() => {
+    if (previous === undefined) delete process.env.CALIBRATION_RPC_URL
+    else process.env.CALIBRATION_RPC_URL = previous
+  })
+  delete process.env.CALIBRATION_RPC_URL
+  const providers = [
+    new URL(calibration.rpcUrls.drpc.http[0]).href,
+    calibration.rpcUrls.default.http[0],
+    'https://calibration.filfox.info/rpc/v1',
+  ]
+  const calls: string[] = []
+  let available: string | undefined
+  t.mock.method(globalThis, 'fetch', async (url: string, opts: RequestInit) => {
+    const { id, method } = JSON.parse(String(opts.body))
+    calls.push(url + ' ' + method)
+    const receipt = String(url) === available
+      ? { transactionHash: hash, status: '0x1', logs: [] }
+      : null
+    return Response.json({
+      jsonrpc: '2.0',
+      id,
+      result: method === 'eth_chainId' ? '0x4cb2f' : receipt,
+    })
+  })
+  for (const [index, provider] of [...providers, undefined].entries()) {
+    available = provider
+    calls.length = 0
+    const attempt = withHistory((rpc) => rpc.getTransactionReceipt({ hash }))
+    if (provider) assert.equal((await attempt).transactionHash, hash)
+    else await assert.rejects(attempt, /No live result verified/)
+    assert.deepEqual(
+      calls,
+      providers.slice(0, index + 1).flatMap((url) => [
+        url + ' eth_chainId',
+        url + ' eth_getTransactionReceipt',
+      ]),
+    )
+  }
+})
+
 const urls = ['https://primary.invalid/', 'https://backup.invalid/']
 test('missing historical receipts trigger a new chain check and a bounded retry', async (t) => {
   const calls: string[] = []

@@ -35,13 +35,17 @@ function unavailable(error: unknown) {
   )
 }
 
-// Retry a whole read against a second endpoint only on missing history or
+// Restart the whole read on the next provider only on missing history or
 // transport failures. Never turn a failed evidence check into a retry.
 export async function withHistory<T>(
   read: (rpc: HistoryClient) => Promise<T>,
   urls = process.env.CALIBRATION_RPC_URL
     ? [process.env.CALIBRATION_RPC_URL]
-    : [calibration.rpcUrls.drpc.http[0], calibration.rpcUrls.default.http[0]],
+    : [
+        calibration.rpcUrls.drpc.http[0],
+        calibration.rpcUrls.default.http[0],
+        'https://calibration.filfox.info/rpc/v1',
+      ],
 ) {
   for (const url of urls) {
     const rpc = historyClient(url)
