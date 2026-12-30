@@ -1,0 +1,113 @@
+{
+  "source": "https://github.com/minikwave/ucan-receipt-loop.git",
+  "revision": "fd182b3b7c1dae86a6fc8038fa76c023d1248cac",
+  "scope": "EIP-712 signature comparison only. No WebAuthn, proof chain or spending decision.",
+  "languages": [
+    "typescript",
+    "go",
+    "rust"
+  ],
+  "validMatches": 14,
+  "matches": [
+    {
+      "id": "VE-001",
+      "digest": "0xc0bd2146999682a99ae308dce2dfcbc5800a13a583ca1cd96664c68bd0cc01de",
+      "signer": "0x7347E0e8E665D82aD3e21923EAEe998fe0c5bA03",
+      "sigPayloadHash": "0xc2969f6f4318ab9bf347239dba88f75ec16f589c80bd47e447e852b20171b81b"
+    },
+    {
+      "id": "VE-002",
+      "digest": "0xd19796ad8784d2274fca873b2b57d7b26356240d094910a8fa10edac18506bc9",
+      "signer": "0x7347E0e8E665D82aD3e21923EAEe998fe0c5bA03",
+      "sigPayloadHash": "0xdb19fd0493037e93246675784cb2ea7186cab51b3d17a0ad1a4496317f9344d8"
+    },
+    {
+      "id": "VN-001",
+      "digest": "0x75bf78a55c69900a6021808e4355b8dabf19544db12bac96265cb1e71643c0a6",
+      "signer": "0x3B682830D8ed81336E40561Aa499a3E79904e1fA",
+      "sigPayloadHash": "0xa14f9015ce20dc61dca8d1313d8158ed0281ea8de185443b243fa8ddadfebe27"
+    },
+    {
+      "id": "VN-002",
+      "digest": "0x62d2bb64e4c939dd44f27385bc3f4bd9c64a0c51f8b0af8efd2a571338ebf95c",
+      "signer": "0x147565bbc78f94c9EFFaA884E3e2058744dc6bc3",
+      "sigPayloadHash": "0x5c6c2142191dc4b07ef6d7368f55ff5615b86917fe0b87b6d95cc0db2f46b0dd"
+    },
+    {
+      "id": "VN-003",
+      "digest": "0x9f3a6dd8679529f45230bff76e9987570ec20a8ec10efb6c62843e49692ea808",
+      "signer": "0x7347E0e8E665D82aD3e21923EAEe998fe0c5bA03",
+      "sigPayloadHash": "0x822badafb06d215e328087f748be04249acf8253a52d35b8a8b8681c4459b951"
+    },
+    {
+      "id": "VN-017",
+      "digest": "0x94de174f29459184109d2cf76e4ca36dacba8f71a8d126039feb9549bad065a6",
+      "signer": "0x3B682830D8ed81336E40561Aa499a3E79904e1fA",
+      "sigPayloadHash": "0xa3e5277076fa609ec8ae89f3397a08ecf063f93ffb2c367f3eabfdc582defeee"
+    },
+    {
+      "id": "VN-018",
+      "digest": "0xb930aa6616a60318fc1b0d22a73f86ae19f055560057ff27e82f13dfb68f8ff3",
+      "signer": "0x3B682830D8ed81336E40561Aa499a3E79904e1fA",
+      "sigPayloadHash": "0x4c70c452d2c236a2b88b49cfda1d90cd803dc9899acac9041f68f24377e68325"
+    },
+    {
+      "id": "VN-022",
+      "digest": "0xabd95dc52c7c8b42953e970e5d9049ed45ceedeed78483c5cc9d7bed86565e89",
+      "signer": "0x3B682830D8ed81336E40561Aa499a3E79904e1fA",
+      "sigPayloadHash": "0x7ee6d594b758f0465bd1513bf1590c9687d6a308db073be085868c466f28b283"
+    },
+    {
+      "id": "VN-024",
+      "digest": "0xdce6f3a10b23864e90826c9004c579e00aaddbaab1d0865fe684d4157cd9a3a7",
+      "signer": "0x3B682830D8ed81336E40561Aa499a3E79904e1fA",
+      "sigPayloadHash": "0x1017609b8156fd9f0ee44c43a04ad33cf1051f6e178b1e90e2a8c72b3c35bbca"
+    },
+    {
+      "id": "VN-027",
+      "digest": "0x441167f6f949867ea01b8afe4f40350aa71e62a33e20aa3ee8cf82eb6fcc8fd8",
+      "signer": "0x3B682830D8ed81336E40561Aa499a3E79904e1fA",
+      "sigPayloadHash": "0xf62498831c72f48ee12066b90f8c7579f2408b659bacfc2938279bb550a8ceae"
+    },
+    {
+      "id": "VN-029",
+      "digest": "0x396692e16aad45101d9ea0ad7525f2f7621d88fe02c95da295b185b5671ee6cf",
+      "signer": "0x3B682830D8ed81336E40561Aa499a3E79904e1fA",
+      "sigPayloadHash": "0xd908050a90341567121f26da5fc71956275a65a1bd96e74accfc9d1ff458b758"
+    },
+    {
+      "id": "VI-001",
+      "digest": "0x4d9a1a2d117b6a4d3df403494347d40409633e501366a10ca38838f5c2968393",
+      "signer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+      "sigPayloadHash": "0xd50588a521d39203ba4b4b8c65367ffa2275eccea43a1f367b4740324b0bbd11"
+    },
+    {
+      "id": "VI-002",
+      "digest": "0x34f04a3478b6345111ead04ab2f7594203f587de878907286cbbd3ae04aae658",
+      "signer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "sigPayloadHash": "0x01beebd2f1ce7385705c8fe54c6deea57d119a6d70e21a347bf16f7f9d037156"
+    },
+    {
+      "id": "VI-003",
+      "digest": "0x8799ff41a68b21adfa3f04e831f8d8645f91c3492ece99fa8dcf7ba22088e47d",
+      "signer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "sigPayloadHash": "0x91207389d8576b35b20304e423e082921cc959e35cfb35333e0cb668f48cc867"
+    }
+  ],
+  "controls": {
+    "VE-016": {
+      "loop": "domain_mismatch",
+      "typescript": "chain",
+      "go": "signer_mismatch",
+      "rust": "signer_mismatch"
+    },
+    "VE-008": {
+      "loopAtExpiry": "expired",
+      "draftClock": {
+        "before": "accepted",
+        "at": "accepted",
+        "after": "expired"
+      }
+    }
+  }
+}

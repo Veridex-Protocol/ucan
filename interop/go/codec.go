@@ -12,6 +12,7 @@ import (
 	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
+	"math"
 	"math/big"
 	"reflect"
 	"strings"
@@ -49,10 +50,43 @@ func check(b bool, why string) {
 }
 func eq(a, b any) { check(reflect.DeepEqual(a, b), "field mismatch") }
 
-var enc = must(cbor.CanonicalEncOptions().EncMode())
+// DAG-CBOR hashes the encoded bytes. Generic canonical CBOR would
+// shorten a decoded float64 such as 2.5 to a half-precision float.
+var enc = func() cbor.EncMode {
+	opts := cbor.CanonicalEncOptions()
+	opts.ShortestFloat = cbor.ShortestFloatNone
+	opts.NaNConvert = cbor.NaNConvertReject
+	opts.InfConvert = cbor.InfConvertReject
+	return must(opts.EncMode())
+}()
+
 var dec = must(cbor.DecOptions{DefaultMapType: reflect.TypeOf(M{}), DupMapKey: cbor.DupMapKeyEnforcedAPF, IndefLength: cbor.IndefLengthForbidden, MaxNestedLevels: 32, MaxMapPairs: 128, MaxArrayElements: 128}.DecMode())
 
-func pack(v any) []byte { return must(enc.Marshal(v)) }
+// Preserving float width also preserves negative zero. Reject it even
+// inside nested arguments, without comparing raw bytes in opaque blobs.
+func checkFloatForm(v any) {
+	switch x := v.(type) {
+	case float64:
+		check(x != 0 || !math.Signbit(x), "negative zero")
+	case float32:
+		panic("DAG-CBOR requires float64")
+	case M:
+		for _, item := range x {
+			checkFloatForm(item)
+		}
+	case L:
+		for _, item := range x {
+			checkFloatForm(item)
+		}
+	case cbor.Tag:
+		checkFloatForm(x.Content)
+	}
+}
+
+func pack(v any) []byte {
+	checkFloatForm(v)
+	return must(enc.Marshal(v))
+}
 func unpack(raw []byte) any {
 	check(len(raw) <= 65536, "size")
 	var x any

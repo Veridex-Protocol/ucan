@@ -18,6 +18,20 @@ The first test command works offline after npm installation. It includes the ser
 
 The [comparison](../scripts/shared.mjs) fetches three bridge modules and public vector files from pinned revisions. It checks each SHA-256 before use and runs the bridge modules locally with this repository's locked dependencies. Review the script before running external code. For offline reproduction after caching dependencies, run `node scripts/shared.mjs /path/to/parent` with sibling checkouts named `ucan-varsig-bridge` and `ucan-receipt-loop` under that parent. Revisions are in the [expected report](../fixtures/shared/report.json). The command compares the regenerated data to both checked-in JSON files.
 
+## loop v0.2.0
+
+After installation, compare the [14 valid EIP-712 examples and two controls](../reports/loop-v0.2.0.json) from [Minik’s tagged fixtures](https://github.com/minikwave/ucan-receipt-loop/tree/fd182b3b7c1dae86a6fc8038fa76c023d1248cac/vectors). This is separate from the 23 checks below. The [runner](../scripts/loop.mjs) checks the tag against the pinned commit and reads JSON directly from Git. It runs only Veridex code and its dependencies. Supply a local clone with the tag as an optional argument for offline use.
+
+~~~sh
+npm run --silent test:loop > ../loop.json && cmp reports/loop-v0.2.0.json ../loop.json
+~~~
+
+TypeScript matches the published typed fields, domain, envelope CID, digest and signer. The Go and Rust fixture readers recompute the digest, SigPayload hash and signer from the same bytes and domain pins. All three match on two delegations, nine invocations and three ethers examples. This tests signatures only. Proof evaluation, authorization, WebAuthn, payment execution and upstream library adoption are outside this comparison.
+
+- **VN-022** contains a fee of `2.5`. Our Go reader previously shortened the [DAG-CBOR](https://ipld.io/specs/codecs/dag-cbor/spec/) float from `fb4004000000000000` to `f94100` on re-encoding. The envelope shrank from 447 to 441 bytes and failed the byte comparison before signature recovery. The [regression tests](../interop/go/float_test.go) require 64-bit floats and preserve integers. Keep payment amounts in integer minor units.
+- **VE-016** uses a domain chain that disagrees with the issuer DID. All three reject it. The [report](../reports/loop-v0.2.0.json) retains each reader’s error label.
+- **VE-008** shows a timing difference. At `now == exp`, Loop reports expired. Our draft delegation clock accepts equality and rejects one second later. The [storage service test](../tests/shared.test.ts) separately rejects new work at expiry. The runner checks one second before, at and one second after expiry. These are controls, excluded from the 14 matches.
+
 ## what the 23 checks cover
 
 | Inputs | Count | Observation |
@@ -29,7 +43,7 @@ The [comparison](../scripts/shared.mjs) fetches three bridge modules and public 
 
 The bridge verifier accepts both envelopes produced by our storage signer. For the ordered-links invocation and metadata delegation, the bridge signer and ethers also produce identical test signatures. Signature identity is a diagnostic for these deterministic keys. Compare digests and signers across wallets.
 
-The [Rust](../interop/rust/src/codec/shared.rs) and [Go](../interop/go/shared.go) offline adapters receive envelope bytes, tag, time and domain pins. They rebuild the typed digest and recover the signer independently. They compare all successful outputs and rejection reasons, mapping header errors to a common category. They are fixture readers for these bounded inputs. Do not expose them to arbitrary requests. These runs do not establish upstream library support, an independent third-party reproduction or compatibility with an unpublished Loop release.
+The [Rust](../interop/rust/src/codec/shared.rs) and [Go](../interop/go/shared.go) offline adapters receive envelope bytes, tag, time and domain pins. They rebuild the typed digest and recover the signer independently. They compare all successful outputs and rejection reasons, mapping header errors to a common category. They are fixture readers for these bounded inputs. Do not expose them to arbitrary requests. Upstream library support and independent reproduction remain open.
 
 ## integrate without changing prior signatures
 
