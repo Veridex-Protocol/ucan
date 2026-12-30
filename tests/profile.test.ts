@@ -271,7 +271,7 @@ test('offline CLI pins invocation and service identity', async () => {
     spawnSync(
       process.execPath,
       [
-        'verify.ts',
+        'scripts/verify.ts',
         'fixtures/reservation.json',
         'fixtures/issuer.pub',
         expected,
