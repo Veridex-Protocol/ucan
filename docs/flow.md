@@ -47,7 +47,9 @@ For the two published purchases, the verifier looks up the closing transaction b
 
 This direct path handles these two single-close examples without an `eth_getLogs` range query. Other rails use discovery in inclusive pages of at most 100 blocks with a bounded scan. Historical event indexes can have gaps even when individual receipts are available. A simulation alone cannot establish finality.
 
-The read-only verifier tries the SDK's Calibration dRPC endpoint first and GLIF on missing history or transport errors. Every attempt checks chain ID 314159. Set `CALIBRATION_RPC_URL` to use just your own trusted archive endpoint. Keep credentials out of logs and issue reports. If historical data is unavailable, the command exits nonzero. An offline pass verifies the signed partial snapshots only.
+The read-only verifier starts with dRPC. If a provider lacks historical data or a request fails in transit, the verifier restarts that read on GLIF, then Filfox (`https://calibration.filfox.info/rpc/v1`). Each attempt checks chain ID 314159. A wrong chain or an evidence mismatch stops verification immediately.
+
+Set `CALIBRATION_RPC_URL` to use just your own trusted archive endpoint. Keep credentials out of logs and issue reports. If historical data is unavailable, the command exits nonzero. An offline pass verifies the signed partial snapshots only.
 
 To run the standalone verifier, take the pin and invocation from a trusted source. This example checks the EIP-712 fixture.
 
