@@ -44,6 +44,7 @@
     "status:flows": "node scripts/check-flows.ts --latest",
     "test:calibration": "node scripts/evidence.ts",
     "fixtures:native": "node scripts/vectors.ts",
+    "test:loop": "node scripts/loop.mjs",
     "test:shared": "node scripts/shared.mjs"
   },
   "license": "MIT",
