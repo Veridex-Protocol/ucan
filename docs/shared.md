@@ -43,7 +43,7 @@ TypeScript matches the published typed fields, domain, envelope CID, digest and 
 
 The bridge verifier accepts both envelopes produced by our storage signer. For the ordered-links invocation and metadata delegation, the bridge signer and ethers also produce identical test signatures. Signature identity is a diagnostic for these deterministic keys. Compare digests and signers across wallets.
 
-The [Rust](../interop/rust/src/codec/shared.rs) and [Go](../interop/go/shared.go) offline adapters receive envelope bytes, tag, time and domain pins. They rebuild the typed digest and recover the signer independently. They compare all successful outputs and rejection reasons, mapping header errors to a common category. They are fixture readers for these bounded inputs. Do not expose them to arbitrary requests. These runs do not establish upstream library support, an independent third-party reproduction.
+The [Rust](../interop/rust/src/codec/shared.rs) and [Go](../interop/go/shared.go) offline adapters receive envelope bytes, tag, time and domain pins. They rebuild the typed digest and recover the signer independently. They compare all successful outputs and rejection reasons, mapping header errors to a common category. They are fixture readers for these bounded inputs. Do not expose them to arbitrary requests. Upstream library support and independent reproduction remain open.
 
 ## integrate without changing prior signatures
 
