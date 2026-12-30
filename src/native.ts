@@ -4,6 +4,7 @@ import { base58btc } from 'multiformats/bases/base58'
 import { p256 } from '@noble/curves/nist.js'
 import { secp256k1 } from '@noble/curves/secp256k1.js'
 import { getAddress, getBytes, hexlify, verifyTypedData } from 'ethers'
+import { sharedTypedData, verifyShared } from './shared.ts'
 import { z } from 'zod'
 import {
   DLG,
@@ -21,7 +22,11 @@ export const headers = Object.freeze({
   evm: '3401ec01e7011b8180c001',
   passkey: '3401ec018024128280c001',
 } as const)
-export type Account = { kind: 'evm'; address: string }
+export type Account = {
+  kind: 'evm'
+  address: string
+  profile?: 'ucan-712-draft'
+}
 export type Credential = {
   kind: 'passkey'
   spki: Uint8Array
@@ -104,7 +109,7 @@ function freeze<T>(value: T): T {
   return value
 }
 freeze(schemas)
-function prepare(key: Principal, data: Grant | Request) {
+function permission(key: Principal, data: Grant | Request) {
   const parsed = 'pol' in data ? delegation.parse(data) : invocation.parse(data)
   requireThat(parsed.iss === identity(key), 'signer')
   if ('pol' in parsed)
@@ -114,9 +119,7 @@ function prepare(key: Principal, data: Grant | Request) {
     )
   else requireThat(parsed.aud === parsed.args.executor, 'executor')
   const tag = 'pol' in parsed ? DLG : INV
-  const body = { h: Buffer.from(headers[key.kind], 'hex'), [tag]: parsed }
-  const bytes = encode(body)
-  const value = {
+  const display = {
     issuer: parsed.iss,
     audience: parsed.aud,
     subject: parsed.sub,
@@ -137,8 +140,16 @@ function prepare(key: Principal, data: Grant | Request) {
         }),
     expiresAt: parsed.exp,
     nonce: hexlify(parsed.nonce),
-    bodySha256: hexlify(sha(bytes)),
   }
+  return { parsed, tag, display } as const
+}
+function prepare(key: Principal, data: Grant | Request) {
+  const { parsed, tag, display } = permission(key, data)
+  const bytes = encode({
+    h: Buffer.from(headers[key.kind], 'hex'),
+    [tag]: parsed,
+  })
+  const value = { ...display, bodySha256: hexlify(sha(bytes)) }
   const primaryType = 'pol' in parsed ? 'Delegation' : 'Invocation'
   const typed = {
     domain: schemas.domain,
@@ -162,28 +173,44 @@ function normalize(
   }
 }
 export function walletPreview(key: Account, data: Grant | Request) {
+  requireThat(key.profile === undefined, 'use sharedPreview')
   const { bytes, typed, tag } = prepare(key, data)
+  return { ...freeze(typed), finish: finishWallet({ ...key }, bytes, tag) }
+}
+
+export type SharedAccount = Account & { profile: 'ucan-712-draft' }
+// The readable application preview and typed commitment are derived from
+// one strict payment payload. Only the latter goes to eth_signTypedData_v4.
+export function sharedPreview(key: SharedAccount, data: Grant | Request) {
+  requireThat(key.profile === 'ucan-712-draft', 'profile')
+  const { parsed, display, tag } = permission(key, data)
+  const { bytes, ...shared } = sharedTypedData(tag, parsed, { chainId: 314159 })
   return {
-    ...freeze(typed),
-    finish(signature: string) {
-      const raw = getBytes(signature)
-      requireThat(
-        raw.length === 65 && [0, 1, 27, 28].includes(raw[64]),
-        'recovery',
-      )
-      const { high, compact } = normalize(
-        secp256k1,
-        raw.slice(0, 64),
-        'compact',
-      )
-      const v = 27 + ((raw[64] >= 27 ? raw[64] - 27 : raw[64]) ^ Number(high))
-      const token = encode([
-        Buffer.concat([compact, Buffer.from([v])]),
-        decode(bytes),
-      ])
-      openNative(token, tag, key)
-      return token
-    },
+    ...freeze(shared),
+    display: freeze(display),
+    finish: finishWallet({ ...key }, bytes, tag),
+  }
+}
+
+function finishWallet(
+  key: Account,
+  bytes: Uint8Array,
+  tag: typeof DLG | typeof INV,
+) {
+  return (signature: string) => {
+    const raw = getBytes(signature)
+    requireThat(
+      raw.length === 65 && [0, 1, 27, 28].includes(raw[64]),
+      'recovery',
+    )
+    const { high, compact } = normalize(secp256k1, raw.slice(0, 64), 'compact')
+    const v = 27 + ((raw[64] >= 27 ? raw[64] - 27 : raw[64]) ^ Number(high))
+    const token = encode([
+      Buffer.concat([compact, Buffer.from([v])]),
+      decode(bytes),
+    ])
+    openNative(token, tag, key)
+    return token
   }
 }
 function challenge(key: Credential, bytes: Uint8Array) {
@@ -271,6 +298,19 @@ export function openNative<T extends typeof DLG | typeof INV>(
   tag: T,
   key: Principal,
 ): T extends typeof DLG ? Grant : Request {
+  if (key.kind === 'evm' && key.profile !== undefined) {
+    requireThat(key.profile === 'ucan-712-draft', 'profile')
+    const { payload, typed } = verifyShared(token, tag, { chainId: 314159 })
+    const data =
+      tag === DLG ? delegation.parse(payload) : invocation.parse(payload)
+    const { parsed } = permission(key, data)
+    requireThat(
+      Buffer.from(encode(parsed)).equals(encode(payload)) &&
+        typed.value.iss === identity(key),
+      'body drift',
+    )
+    return data as T extends typeof DLG ? Grant : Request
+  }
   const [sig, body] = unpack(token, tag, Buffer.from(headers[key.kind], 'hex'))
   const data =
     tag === DLG ? delegation.parse(body[tag]) : invocation.parse(body[tag])

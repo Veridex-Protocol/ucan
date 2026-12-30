@@ -273,3 +273,5 @@ pub fn native(v: &V, tag: &str, key: &V) -> Result<(V, String)> {
     pk.verify(&[auth, &sha(json)].concat(), &signature)?;
     Ok((p, challenge))
 }
+
+pub mod shared;

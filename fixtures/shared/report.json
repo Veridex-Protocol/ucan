@@ -1,0 +1,145 @@
+{
+  "bridgeRev": "586bf8b40f6bfdabf07a0553d39b3bd1c8aac519",
+  "loopRev": "f5cb2d5895c09d62e48565731c801268713ba5c1",
+  "scope": "signature and draft delegation time only",
+  "languages": [
+    "typescript",
+    "go",
+    "rust"
+  ],
+  "cases": 23,
+  "results": [
+    {
+      "id": "VD-001",
+      "result": {
+        "digest": "0x5f1c655edfdb51850e7f2c2500e5d943e97d108c0b6bdfb56b588576cfa7e463",
+        "signer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "sigPayloadHash": "0x807a92e86adbb8012cbfc3d5622a3f22fa7dd2ec056b540d39c7f48ae2c9598c"
+      }
+    },
+    {
+      "id": "VD-002",
+      "error": "signer_mismatch"
+    },
+    {
+      "id": "VD-003",
+      "error": "signer_mismatch"
+    },
+    {
+      "id": "VD-004",
+      "error": "unsupported_varsig"
+    },
+    {
+      "id": "VD-005",
+      "error": "expired"
+    },
+    {
+      "id": "VD-006",
+      "result": {
+        "digest": "0x437c279ad7124683c4eeca9e8ef81682282b79890cd0fcb98af0e3cf6ec73995",
+        "signer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "sigPayloadHash": "0xa789ea5b21b7329a232ee9008a428ae162dd70536a8b6d60c2fec312ba2c8ef4"
+      }
+    },
+    {
+      "id": "VD-007",
+      "error": "signer_mismatch"
+    },
+    {
+      "id": "pinned-contract",
+      "result": {
+        "digest": "0xc9ab0dac7eb7807ed5aefd9f1ad2a5c8e3a6278281cb830cecc10ccc50b24212",
+        "signer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "sigPayloadHash": "0x807a92e86adbb8012cbfc3d5622a3f22fa7dd2ec056b540d39c7f48ae2c9598c"
+      }
+    },
+    {
+      "id": "VI-001",
+      "result": {
+        "digest": "0x4ae6810b4a39cc04cf3bcf1a9d5bb2053b04bd516e2b6af15d4eb0d91c340b3c",
+        "signer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "sigPayloadHash": "0x1d3dd667870654f0eeec4eba57b7371e2bdac06866fc4c275fb0e15464a0d8e4"
+      }
+    },
+    {
+      "id": "loop-v0.1/VI-001",
+      "error": "signer_mismatch"
+    },
+    {
+      "id": "loop-v0.1/VI-002",
+      "error": "signer_mismatch"
+    },
+    {
+      "id": "loop-v0.1/VI-003",
+      "error": "signer_mismatch"
+    },
+    {
+      "id": "other-chain",
+      "result": {
+        "digest": "0x49546679c6e36708733f03b3acf5fd62fe1ee9390ad55c347b4624be95bd3b3c",
+        "signer": "0x4a62316623ad457F02cDC5D997deD67a383EC569",
+        "sigPayloadHash": "0x5ee27e51beb9c13bda414a7b5b2182ee9fbedede3a29583a7c563350536c83cd"
+      }
+    },
+    {
+      "id": "storage-grant",
+      "result": {
+        "digest": "0xa351560c50c3bfd385b1cf24fed614f799d6198addcfaec58b8f86e6c9099690",
+        "signer": "0x4a62316623ad457F02cDC5D997deD67a383EC569",
+        "sigPayloadHash": "0xe2197e11ab1342b180fa35d03f18f5169906510c6fdeb3f14757f1a317619a9f"
+      }
+    },
+    {
+      "id": "storage-invocation",
+      "result": {
+        "digest": "0x74845f03ed505758aabbe1fb71f20f666b534f32a5a5f5a8cc42cae3b0cfacf0",
+        "signer": "0x99C851eaa3c3976914D63b822C67e201EC0BFBb8",
+        "sigPayloadHash": "0xb5e5042c6f5d76a8d6d2bef4cd7d4be7ba4c44f215f93bfc6173e334222e1358"
+      }
+    },
+    {
+      "id": "before-window",
+      "error": "not_yet_valid"
+    },
+    {
+      "id": "expiry-equality",
+      "result": {
+        "digest": "0xa351560c50c3bfd385b1cf24fed614f799d6198addcfaec58b8f86e6c9099690",
+        "signer": "0x4a62316623ad457F02cDC5D997deD67a383EC569",
+        "sigPayloadHash": "0xe2197e11ab1342b180fa35d03f18f5169906510c6fdeb3f14757f1a317619a9f"
+      }
+    },
+    {
+      "id": "past-expiry",
+      "error": "expired"
+    },
+    {
+      "id": "changed-amount",
+      "error": "signer_mismatch"
+    },
+    {
+      "id": "ordered-links",
+      "result": {
+        "digest": "0x870494da3314e5ec7c1c380380de81a4328b4bcc3fd925877f34eea79f31c6ce",
+        "signer": "0x99C851eaa3c3976914D63b822C67e201EC0BFBb8",
+        "sigPayloadHash": "0x86bfda3b20ddc916cc9f0ba8562b199ff5d57018650cd02bffb25d1cc9885258"
+      }
+    },
+    {
+      "id": "reordered",
+      "error": "signer_mismatch"
+    },
+    {
+      "id": "changed-cause",
+      "error": "signer_mismatch"
+    },
+    {
+      "id": "metadata",
+      "result": {
+        "digest": "0xc6b7097cfd249f05902ab0e092671dcfdb8a2ac151e5cf159c96a40d1dcbe881",
+        "signer": "0x4a62316623ad457F02cDC5D997deD67a383EC569",
+        "sigPayloadHash": "0xa55e024250779c206e18c476ffc2475f3bb2310eb53115994671b1701d80f539"
+      }
+    }
+  ]
+}

@@ -237,6 +237,7 @@ fn run(v: &Value) -> Result<Value> {
         }
         .authorize()?
         .2),
+        Some("shared") => codec::shared::check(&b),
         Some("probe") => {
             let bytes = b.bytes("raw")?;
             if b.str("tag")? == DLG {

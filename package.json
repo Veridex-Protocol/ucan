@@ -41,7 +41,8 @@
     "audit:flows": "node check-flows.ts --online",
     "status:flows": "node check-flows.ts --latest",
     "test:calibration": "node evidence.ts",
-    "fixtures:native": "node vectors.ts"
+    "fixtures:native": "node vectors.ts",
+    "test:shared": "node shared.mjs"
   },
   "license": "MIT",
   "repository": {
