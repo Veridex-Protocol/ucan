@@ -30,6 +30,7 @@ The final command checks **two separate historical purchases**. Both signed snap
 | Review proposed language-to-language checks | [six-direction acceptance plan](docs/interop-acceptance.md) |
 | Check what survives a restart or competing requests | [concurrency and recovery limits](docs/architecture.md#concurrency-and-recovery-limits) |
 | Test the proposed EIP-712 profile | [draft comparison](docs/shared.md) · [Loop v0.2.1](docs/shared.md#loop-v021) |
+| Compare WebAuthn challenges across Veridex, Bridge and Loop | [reproduction and proposed common profile](docs/webauthn.md) |
 | Change the code or fixtures | [repository map](docs/readme.md#repository-map) · [contributing](docs/contributing.md) |
 
 ## scope
