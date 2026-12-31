@@ -237,6 +237,7 @@ fn run(v: &Value) -> Result<Value> {
         }
         .authorize()?
         .2),
+        Some("loop-clock") => codec::shared::loop_clock(&b),
         Some("shared") => codec::shared::check(&b),
         Some("probe") => {
             let bytes = b.bytes("raw")?;

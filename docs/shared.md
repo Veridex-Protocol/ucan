@@ -18,6 +18,39 @@ The first test command works offline after npm installation. It includes the ser
 
 The [comparison](../scripts/shared.mjs) fetches three bridge modules and public vector files from pinned revisions. It checks each SHA-256 before use and runs the bridge modules locally with this repository's locked dependencies. Review the script before running external code. For offline reproduction after caching dependencies, run `node scripts/shared.mjs /path/to/parent` with sibling checkouts named `ucan-varsig-bridge` and `ucan-receipt-loop` under that parent. Revisions are in the [expected report](../fixtures/shared/report.json). The command compares the regenerated data to both checked-in JSON files.
 
+## loop v0.2.1
+
+[Compatibility report](../reports/loop-v0.2.1.json) · [boundary cases](../fixtures/shared/loop-boundaries.json) · [Blockwave Labs vectors at 07d8716](https://github.com/minikwave/ucan-receipt-loop/tree/07d8716d5ad5b7205da9d7b18c11eb7d43706601/vectors) · [discussion with Minik](https://github.com/ChainAgnostic/varsig/issues/27#issuecomment-8247022436)
+
+TypeScript, Go and Rust agreed on **18/18 positive EIP-712 examples** (four delegations, eleven invocations and three ethers examples) and **8/8 time boundaries**. Four positive examples also serve as time boundaries. Count each upstream case once.
+
+Run from the repository root after the installation above. Only public synthetic data is used. The runner checks the upstream tag against a pinned Git commit and reads its JSON without running upstream code.
+
+~~~sh
+npm run --silent test:loop:021 > ../loop-021.json && cmp reports/loop-v0.2.1.json ../loop-021.json
+~~~
+
+A successful comparison exits with status zero. With dependencies cached, append `-- /path/to/ucan-receipt-loop` to the npm command before redirection. The clone must contain the v0.2.1 tag. The original `test:loop` command still replays v0.2.0.
+
+### how to read the results
+
+Each row below uses the same signed envelope at two instants one second apart. The fixture clock uses integer Unix seconds with zero skew. The verifier checks the referenced proof CID before applying its time bounds.
+
+| Bound | Earlier instant | One second later |
+| --- | --- | --- |
+| Delegation starts | VE-009 at `nbf - 1` → `not_yet_valid` | VE-018 at `nbf` → `valid` |
+| Delegation expires | VE-008 at `exp` → `valid` | VE-017 at `exp + 1` → `expired` |
+| Invocation expires | VN-033 at `exp` → `valid` | VN-034 at `exp + 1` → `expired` |
+| Linked delegation expires | VN-035 at proof `exp` → `valid` | VN-036 at proof `exp + 1` → `proof_expired` |
+
+The 23 selected upstream cases comprise 18 positives, four time rejections and the VE-016 issuer/domain mismatch. Each language runs 32 comparisons. Those include the 23 envelope checks, four linked delegation checks, four invocation clock checks and one local negative control. In the local control we replace VN-035’s proof with VN-033’s signed delegation. Both are current at the test time. All three readers return `proof_mismatch` because the invocation names a different CID.
+
+TypeScript checks the published typed data, digest, signer and envelope CID for the positives. The Go and Rust readers independently reconstruct the SigPayload hash, typed digest and signer. The [TypeScript](../scripts/loop-clock.ts), [Go](../interop/go/shared.go) and [Rust](../interop/rust/src/codec/shared.rs) fixture clocks separate the time decision from signature recovery. Use the [runner](../scripts/loop.mjs) for the complete comparison.
+
+The [pinned delegation rule](https://github.com/ucan-wg/delegation/blob/1cb32dbc9d4d15a23bf9844a02515d760b81e816/README.md#time-bounds) accepts equality. For invocations we test Loop’s inclusive interpretation. The [invocation text](https://github.com/ucan-wg/invocation/blob/0f4c11325af6aca298b565cc19e90009d10e0197/README.md#expiration) would benefit from an explicit equality rule. Invocations have no `nbf` field. Our [storage service](../src/service.ts) continues to refuse new work at invocation expiry.
+
+Here `valid` describes the tested check only. Policy execution, complete proof-chain authorization, WebAuthn, settlement and upstream library adoption remain outside this comparison.
+
 ## loop v0.2.0
 
 After installation, compare the [14 valid EIP-712 examples and two controls](../reports/loop-v0.2.0.json) from [Minik’s tagged fixtures](https://github.com/minikwave/ucan-receipt-loop/tree/fd182b3b7c1dae86a6fc8038fa76c023d1248cac/vectors). This is separate from the 23 checks below. The [runner](../scripts/loop.mjs) checks the tag against the pinned commit and reads JSON directly from Git. It runs only Veridex code and its dependencies. Supply a local clone with the tag as an optional argument for offline use.

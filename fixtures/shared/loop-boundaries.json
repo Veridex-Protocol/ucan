@@ -1,0 +1,10 @@
+[
+  { "id": "VE-009", "bound": "nbf", "offset": -1, "state": "not_yet_valid" },
+  { "id": "VE-018", "bound": "nbf", "offset": 0, "state": "valid" },
+  { "id": "VE-008", "bound": "exp", "offset": 0, "state": "valid" },
+  { "id": "VE-017", "bound": "exp", "offset": 1, "state": "expired" },
+  { "id": "VN-033", "bound": "exp", "offset": 0, "state": "valid" },
+  { "id": "VN-034", "bound": "exp", "offset": 1, "state": "expired" },
+  { "id": "VN-035", "bound": "proof.exp", "offset": 0, "state": "valid" },
+  { "id": "VN-036", "bound": "proof.exp", "offset": 1, "state": "proof_expired" }
+]

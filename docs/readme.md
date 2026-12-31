@@ -23,6 +23,7 @@ Run commands from the repository root after [installation](../readme.md#quick-st
 | Did both rails close? | `npm run verify:flows -- --final` | [Checkpoint](../fixtures/flows/finalization.json) compared with historical Calibration RPC data |
 | Do the language adapters agree? | `npm run verify:all` | [82 cases per adapter](../interop/readme.md), including 21 fetched Working Group cases. Offline mode runs 61. |
 | Does the proposed EIP-712 profile match? | `npm run test:shared` | [23 separate comparisons](shared.md) with pinned external code and vectors |
+| Do Loop signatures and clocks agree? | `npm run test:loop:021` | [23 selected Loop cases across three languages](shared.md#loop-v021) |
 | Can UCANtone read the receipts? | `npm run test:ucantone` | [Direct executor signatures](review.md#receipt-exchange) with a pinned Go validator |
 | What happens when a provider returns fewer copies? | `npm run demo:agents` | [Synthetic CLI output](review.md#filecoin-for-agents-experiment) with partial delivery |
 

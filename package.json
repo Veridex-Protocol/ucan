@@ -45,6 +45,7 @@
     "test:calibration": "node scripts/evidence.ts",
     "fixtures:native": "node scripts/vectors.ts",
     "test:loop": "node scripts/loop.mjs",
+    "test:loop:021": "node scripts/loop.mjs --v0.2.1",
     "test:shared": "node scripts/shared.mjs"
   },
   "license": "MIT",
