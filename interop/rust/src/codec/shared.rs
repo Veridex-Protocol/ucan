@@ -110,3 +110,26 @@ pub fn check(b: &V) -> Result<Value> {
         json!({"digest":format!("0x{}",hex::encode(digest)),"signer":signer,"sigPayloadHash":format!("0x{}",hex::encode(k(body)))}),
     )
 }
+
+// Exact clocks for the single-proof Loop fixtures. Signature checks run separately.
+pub fn loop_clock(b: &V) -> Result<Value> {
+    let header = "3401ec01e7011b92ce03";
+    let (_, _, request) = envelope(&unpack(b.bytes("raw")?)?, INV, header)?;
+    let proof = unpack(b.bytes("proof")?)?;
+    let (_, _, grant) = envelope(&proof, DLG, header)?;
+    ensure!(
+        request.field("prf")?.list(1)?[0] == link(&proof),
+        "proof_mismatch"
+    );
+    let now = b.num("at")?;
+    let current =
+        |v: &V| -> Result<bool> { Ok(v.field("exp")? == &V::Null || now <= v.num("exp")?) };
+    ensure!(current(&request)?, "expired");
+    if let V::Map(map) = &grant {
+        if map.contains_key("nbf") {
+            ensure!(now >= grant.num("nbf")?, "proof_not_yet_valid");
+        }
+    }
+    ensure!(current(&grant)?, "proof_expired");
+    Ok(json!({"clock":"valid"}))
+}

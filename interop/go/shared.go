@@ -92,3 +92,19 @@ func shared(b M) M {
 	}
 	return M{"digest": "0x" + hx(digest), "signer": addr, "sigPayloadHash": "0x" + hx(k(body))}
 }
+
+// Loop v0.2.1 fixture-only clock. The runner checks both signatures separately.
+// A passing clock does not grant authority to execute the request.
+func loopClock(b M) M {
+	const header = "3401ec01e7011b92ce03"
+	_, _, request := envelope(b["raw"].([]byte), inv, header)
+	proof := b["proof"].([]byte)
+	_, _, grant := envelope(proof, dlg, header)
+	links := request["prf"].(L)
+	check(len(links) == 1 && linkString(links[0]) == id(proof), "proof_mismatch")
+	now := b["at"].(uint64)
+	check(request["exp"] == nil || now <= request["exp"].(uint64), "expired")
+	check(grant["nbf"] == nil || now >= grant["nbf"].(uint64), "proof_not_yet_valid")
+	check(grant["exp"] == nil || now <= grant["exp"].(uint64), "proof_expired")
+	return M{"clock": "valid"}
+}

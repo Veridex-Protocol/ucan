@@ -119,6 +119,8 @@ func run(v Vector) (out M) {
 	b := unpack(unhex(v.Data)).(M)
 	var result M
 	switch v.Kind {
+	case "loop-clock":
+		result = loopClock(b)
 	case "shared":
 		result = shared(b)
 	case "probe":
