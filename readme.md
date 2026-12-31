@@ -27,6 +27,8 @@ The final command checks **two separate historical purchases**. Both signed snap
 | Verify a decision and follow a retry | [receipts](docs/receipts.md) |
 | Reproduce the checks or export a JSON report | [review guide](docs/review.md) |
 | Compare TypeScript, Rust and Go | [adapter checks](interop/readme.md) · [library hooks](interop/compatibility/readme.md) |
+| Review proposed language-to-language checks | [six-direction acceptance plan](docs/interop-acceptance.md) |
+| Check what survives a restart or competing requests | [concurrency and recovery limits](docs/architecture.md#concurrency-and-recovery-limits) |
 | Test the proposed EIP-712 profile | [draft comparison](docs/shared.md) · [Loop v0.2.1](docs/shared.md#loop-v021) |
 | Change the code or fixtures | [repository map](docs/readme.md#repository-map) · [contributing](docs/contributing.md) |
 

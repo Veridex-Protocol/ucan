@@ -27,6 +27,8 @@ Run commands from the repository root after [installation](../readme.md#quick-st
 | Can UCANtone read the receipts? | `npm run test:ucantone` | [Direct executor signatures](review.md#receipt-exchange) with a pinned Go validator |
 | What happens when a provider returns fewer copies? | `npm run demo:agents` | [Synthetic CLI output](review.md#filecoin-for-agents-experiment) with partial delivery |
 
+The [six-direction acceptance plan](interop-acceptance.md) describes how to test each producer against the other two readers. The [concurrency and recovery limits](architecture.md#concurrency-and-recovery-limits) explain what a shared ledger protects and when an operator must intervene.
+
 For native library work, start with the [unmodified and patched Rust and Go comparison](../interop/compatibility/readme.md). The [upstream baseline](upstream.md) lists specifications and discussion links. The [published results](review.md#published-results) identify the exact revisions tested.
 
 ## repository map

@@ -4,6 +4,8 @@
 
 The TypeScript, Rust and Go runners consume the same signed bytes. The Rust and Go implementations reconstruct the signing input, check the signature and evaluate the proof in their own process. They also sign four unsigned test bodies independently and must reproduce every byte of the published envelopes.
 
+See the [six-direction acceptance plan](../docs/interop-acceptance.md) for proposed exchanges between each producer and both other readers, including signed success and refusal receipts.
+
 ## run from the package root
 
 Use Node 24.12+, Rust stable with Cargo and Go 1.25+. Local checks used Node 26.3, Rust 1.96 and Go 1.27. Dependency installation requires registry and GitHub access the first time. The programs use only public fixture data. No wallet, RPC, browser or payment is required.
