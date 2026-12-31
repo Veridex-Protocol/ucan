@@ -27,6 +27,31 @@ The two agent commands use disposable scenarios with **public test keys** and a 
 
 These are local reservation outcomes. All report unsubmitted. A fresh assertion has a random nonce, so compare hold IDs on retry. Invalid signatures and unexpected execution errors propagate without issuing a decision. Two concurrent workers with one SQLite database must produce one successful reservation and one budget refusal. Separate databases do not share limits.
 
+## same price, different provider
+
+An archive agent has a 4.500012 tUSDFC grant. The first reservation costs 2.250006. Before the agent receives the response, the service changes providers at the same price. What should happen to a retry, and what should happen to a new request?
+
+Run this [offline experiment](../scripts/quote-change.ts) after installation. It uses the existing direct delegation, simulated passkey and shared EIP-712 draft in both owner and agent roles. Each run starts with a separate in-memory ledger.
+
+```sh
+npm run --silent demo:quote-change
+node --test tests/quote-change.test.ts
+```
+
+| Step | Expected observation | Evidence |
+|---|---|---|
+| Reserve with the first provider | `reserved` | Signed hold for 2,250,006 millionths |
+| Repeat the exact signed request after the switch | `replay` | Identical hold bytes, even though the signed assertion can change |
+| Send a new invocation with the old quote | `quote` | Only the provider changed. The entire quoted price still fits. |
+| Try a second variation with the original provider | `quote` | Setup rises by one millionth and wind-down falls by one millionth. Total cost stays constant. |
+| Sign a current quote for 2.250007 | `budget` | Signed refusal for exceeding the remaining amount by one millionth |
+| Sign a current quote for 2.250006 | `reserved` | A second, distinct hold fits exactly |
+| Revoke the grant and retry the first request | `revoked` | Signed refusal. The saved original hold and decision still verify. |
+
+The two `quote` errors occur before a signed decision. The diagnostic compares each proposed quote with the original after checking the original against the signed invocation’s quote hash. It prints the changed field names and whether totals match. The [tests](../tests/quote-change.test.ts) require the specific rejection reason and an affordable positive control.
+
+The script keeps the first response locally for comparison. It simulates a retry without testing network recovery. The historical hold identifies the original terms. It grants no permission to switch providers. All settlement values stay `unsubmitted`. This exercise covers one TypeScript service and uses no RPC, physical device or payment.
+
 ## what the verifier checks
 
 [Working Group Receipt PR 2 at c78f580](https://github.com/ucan-wg/receipt/blob/c78f580accdb418dfe22771f80c873a088317bd3/README.md) defines a receipt as an invocation of `/ucan/assert/receipt` tagged `ucan/inv@1.0.0-rc.1`. Our [direct executor subset](../src/receipt.ts) requires the pinned executor as both issuer and subject, no audience, an empty proof array, a 16-byte nonce and an issue time. The assertion is valid from issue until the exclusive expiry, or indefinitely for an immutable historical decision. It carries exactly one result branch. Delegated receipt issuers, optional metadata and cause links are outside this subset. The experimental wallet requests use separate 1.0.0 profiles.
