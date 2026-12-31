@@ -4,7 +4,7 @@
 
 **Result.** Bridge and Loop each verified both public Veridex assertions when supplied with the original challenge. Each rejected both when asked to check against its own challenge calculation. The difference arises before the P-256 signature check. Converting the signature format alone cannot make these UCANs interchangeable.
 
-**Recommendation for discussion.** Use a SHA-256 multihash of the complete canonical UCAN signing payload as the WebAuthn challenge, with fresh randomness supplied by the relying party (RP). Require a verified user and a trusted credential binding for payment authority. Keep EIP-712 as a separate wallet profile.
+**Recommendation.** Keep the UCAN nonce tied to the work or grant. Use a fresh relying party (RP) challenge for each WebAuthn ceremony. [Review the freshness findings](#challenge-freshness) before testing a portable signature. The 34-byte multihash below is an interoperability experiment. Keep EIP-712 as a separate wallet profile.
 
 This is a design note. The proposed profile has no assigned code, implementation or upstream approval. It changes no signed data, milestone or acceptance criterion. The [Loop v0.2.1 results](shared.md#loop-v021) concern EIP-712. Receipt validation and the [six-direction exchange plan](interop-acceptance.md) answer separate questions.
 
@@ -33,6 +33,22 @@ We used the [synthetic passkey pair](../fixtures/native-v1.json) and opened each
 
 The first two rows are controls using the published fixture expectation. The last two isolate challenge validation. Holding the Veridex header fixed in Loop’s typed-data calculation also yielded different bytes for both inputs. That extra calculation is diagnostic only. Loop does not recognize the Veridex header. We did not exchange complete envelopes between products or exercise a live authenticator.
 
+## challenge freshness
+
+**A fresh passkey prompt needs a fresh challenge. A retry of the same purchase needs the same order identity.** We [withdrew the suggestion to rotate the UCAN nonce on every prompt](https://github.com/ChainAgnostic/varsig/pull/11#issuecomment-8264552635). The two lifetimes can differ.
+
+Consider a storage order for 3 units against a grant of 5. The connection drops after the service reserves the funds. The agent should recover the outcome of that order. Changing the invocation nonce creates a different [UCAN Task](https://github.com/ucan-wg/invocation/blob/0f4c11325af6aca298b565cc19e90009d10e0197/README.md#task) because the Task ID is the CID of `{sub, cmd, args, nonce}`. Changing the delegation nonce also changes the [native budget and revocation key](../src/service.ts#L128-L186). Neither change tells the service whether the first order succeeded.
+
+| Decision | Rule and evidence |
+| --- | --- |
+| What supplies freshness? | [WebAuthn §13.4.3](https://www.w3.org/TR/webauthn-3/#sctn-cryptographic-challenges) requires the RP to generate challenges randomly in a trusted environment, make guessing infeasible and check the returned challenge for an exact match. At least 16 bytes is a recommendation. The proposed 34 bytes include two fixed prefix bytes. Hashing a previously issued UCAN again adds no randomness. |
+| Where could a new value go? | [UCAN Core](https://github.com/ucan-wg/spec/blob/8072f3f23f451eaa1271269fe763aebcf294f4db/README.md#nonce) discourages using the protocol nonce for signature challenges. [Metadata](https://github.com/ucan-wg/spec/blob/8072f3f23f451eaa1271269fe763aebcf294f4db/README.md#metadata) can carry server challenges and must be externally verifiable. Signing a value commits to its bytes. Proving who issued it and when still requires evidence. |
+| What counts as one use? | The RP should retain the expected challenge temporarily and enforce its own deadline. The [browser timeout](https://www.w3.org/TR/webauthn-3/#sctn-timeout-recommended-range) is a hint. Our proposed policy allows at most one acceptance across all workers. A signature alone cannot establish single use, current authorization or payment settlement. |
+
+**What we checked.** In the [reproduction below](#reproduce-the-comparison), changing one nonce bit changed the native ledger key for each example and the Task ID for the invocation. Varying only a synthetic metadata value changed the Bridge and Loop challenge calculations while preserving those keys and the Task ID. These are unsigned calculations. Both [native schemas](../src/tokens.ts#L51-L81) reject the extra field. Once signed, a changed payload has a different envelope CID. Preserve the original proof links and [receipt attribution](../src/receipt.ts) even when two invocations describe the same Task.
+
+**What remains open.** A [WebAuthn working group discussion](https://github.com/w3c/webauthn/issues/1856#issuecomment-1438575614) considers including randomness in structured data. The UCAN construction still needs independent review for challenge generation, metadata provenance and library support. For example, [SimpleWebAuthn](https://simplewebauthn.dev/docs/advanced/server/custom-challenges) exposes custom challenges, while [Go WebAuthn v0.18.2](https://pkg.go.dev/github.com/go-webauthn/webauthn@v0.18.2/webauthn#WithChallenge) specifies 32 random bytes for an override. Check the RP library’s issuance API separately from its ability to read a fixture.
+
 ## proposed common profile
 
 [Varsig PR #11](https://github.com/ChainAgnostic/varsig/pull/11) leaves the WebAuthn header open. This proposal follows Bridge’s UCAN binding, [Gozala’s request for flat framing](https://github.com/ChainAgnostic/varsig/pull/11#discussion_r2766471176) and [NiKrause’s inline layout](https://github.com/ChainAgnostic/varsig/pull/11#discussion_r3787735420). It draws the issuer and compact signature rules from Loop and Veridex. The payment-specific requirements below belong in a versioned UCAN profile.
@@ -52,9 +68,13 @@ The two prefix bytes identify SHA-256 and its 32-byte output. Hash the full map 
 
 ### 2. issue a fresh challenge
 
-The RP generates a fresh unpredictable 16-byte UCAN nonce with a cryptographic RNG inside its trust boundary for each new signing ceremony. It constructs B, derives the challenge itself and stores the exact expected challenge with the session, credential, scope and short deadline. Pass the raw 34 bytes to the browser. Never accept a client-selected nonce as the only source of freshness. A deterministic digest of an existing grant cannot serve as a fresh login challenge.
+- **Registration, sign-in or approval of an existing order.** Use the RP library's fresh random challenge and follow the [registration](https://www.w3.org/TR/webauthn-3/#sctn-registering-a-new-credential) or [assertion](https://www.w3.org/TR/webauthn-3/#sctn-verifying-assertion) procedure. For an approval, bind it to the exact existing request in trusted server state. An offline reviewer needs that mapping to connect the assertion to the order.
+- **Transport retry.** Keep the original signed bytes and order key. Check the principal, executor and terms before returning the recorded outcome. If another prompt is required, issue a new challenge against the same order. Keep a separate execution ledger to prevent duplicate purchases. For new work follow the [command's nonce rules](https://github.com/ucan-wg/invocation/blob/0f4c11325af6aca298b565cc19e90009d10e0197/README.md#nonce).
+- **New portable UCAN, experiment only.** Test separate RP-generated randomness in signed `meta` before constructing B. Metadata grants no permissions. The RP must generate the value with a cryptographically secure random source and verify its provenance against the issuance record. Freeze the request, derive the entire 34-byte challenge itself and supply those raw bytes to the browser. Never modify an existing signed token. The metadata key, encoding and proof of issuance still need agreement.
 
-Check the outstanding value and consume it atomically on success across all RP workers. A retry after a lost response should retrieve the original result. Prevent duplicate charges across separate ceremonies. Use a separate application idempotency key and ledger for execution. A later offline verifier can check the signed binding but cannot infer one-time consumption or current authority from the bytes. See [W3C challenge requirements](https://www.w3.org/TR/webauthn-3/#sctn-cryptographic-challenges). The proposed nonce construction needs independent review for WebAuthn conformance.
+For every live ceremony, retain the expected bytes with the account, credential policy, purpose, RP, origin, session and deadline. Check the returned value against that record. Reject missing, expired, mismatched or consumed sessions. Make acceptance atomic across workers. Keep grant validity and the order's execution state separate from the ceremony deadline.
+
+The [local signing demo](../scripts/signing.ts) uses a single process and the native 32-byte challenge. With a synthetic authenticator, the first submission produced a local reservation, a repeat was refused and a separate session failed at its ten-minute deadline. The [browser](../signing/app.js) requests a two-minute prompt timeout and handles demo registration locally. This exercise covers neither production account enrollment nor distributed replay protection.
 
 ### 3. verify identity and user intent
 
@@ -69,7 +89,9 @@ Use one flat assertion frame. In the UCAN envelope keep the fixed profile header
 
 This adapts the PR discussion to UCAN’s split envelope. The registry value, exact placement of algorithm identifiers and input size limits still need agreement. Neither existing experimental header is an assignment. Preserve old CIDs and signatures under their original profiles. Migration requires a fresh assertion and new dependent proof links. A migration must preserve the original spending limit and revocation state.
 
-**Can we agree on the 34-byte challenge over the complete signing map before choosing the header allocation?** Reuse the [existing vector discussion](https://github.com/ChainAgnostic/varsig/issues/20). For one delegation and one invocation, compare B, challenge and signature input independently. Separate a changed header, tag, nonce or proof from a wrong origin, missing UV or consumed ceremony. Those checks exercise different decisions. No new vector set is claimed here.
+### shared experiment
+
+On [varsig #20](https://github.com/ChainAgnostic/varsig/issues/20#issuecomment-8264556466) we proposed reusing contributors’ public fixtures for six cases. Compare a delegation and an invocation, then check four refusals for a changed payload, wrong origin, wrong RP ID and a presence-only assertion under a UV-required policy. Report the first differing bytes or check, the verdict and any unsupported step. The last refusal tests policy. The experiment is pending. Fixed vectors cannot demonstrate live challenge issuance or consumption.
 
 ## reproduce the comparison
 
@@ -89,13 +111,15 @@ cd veridex
 ~~~
 
 <details>
-<summary>Run the two assertion controls and the challenge comparisons from veridex/</summary>
+<summary>Run the two assertion controls and the challenge and retry comparisons from veridex/</summary>
 
 ~~~sh
 node --input-type=module <<'NODE'
 import assert from 'node:assert/strict'
 import { createPublicKey } from 'node:crypto'
-import { decode } from '@ipld/dag-cbor'
+import { taskId } from './src/receipt.ts'
+import { id, INV, invocation, delegation } from './src/tokens.ts'
+import { decode, encode } from '@ipld/dag-cbor'
 import { p256 } from '@noble/curves/nist.js'
 import { openNative } from './src/native.ts'
 import fixture from './fixtures/native-v1.json' with { type: 'json' }
@@ -143,12 +167,41 @@ for (const [name, who, project] of [
   assert.equal(checkL(challenge).state, 'valid')
   assert.throws(() => checkB(b), { code: 'challenge_mismatch' })
   assert.equal(checkL(l).state, 'payload_mismatch')
+
+  // Unsigned calculations only. Fixed bytes make the examples repeatable.
+  const p = body[tag]
+  const nonce = Uint8Array.from(p.nonce)
+  nonce[0] ^= 1
+  const changed = { ...p, nonce }
+  const sample = n => ({ ...p, meta: { challenges: { 'lab.example': new Uint8Array(32).fill(n) } } })
+  const first = sample(1), second = sample(2)
+  const schema = tag === INV ? invocation : delegation
+  assert(schema.safeParse(p).success)
+  assert(!schema.safeParse(first).success)
+  assert(!schema.safeParse(second).success)
+  const ledgerKey = x => id(encode([tag, x.iss, x.nonce]))
+  assert.notEqual(ledgerKey(p), ledgerKey(changed))
+  assert.equal(ledgerKey(first), ledgerKey(second))
+  if (tag === INV) {
+    assert(!taskId(p).equals(taskId(changed)))
+    assert(taskId(p).equals(taskId(first)))
+    assert(taskId(first).equals(taskId(second)))
+  }
+  for (const derive of [
+    x => bridge.webauthnChallengeForSigPayload(body.h, x, tag),
+    x => loop.webauthnChallenge(project(x, vw.context.expectedDomain, header))
+  ]) {
+    assert.deepEqual(derive(p), derive(p))
+    assert.notDeepEqual(derive(p), derive(changed))
+    assert.notDeepEqual(derive(first), derive(second))
+  }
+  assert.equal(Buffer.from(b, 'base64url').length, 34)
   console.log(name, challenge, b, l, fixed)
 }
 NODE
 ~~~
 
-Columns are case, Veridex, Bridge, Loop and Loop with the Veridex header held fixed. The last column is a diagnostic.
+Columns are case, Veridex, Bridge, Loop and Loop with the Veridex header held fixed. The last column is a diagnostic. The nonce and metadata checks run as assertions and print no extra columns.
 
 ~~~text
 delegation FA_uEaU9ZrqecfZgBsq8aLY1LcDIRoZPVMiOetLTeV8 EiAZnS4-eOQSCalYJ_GrxjOx9Px5BRZanUStCQ0bmGzldA 5wKh5bf3-0-KlaZh20HUQu3E4y4NtyDpiuTSbdm8QyY NkAbY4yAy4RIRVR76cZ2xdbf1SsbdZ31cCUSqjKXce8
