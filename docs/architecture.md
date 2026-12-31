@@ -65,6 +65,34 @@ sequenceDiagram
 6. **Handle retries atomically.** Within a single SQLite write transaction, check current time and revocation, look up an existing invocation, check remaining capacity and insert the hold with its signed evidence. A replay while authorized returns the existing receipt. A second distinct 3 USDFC invocation fails. Dry run creates no hold. Revoking blocks new work, without undoing prior obligations.
 7. **A service statement has limited meaning.** The local `veridex/reservation@0.1.0` evidence binds issuer, invocation, delegation, quote, time, reserved amount and explicit `unsubmitted` settlement. The offline CLI checks issuer signature, links and consistent request terms. It cannot establish payer authority, live revocation, storage success or on-chain settlement. The fixture bundle includes the original test inputs for reproducibility. Never export a real customer's full request in this format.
 
+## concurrency and recovery limits
+
+**One SQLite file is the accounting boundary.** The [reservation service](../src/service.ts) uses `BEGIN IMMEDIATE` for writes and a three-second busy timeout. With one grant and one shared file, two workers competing for 3 units each under a 5-unit cap produce one reservation and one budget refusal. With separate ledgers, both workers can see 5 available and reserve 6 in total. Local revocation reaches only readers of the same database.
+
+### what survives an interruption
+
+| Last known state | Current behavior | Limit or safe next step |
+| --- | --- | --- |
+| Dry run succeeded | Eligibility is a snapshot. No capacity was held. | Recheck at reservation. Another writer may have consumed the budget. |
+| Hold committed, response lost | While still authorized, retrying the identical invocation returns the stored hold evidence after reopening the file. A fresh decision receipt may have a different nonce. | Compare hold CIDs. A new invocation can consume more budget. A database error gives no signed policy verdict. |
+| Hold exists, paid action unclaimed | Claim checks the hold, time, quote and revocation again. Only one claim for the invocation can commit. | A reservation alone gives no proof of broadcast. The demo stores the piece before claiming the paid commit. |
+| Claim committed, no transaction hash recorded | A second claim fails even after reopening. The worker may have stopped before broadcast or before saving the hash. | Keep the hold and journal. Reconcile manually. Never delete the claim or blindly resubmit. |
+| Transaction hash recorded | [Calibration recovery](../scripts/calibration.ts) can rebuild a missing `commit.json` from SQLite, validate the order and check the existing transaction's data set and piece events. | The [deliberate disconnect](testnet.md#submit-one-order) occurred after recording the hash. Missing or conflicting chain evidence leaves the outcome unresolved. |
+| Rail finalized | [Later observations](flow.md#later-chain-evidence) show 0.958 tUSDFC available for each isolated payer. Both original receipts still say `partial`. | The demo retains each full 1 tUSDFC local hold. Reading a final balance never credits a shared budget. |
+
+The durable claim prevents duplicate local claims. SQLite and the chain cannot commit together here. There is no automatic recovery of an unknown broadcast, distributed revocation feed or safe release of shared capacity after settlement. The two-worker test gives no throughput, high-availability or multi-provider guarantee.
+
+### reproduce the local checks
+
+After [installation](../readme.md#quick-start), run these commands from the repository root. They use public test data and make no payments.
+
+```sh
+node --test tests/profile.test.ts tests/flow.test.ts tests/receipt.test.ts
+npm run verify:flows
+```
+
+The [race tests](../tests/profile.test.ts) synchronize [two worker threads](../tests/race.ts) for legacy, EVM and software passkey cases. The [claim tests](../tests/flow.test.ts) reopen a database and simulate a transaction hash. The [receipt tests](../tests/receipt.test.ts) check decision attribution. The offline command verifies the two signed snapshots. It does not query live settlement or simulate a process crash.
+
 ## remaining work
 
 - Resolve the draft encoding choices and Receipt review path. Review the adapter boundaries with upstream maintainers.
