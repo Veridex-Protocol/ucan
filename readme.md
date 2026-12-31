@@ -25,6 +25,7 @@ The final command checks **two separate historical purchases**. Both signed snap
 | Understand the trust model and see the sequence diagram | [how a reservation works](docs/architecture.md) |
 | Try MetaMask or a passkey without making a payment | [browser signing](docs/signing.md) |
 | Verify a decision and follow a retry | [receipts](docs/receipts.md) |
+| Investigate a changed quote, revocation or interrupted submission | [offline decision experiments](docs/decisions.md) |
 | Reproduce the checks or export a JSON report | [review guide](docs/review.md) |
 | Compare TypeScript, Rust and Go | [adapter checks](interop/readme.md) · [library hooks](interop/compatibility/readme.md) |
 | Review proposed language-to-language checks | [six-direction acceptance plan](docs/interop-acceptance.md) |

@@ -27,6 +27,8 @@ Run commands from the repository root after [installation](../readme.md#quick-st
 | Do Loop signatures and clocks agree? | `npm run test:loop:021` | [23 selected Loop cases across three languages](shared.md#loop-v021) |
 | Can UCANtone read the receipts? | `npm run test:ucantone` | [Direct executor signatures](review.md#receipt-exchange) with a pinned Go validator |
 | What happens when a provider returns fewer copies? | `npm run demo:agents` | [Synthetic CLI output](review.md#filecoin-for-agents-experiment) with partial delivery |
+| Can a retry silently change providers? | `npm run demo:quote-change` | [Same price, different provider](receipts.md#same-price-different-provider) with two signing directions and an exact budget check |
+| What can a service infer after a refusal or a restart? | `npm run demo:decisions` | [Decision experiments](decisions.md) with signed history, interruption points, treasury examples and a verification benchmark |
 
 The [six-direction acceptance plan](interop-acceptance.md) describes how to test each producer against the other two readers. The [concurrency and recovery limits](architecture.md#concurrency-and-recovery-limits) explain what a shared ledger protects and when an operator must intervene.
 
